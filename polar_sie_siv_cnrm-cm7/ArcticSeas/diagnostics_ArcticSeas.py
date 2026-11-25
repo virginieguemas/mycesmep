@@ -1136,7 +1136,7 @@ if do_ArcticSeas_timeseries:
                 # -- of the seas; season_label and season_month_list are used below by the plots
                 season_title = 'Monthly' if season_month_list is None else season_label
                 index += '<a id="season_%s"></a>\n' % sanitize(season_label)
-                index += '<h3 style="text-align:center">%s</h3>\n' % season_title
+                index += '<h2 style="text-align:center; font-size:200%%">%s</h2>\n' % season_title
                 index += open_table()
                 for sea in seas:
                     sea_name = sea_display_names.get(sea, sea)
