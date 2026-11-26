@@ -68,7 +68,7 @@ ArcticSeas_tools_dir = '/cnrm/ioga/Users/guemas/diag_tools/sea_ice_diag_tools'
 # -- other seas, it is neither plotted nor warned about. Without 'seas': all the seas.
 ArcticSeas_obs = [
     dict(project='NSIDC_CDR_V6', customname='nsidc_cdr_v6', frequency='monthly', ts_period='full'),
-    dict(project='CRYOSAT2_RDEFT4', customname='cryosat2_rdeft4', frequency='monthly', ts_period='full',
+    dict(project='CRYOSAT2', customname='cryosat2', frequency='monthly', ts_period='full',
          seas=['eastsibe', 'laptevse', 'karaseax', 'barentse', 'lincolns', 'beaufort', 'chukchis',
                'centrarc', 'wcentarc', 'ecentarc']),
 # -- CryoSat-2 RDEFT4 gives no thickness in the Atlantic seas and in the Canadian
@@ -141,7 +141,7 @@ ArcticSeas_gridfile = {
     'REF3': '/cnrm/ioga/Users/guemas/gridfiles/meshmask/mesh_mask.cnrmcm7.nc',
     # -- NSIDC polar stereographic 25 km grid (psn25, shared with CryoSat-2 RDEFT4),
     'nsidc_cdr_v6': '/cnrm/ioga/Users/guemas/gridfiles/meshmask/mesh_mask.psn25.nc',
-    'cryosat2_rdeft4': '/cnrm/ioga/Users/guemas/gridfiles/meshmask/mesh_mask.psn25.nc',
+    'cryosat2': '/cnrm/ioga/Users/guemas/gridfiles/meshmask/mesh_mask.psn25.nc',
 }
 
 ArcticSeas_maskfile = {
@@ -149,7 +149,7 @@ ArcticSeas_maskfile = {
     'REF1': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.ArcticSeas.cnrmcm7.nc',
     'REF3': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.ArcticSeas.cnrmcm7.nc',
     'nsidc_cdr_v6': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.ArcticSeas.psn25.nc',
-    'cryosat2_rdeft4': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.ArcticSeas.psn25.nc',
+    'cryosat2': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.ArcticSeas.psn25.nc',
 }
 ArcticSeas_dxvar = 'e1t'
 ArcticSeas_dyvar = 'e2t'
@@ -190,7 +190,7 @@ ArcticSeas_variable_names = {
     'REF1': {'sic': 'siconc', 'sit': 'sivolu'},
     'REF3': {'sic': 'siconc', 'sit': 'sivolu'},
     'nsidc_cdr_v6': {'sic': 'cdr_seaice_conc_monthly'},
-    'cryosat2_rdeft4': {'sit': ['sea_ice_thickness', 'ice_con']},
+    'cryosat2': {'sit': ['sea_ice_thickness', 'ice_con']},
     # -- ice_con is already a fraction in the regrouped files: no 'sic' entry needed
 }
 

@@ -46,7 +46,7 @@ dataloc(project = 'NSIDC_CDR_V6', organization = 'generic', url = file_patterns)
 # -- October to April only. Variables: 'sea_ice_thickness' (m), 'ice_con' (fraction 0-1).
 file_patterns = []
 file_patterns.append('/cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_YYYYMM.nc')
-cproject('CRYOSAT2_RDEFT4', 'variable')
-dataloc(project = 'CRYOSAT2_RDEFT4', organization = 'generic', url = file_patterns)
+cproject('CRYOSAT2', 'variable')
+dataloc(project = 'CRYOSAT2', organization = 'generic', url = file_patterns)
 
 

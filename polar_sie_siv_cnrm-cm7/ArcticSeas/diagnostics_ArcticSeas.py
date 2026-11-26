@@ -142,7 +142,9 @@ def report_failed_comput(message_failed_comput, message):
     """Prints a message (why a diagnostic (sea ice extent/volume) could not be computed from
     a simulation or observation) in the log and stores it in the list of messages named
     message_failed_comput, to be shown on the atlas page. A message already
-    in the list (e.g. same missing grid file for sic and sit) is not added twice."""
+    in the list (e.g. same missing grid file for sic and sit) is not added twice.
+    Also used with the list message_warnings, for the settings which are probably wrong but
+    do not prevent the computation."""
     print("ArcticSeas: " + message)
     if message not in message_failed_comput:
         message_failed_comput.append(message)
@@ -514,6 +516,11 @@ if do_ArcticSeas_timeseries:
     # which were intended for the logs. Those are captured to be printed on the atlas before
     # the figures in addition to the logs : invalid season, missing grid, mask, data...
     message_failed_comput = []
+    message_warnings = []
+    # message_warnings gathers, the same way (through report_failed_comput), the messages about
+    # settings of params_ArcticSeas.py or datasets_setup.py which are probably wrong but do not
+    # prevent the computation (a default value is used instead, or the results may be affected);
+    # they are shown in red on the atlas page with 'Warning - ' instead of 'Not computed - '
     season_specs = []
     # season_specs is a list of (season_label, season_month_list) tuples, one (label, month) tuple
     # for each valid season, in the order given by ArcticSeas_seasons (season_month_list is None
@@ -556,6 +563,20 @@ if do_ArcticSeas_timeseries:
     # ==> -- Concentration threshold (fraction) above which a grid cell counts in the sea ice extent
     # -----------------------------------------------------------------------------------------
     extent_threshold = ArcticSeas_extent_threshold if 'ArcticSeas_extent_threshold' in dir() else 0.15
+    if not isinstance(extent_threshold, (int, float)) or not 0. < extent_threshold <= 1.:
+        # e.g. 15 instead of 0.15: no grid cell would reach it, and the extent would be 0 everywhere
+        report_failed_comput(message_warnings, "ArcticSeas_extent_threshold = %s should be a fraction "
+                             "between 0 and 1 (e.g. 0.15 for 15%%), using 0.15" % extent_threshold)
+        extent_threshold = 0.15
+    #
+    # ==> -- What to plot when some simulations are missing for a sea/variable
+    # -----------------------------------------------------------------------------------------
+    on_missing_simulations = ArcticSeas_on_missing_simulations \
+        if 'ArcticSeas_on_missing_simulations' in dir() else 'error'
+    if on_missing_simulations not in ('error', 'partial'):
+        report_failed_comput(message_warnings, "ArcticSeas_on_missing_simulations = '%s' should be "
+                             "'error' or 'partial', using 'error'" % on_missing_simulations)
+        on_missing_simulations = 'error'
     #
     # Working directory (ArcticSeas_workdir in params_ArcticSeas.py, or ArcticSeas_workfiles
     # under the execution directory by default), created if non-existant already
@@ -581,6 +602,8 @@ if do_ArcticSeas_timeseries:
         index += "comp_seaiceindex.py not found at %s ; check ArcticSeas_tools_dir in params_ArcticSeas.py" \
                   % comp_seaiceindex_script
         index += close_line() + close_table()
+        print("ArcticSeas: comp_seaiceindex.py not found at %s ; check ArcticSeas_tools_dir in "
+              "params_ArcticSeas.py, atlas not produced" % comp_seaiceindex_script)
 
     else:
         # -- Simulations may not all share the same grid/land-sea mask (different NEMO
@@ -697,19 +720,28 @@ if do_ArcticSeas_timeseries:
             # obs_display and obs_period are stored in the obs_display and obs_period standalone variables
             # and simultaneously those keys are removed from the obs dictionary to be sent to CLIMAF
             if obs_display not in ('climato', 'real'):
-                print("ArcticSeas: obs_display '%s' for %s should be 'climato' or 'real', using 'real'"
-                      % (obs_display, model_label_of(obs)))
+                report_failed_comput(message_warnings, "obs_display '%s' for %s should be 'climato' "
+                                     "or 'real', using 'real'" % (obs_display, model_label_of(obs)))
                 obs_display = 'real'
             if obs_period not in ('full', 'sim') and not re.match(r'^\d{4}-\d{4}$', obs_period):
-                print("ArcticSeas: obs_period '%s' for %s should be 'full', 'sim' or 'YYYY-YYYY', using 'sim'"
-                      % (obs_period, model_label_of(obs)))
+                report_failed_comput(message_warnings, "obs_period '%s' for %s should be 'full', 'sim' "
+                                     "or 'YYYY-YYYY', using 'sim'" % (obs_period, model_label_of(obs)))
                 obs_period = 'sim'
             obs_settings[model_label_of(obs)] = (obs_display, obs_period)
         obs_labels = [model_label_of(obs) for obs in Wobs]
+        sim_labels_all = [model_label_of(model) for model in Wmodels]
         for label in obs_labels:
-            if label in [model_label_of(model) for model in Wmodels]:
-                print("ArcticSeas: observation %s has the same customname as a simulation; "
-                      "their per-simulation settings and cache will be mixed up" % label)
+            if label in sim_labels_all:
+                report_failed_comput(message_warnings, "observation %s has the same customname as a "
+                                     "simulation; their settings and cache will be mixed up" % label)
+        for label in sorted(set(sim_labels_all)):
+            if sim_labels_all.count(label) > 1:
+                # two simulations with the same label share the same settings (ArcticSeas_gridfile,
+                # ArcticSeas_variable_names...) and the same cache files: one overwrites the other
+                report_failed_comput(message_warnings, "%d simulations share the label %s in "
+                                     "datasets_setup.py; give them different customnames, otherwise "
+                                     "their settings and cache will be mixed up"
+                                     % (sim_labels_all.count(label), label))
         Wdatasets = Wmodels + Wobs
         # -- Daily data are not handled yet (seasonal means, which keep only the seasons with all
         # -- their months, and the check of the cache, which reads the years in a monthly period,
@@ -798,6 +830,18 @@ if do_ArcticSeas_timeseries:
             else:
                 seas = available_seas
                 missing_seas = []
+            if missing_seas:
+                print("ArcticSeas: seas requested in ArcticSeas_seas_list but not found in the mask file "
+                      "%s: %s" % (reference_maskfile, ", ".join(missing_seas)))
+            # -- Seas of the key 'seas' of an observation (ArcticSeas_obs) which do not exist in the
+            # -- mask file (e.g. misspelled): this observation would never be plotted in that sea
+            for obs_label, seas_of_obs in obs_seas.items():
+                unknown_seas = [sea for sea in (seas_of_obs or []) if sea not in available_seas]
+                if unknown_seas:
+                    report_failed_comput(message_warnings, "seas %s of the key 'seas' of %s in ArcticSeas_obs "
+                                         "not found in the mask file %s (available seas: %s)"
+                                         % (", ".join(unknown_seas), obs_label, reference_maskfile,
+                                            ", ".join(available_seas)))
 
             # ==> -- For each model/variable, reuse the cached
             # ==> -- per-sea time series from ArcticSeas_cache_dir if it already covers the
@@ -982,6 +1026,15 @@ if do_ArcticSeas_timeseries:
                         write_sea_warnings(cache_file, result.stderr)
                         # cache_file is stored in the seaindex_files dictionary
                         seaindex_files[variable][model_label] = cache_file
+                    except subprocess.CalledProcessError as e:
+                        # comp_seaiceindex.py stopped with an error (sys.exit): the reason is the last
+                        # line of its standard error (e.g. 'Variable sivolu missing from input file ...',
+                        # 'dxvar missing from input file' for a wrong ArcticSeas_dxvar)
+                        stderr_lines = [line for line in (e.stderr or '').splitlines() if line.strip()]
+                        reason = stderr_lines[-1] if stderr_lines else str(e)
+                        report_failed_comput(message_failed_comput, "failed to compute %s (variable %s) for %s "
+                                             "-> comp_seaiceindex.py: %s"
+                                             % (variable, real_variable_text, model_label, reason))
                     except Exception as e:
                         report_failed_comput(message_failed_comput, "failed to compute %s (variable %s) for %s -> %s"
                                              % (variable, real_variable_text, model_label, e))
@@ -1037,6 +1090,11 @@ if do_ArcticSeas_timeseries:
             # ==> -- Error messages explaining why sea ice extent/volume could not be computed for one
             # ==> -- or more simulations or observations (these are also printed in the log)
             # -----------------------------------------------------------------------------------------
+            if message_warnings:
+                index += open_table()
+                index += start_line('<font color="red">Warning - ' +
+                                    '<br>Warning - '.join(message_warnings) + '</font>')
+                index += close_line() + close_table()
             if message_failed_comput:
                 index += open_table()
                 index += start_line('<font color="red">Not computed - ' +
@@ -1307,7 +1365,7 @@ if do_ArcticSeas_timeseries:
                             # -- when we don't have any observation nor any model data
                             ax.text(0.5, 0.5, 'No data available for any simulation nor any observation',
                                     ha='center', va='center', wrap=True, transform=ax.transAxes)
-                        elif missing_labels and ArcticSeas_on_missing_simulations == 'error':
+                        elif missing_labels and on_missing_simulations == 'error':
                             # -- As soon as a single simulation is missing, a message is shown here
                             # -- instead of the figure with the other simulations and observations
                             ax.text(0.5, 0.5, 'Data missing for: %s' % ', '.join(missing_labels),
