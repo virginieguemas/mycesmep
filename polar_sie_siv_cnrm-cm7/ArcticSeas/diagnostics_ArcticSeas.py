@@ -143,8 +143,10 @@ def report_failed_comput(message_failed_comput, message):
     a simulation or observation) in the log and stores it in the list of messages named
     message_failed_comput, to be shown on the atlas page. A message already
     in the list (e.g. same missing grid file for sic and sit) is not added twice.
-    Also used with the list message_warnings, for the settings which are probably wrong but
-    do not prevent the computation."""
+    This function is used to store the error messages which prevent the computation in
+    message_failed_comput, but also the warning messages about wrong user settings in
+    message_warnings: those which do not prevent the computation (a default value is used
+    instead, or some results may be missing or incorrectly labelled)."""
     print("ArcticSeas: " + message)
     if message not in message_failed_comput:
         message_failed_comput.append(message)
@@ -206,8 +208,8 @@ def covers_sea(obs_seas, label, sea):
     of its ArcticSeas_obs entry (sent here through the dictionary obs_seas), to a list of seas
     which does not include the sea named sea (e.g. this product does not cover that sea);
     True otherwise (simulations, and observations without such a restriction).
-    If obs_seas gives None for a label, or has no entry for it (simulations), all the seas
-    are plotted. """
+    If obs_seas gives None for a label, or has no entry for it (simulations), this function returns
+    True and all the seas are plotted. """
     seas_of_label = obs_seas.get(label)
     return seas_of_label is None or sea in seas_of_label
 
@@ -516,11 +518,11 @@ if do_ArcticSeas_timeseries:
     # which were intended for the logs. Those are captured to be printed on the atlas before
     # the figures in addition to the logs : invalid season, missing grid, mask, data...
     message_failed_comput = []
-    message_warnings = []
     # message_warnings gathers, the same way (through report_failed_comput), the messages about
     # settings of params_ArcticSeas.py or datasets_setup.py which are probably wrong but do not
     # prevent the computation (a default value is used instead, or the results may be affected);
     # they are shown in red on the atlas page with 'Warning - ' instead of 'Not computed - '
+    message_warnings = []
     season_specs = []
     # season_specs is a list of (season_label, season_month_list) tuples, one (label, month) tuple
     # for each valid season, in the order given by ArcticSeas_seasons (season_month_list is None
@@ -564,7 +566,7 @@ if do_ArcticSeas_timeseries:
     # -----------------------------------------------------------------------------------------
     extent_threshold = ArcticSeas_extent_threshold if 'ArcticSeas_extent_threshold' in dir() else 0.15
     if not isinstance(extent_threshold, (int, float)) or not 0. < extent_threshold <= 1.:
-        # e.g. 15 instead of 0.15: no grid cell would reach it, and the extent would be 0 everywhere
+        # e.g. 15 instead of 0.15: no grid cell would reach it, and the extent would be 0
         report_failed_comput(message_warnings, "ArcticSeas_extent_threshold = %s should be a fraction "
                              "between 0 and 1 (e.g. 0.15 for 15%%), using 0.15" % extent_threshold)
         extent_threshold = 0.15
@@ -730,12 +732,17 @@ if do_ArcticSeas_timeseries:
             obs_settings[model_label_of(obs)] = (obs_display, obs_period)
         obs_labels = [model_label_of(obs) for obs in Wobs]
         sim_labels_all = [model_label_of(model) for model in Wmodels]
+        # we keep the labels of all simulations to be able to check whether they appear twice or if their
+        # customname matches one in obs_labels
         for label in obs_labels:
             if label in sim_labels_all:
                 report_failed_comput(message_warnings, "observation %s has the same customname as a "
                                      "simulation; their settings and cache will be mixed up" % label)
         for label in sorted(set(sim_labels_all)):
+            # set(sim_labels_all) removes duplicates, sorted gives a fixed order to the simulation
+            # labels for clarity
             if sim_labels_all.count(label) > 1:
+                # we count how many times label is in the sim_labels_all list
                 # two simulations with the same label share the same settings (ArcticSeas_gridfile,
                 # ArcticSeas_variable_names...) and the same cache files: one overwrites the other
                 report_failed_comput(message_warnings, "%d simulations share the label %s in "
@@ -812,15 +819,31 @@ if do_ArcticSeas_timeseries:
                                       for (season_label, season_month_list) in season_specs)
             index += '<p style="text-align:center; font-size:150%">Seasons: ' + season_links + '</p>\n'
 
-            # -- Get the list of seas from any one of the mask files: they all describe the same
+            # -- Get the list of seas from all the mask files: they should all describe the same
             # -- set of named seas (netcdf variable names, e.g. 'barentse'), discretized on
-            # -- different grids; their 'long_name' attribute (e.g. 'Barents Sea') labels the sections
+            # -- different grids; their 'long_name' attribute (e.g. 'Barents Sea') labels the sections.
+            # -- A mask file provided by the user may however lack some seas (forgotten, misspelled):
+            # -- available_seas is a list of the sea names of all the mask files (in the order they are
+            # -- found, without duplicates).
+            # -- The seas which are missing from each mask file will be reported below
             # -----------------------------------------------------------------------------------------
-            reference_maskfile = next(iter(available_masks))
-            mask_ds = xr.open_dataset(reference_maskfile)
-            available_seas = list(mask_ds.data_vars)
-            sea_display_names = {sea: mask_ds[sea].attrs.get('long_name', sea) for sea in available_seas}
-            mask_ds.close()
+            available_seas = []
+            sea_display_names = dict()  # sea -> its long_name (e.g. 'Barents Sea')
+            seas_per_maskfile = dict()  # maskfile -> list of its seas
+            for maskfile in available_masks:
+                # available_masks is a dictionary, its entries/keys are the complete path and filenames
+                # of the available maskfiles
+                with xr.open_dataset(maskfile) as mask_ds:
+                    seas_per_maskfile[maskfile] = list(mask_ds.data_vars)
+                    # the list of variables of sea masks becomes a simple list of strings with the sea names
+                    for sea in mask_ds.data_vars:
+                        if sea not in available_seas:
+                            available_seas.append(sea)
+                            # if they are not already in the available_seas list of seas, we add those
+                            # seas to this list
+                            sea_display_names[sea] = mask_ds[sea].attrs.get('long_name', sea)
+                            # we get the long name for each sea, potentially overwriting it if the long
+                            # name of the last mask file is different
             #
             # -- Determine which seas to plot according to params_ArcticSeas.py
             # -----------------------------------------------------------------------------------------
@@ -831,17 +854,44 @@ if do_ArcticSeas_timeseries:
                 seas = available_seas
                 missing_seas = []
             if missing_seas:
-                print("ArcticSeas: seas requested in ArcticSeas_seas_list but not found in the mask file "
-                      "%s: %s" % (reference_maskfile, ", ".join(missing_seas)))
-            # -- Seas of the key 'seas' of an observation (ArcticSeas_obs) which do not exist in the
+                report_failed_comput(message_warnings, "seas %s requested in ArcticSeas_seas_list not found "
+                                     "in any mask file, not plotted (available seas: %s)"
+                                     % (", ".join(missing_seas), ", ".join(available_seas)))
+            # -- Seas to be plotted missing from a mask file: the simulations/observations using it are
+            # -- not plotted in these seas (only those which should be plotted there are listed: an
+            # -- observation whose key 'seas' already leaves out that sea is not concerned)
+            for maskfile, (gridfile, labels) in available_masks.items():
+                for sea in seas:
+                    # seas is the list of seas to be plotted: those of ArcticSeas_seas_list found in at
+                    # least one mask file, or, without ArcticSeas_seas_list, all the seas found in at
+                    # least one of the mask files (available_seas)
+                    if sea in seas_per_maskfile[maskfile]:
+                        continue
+                    # Below this line, sea is missing from this maskfile, used by the
+                    # simulations/observations of the labels list of models/observations
+                    concerned_labels = [label for label in labels if covers_sea(obs_seas, label, sea)]
+                    # covers_sea returns True for all seas of a simulation and True only for seas covered
+                    # by an observational product
+                    if concerned_labels:
+                        # concerned_labels list all the labels except those which are not expected to have data
+                        # in that sea (observations which do not cover that sea)
+                        report_failed_comput(message_warnings, "sea %s not found in the mask file %s, used by "
+                                             "%s: not plotted in this sea" % (sea, maskfile,
+                                                                              ", ".join(concerned_labels)))
+            # -- Seas of the key 'seas' of an observation (ArcticSeas_obs) which do not exist in any
             # -- mask file (e.g. misspelled): this observation would never be plotted in that sea
             for obs_label, seas_of_obs in obs_seas.items():
+                # obs_seas is a dictionary holding the list of seas where obs should be plotted
+                # (seas_of_obs) for each observational dataset - the obs_label customname is the key
                 unknown_seas = [sea for sea in (seas_of_obs or []) if sea not in available_seas]
+                # if obs_label has a seas_of_obs list of seas in ArcticSeas_obs, we loop over this list
+                # if it has none (None), we replace it with an empty list to loop on nothing.
+                # Each sea of that list which is not in the available_seas (the seas of all the
+                # mask files), is added to unknown_seas
                 if unknown_seas:
                     report_failed_comput(message_warnings, "seas %s of the key 'seas' of %s in ArcticSeas_obs "
-                                         "not found in the mask file %s (available seas: %s)"
-                                         % (", ".join(unknown_seas), obs_label, reference_maskfile,
-                                            ", ".join(available_seas)))
+                                         "not found in any mask file (available seas: %s)"
+                                         % (", ".join(unknown_seas), obs_label, ", ".join(available_seas)))
 
             # ==> -- For each model/variable, reuse the cached
             # ==> -- per-sea time series from ArcticSeas_cache_dir if it already covers the
@@ -1018,8 +1068,8 @@ if do_ArcticSeas_timeseries:
                         # -- page also when the cache is reused later
                         result = subprocess.run(cmd, capture_output=True, text=True)
                         print(result.stdout + result.stderr)
-                        # print sends to the log and check_returncode captures the e to
-                        # be printed below
+                        # print sends to the log; check_returncode raises a CalledProcessError if
+                        # comp_seaiceindex.py failed (non-zero exit status), caught below as e
                         result.check_returncode()
                         # send each error message occcurence of SEA_WARNING_PATTERN to the
                         # text file stored next to the cache file
@@ -1027,15 +1077,25 @@ if do_ArcticSeas_timeseries:
                         # cache_file is stored in the seaindex_files dictionary
                         seaindex_files[variable][model_label] = cache_file
                     except subprocess.CalledProcessError as e:
-                        # comp_seaiceindex.py stopped with an error (sys.exit): the reason is the last
-                        # line of its standard error (e.g. 'Variable sivolu missing from input file ...',
+                        # we first tackle potential errors within comp_seaiceindex.py execution
+                        # if there is an error, the script stops with sys.exit('message')
+                        # we aim at capturing that message in the last line of its standard error
+                        # (e.g. 'Variable sivolu missing from input file ...',
                         # 'dxvar missing from input file' for a wrong ArcticSeas_dxvar)
                         stderr_lines = [line for line in (e.stderr or '').splitlines() if line.strip()]
+                        # if e.stderr is None (standard error not captured), we use '' to be able to split it
+                        # we split the content of e.stderr in lines and remove empty ones
                         reason = stderr_lines[-1] if stderr_lines else str(e)
+                        # we capture the last line if there is one
+                        # if e.stderr was empty (script killed by SIGKILL, segmentation fault...), we use
+                        # str(e) instead, which gives the signal or the non-zero exit status
                         report_failed_comput(message_failed_comput, "failed to compute %s (variable %s) for %s "
                                              "-> comp_seaiceindex.py: %s"
                                              % (variable, real_variable_text, model_label, reason))
                     except Exception as e:
+                        # we second tackle potential errors which would not be due to comp_seaiceindex.py
+                        # (getting the correct variable and period through CLIMAF, creating the output
+                        # directory, reading the variable)
                         report_failed_comput(message_failed_comput, "failed to compute %s (variable %s) for %s -> %s"
                                              % (variable, real_variable_text, model_label, e))
 
@@ -1423,12 +1483,6 @@ if do_ArcticSeas_timeseries:
                     index += close_line()
                 index += close_table()
 
-            if missing_seas:
-                index += open_table()
-                index += start_line('Note')
-                index += "Seas requested in ArcticSeas_seas_list but not found in the mask file " \
-                          "%s: %s" % (reference_maskfile, ", ".join(missing_seas))
-                index += close_line() + close_table()
 
 # -----------------------------------------------------------------------------------
 # --   End
