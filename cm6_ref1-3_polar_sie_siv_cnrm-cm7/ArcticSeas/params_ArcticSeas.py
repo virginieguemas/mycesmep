@@ -68,7 +68,7 @@ ArcticSeas_tools_dir = '/cnrm/ioga/Users/guemas/diag_tools/sea_ice_diag_tools'
 # -- other seas, it is neither plotted nor warned about. Without 'seas': all the seas.
 ArcticSeas_obs = [
     dict(project='NSIDC_CDR_V6', customname='nsidc_cdr_v6', frequency='monthly', ts_period='full'),
-    dict(project='CRYOSAT2_RDEFT4', customname='cryosat2_rdeft4', frequency='monthly', ts_period='full',
+    dict(project='CRYOSAT2', customname='cryosat2_rdeft4', frequency='monthly', ts_period='full',
          seas=['eastsibe', 'laptevse', 'karaseax', 'barentse', 'lincolns', 'beaufort', 'chukchis',
                'centrarc', 'wcentarc', 'ecentarc']),
 # -- CryoSat-2 RDEFT4 gives no thickness in the Atlantic seas and in the Canadian
