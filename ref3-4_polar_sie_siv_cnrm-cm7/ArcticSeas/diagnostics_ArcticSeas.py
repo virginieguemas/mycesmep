@@ -194,13 +194,32 @@ def read_sea_warnings(cache_file):
     return sea_warnings
 
 
-def is_daily(wmodel):
-    """True if the dataset described by the dictionary wmodel (datasets_setup.py or ArcticSeas_obs)
-    holds daily data, which this atlas does not handle yet: 'daily' (or 'day') as 'frequency' or
-    'ts_frequency', or a CMIP table name containing 'day' (e.g. 'SIday')."""
-    frequencies = [str(wmodel.get(key, '')).lower() for key in ('frequency', 'ts_frequency')]
-    return any(frequency in ('daily', 'day') for frequency in frequencies) or \
-        'day' in str(wmodel.get('table', '')).lower()
+def unhandled_frequency(wmodel):
+    """'daily' or 'yearly' if the dataset described by the dictionary wmodel (datasets_setup.py or
+    ArcticSeas_obs) holds data at a frequency which this atlas does not handle yet, None otherwise
+    (monthly data):
+      - 'daily' for 'daily' (or 'day') as 'frequency', or a CMIP table name containing 'day'
+        (e.g. 'SIday')
+      - 'yearly' for 'yearly' (or 'year', 'annual', 'yr') as 'frequency', or a CMIP table name
+        containing 'yr' (e.g. 'Oyr')
+    Only 'frequency' is checked, since it is the frequency with which ArcticSeas reads the data
+    (through get_period_manager): 'ts_frequency', which other C-ESM-EP options use for their
+    time series (frequency_manager_for_diag), is not used by ArcticSeas"""
+    frequency = str(wmodel.get('frequency', '')).lower()
+    # If 'frequency' is not a key of wmodel, the default is ''
+    table = str(wmodel.get('table', '')).lower()
+    # If 'table' is not a key of wmodel, the default is ''. 'table' exists only for the CMIP5/CMIP6
+    # projects of CliMAF (e.g. table='SImon' or 'SIday'), where the frequency is often given by the
+    # table rather than by 'frequency'; it is absent for the CNRM projects and the observations, so
+    # that the tests on table below have no effect for them
+    if frequency in ('daily', 'day') or 'day' in table:
+        return 'daily'
+    if frequency in ('yearly', 'year', 'annual', 'yr') or 'yr' in table:
+        return 'yearly'
+        # yearly data would give empty curves without this check: the seasonal means keep only
+        # the years with all the months of the season, and yearly data have one value per year
+        # Handling yearly data will be added in the future
+    return None
 
 
 def covers_sea(obs_seas, label, sea):
@@ -744,7 +763,12 @@ if do_ArcticSeas_timeseries:
                                      "plotted" % (obs['ts_period'], model_label_of(obs)))
             obs['ts_period'] = 'full'
             # get_period_manager() (called below for every dataset) turns ts_period='full' into
-            # period='*', i.e. every available date
+            # period='*', i.e. every available date; here we force ts_period='full'
+            obs.setdefault('frequency', 'monthly')
+            # 'frequency' describes the data in the files: if not set by the user, we choose 'monthly' 
+            # since it is the only one handled for now. It is needed by get_period_manager(), which 
+            # reads ts_period for 'daily', 'monthly' or 'yearly' data. The check of the frequency 
+            # later will stop the atlas for 'daily' or 'yearly' with an error message.
         obs_labels = [model_label_of(obs) for obs in Wobs]
         sim_labels_all = [model_label_of(model) for model in Wmodels]
         # we keep the labels of all simulations to be able to check whether they appear twice or if their
@@ -765,11 +789,13 @@ if do_ArcticSeas_timeseries:
                                      "their settings and cache will be mixed up"
                                      % (sim_labels_all.count(label), label))
         Wdatasets = Wmodels + Wobs
-        # -- Daily data are not handled yet (seasonal means, which keep only the seasons with all
-        # -- their months, and the check of the cache, which reads the years in a monthly period,
-        # -- both expect monthly data):
-        # -- daily_labels -> labels of the daily datasets, if any
-        daily_labels = [model_label_of(model) for model in Wdatasets if is_daily(model)]
+        # -- Only monthly data are handled for now: daily and yearly data are not (seasonal means,
+        # -- which keep only the seasons with all their months, and the check of the period covered
+        # -- by the cache file, which reads the years in a monthly period, both expect monthly data):
+        # -- unhandled_labels -> 'label (daily)' or 'label (yearly)' for these datasets, if any
+        unhandled_labels = ['%s (%s)' % (model_label_of(model), unhandled_frequency(model))
+                            for model in Wdatasets if unhandled_frequency(model)]
+        # if 'daily' or 'yearly' / None results in if True / False
 
         # -- Find every distinct grid/mask actually needed by the simulations and
         # -- observations, then build/locate each of them (deduplicated by mask file)
@@ -794,14 +820,17 @@ if do_ArcticSeas_timeseries:
         # Build all required maskfiles only once thanks to the information stored in grids_needed
         # If maskfile properly built fill in available_masks
 
-        if daily_labels:
+        if unhandled_labels:
+            # if the list is not empty
             index += open_table()
             index += start_line('Error')
-            index += "This atlas does not handle daily data yet; daily dataset(s): %s. " \
-                     "Please use monthly data (frequency='monthly')." % ', '.join(daily_labels)
+            index += "This atlas only handles monthly data for now; daily or yearly dataset(s): %s. " \
+                     "Please use monthly data (frequency='monthly'), or contact virginie.guemas@meteo.fr " \
+                     "to have daily or yearly data handled." % ', '.join(unhandled_labels)
             index += close_line() + close_table()
-            print("ArcticSeas: daily data not handled yet, atlas not produced -> %s"
-                  % ', '.join(daily_labels))
+            print("ArcticSeas: only monthly data handled for now, atlas not produced -> %s "
+                  "(contact virginie.guemas@meteo.fr to have daily or yearly data handled)"
+                  % ', '.join(unhandled_labels))
 
         elif not available_masks:
             index += open_table()
