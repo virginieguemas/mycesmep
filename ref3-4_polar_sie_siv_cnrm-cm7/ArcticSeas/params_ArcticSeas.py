@@ -136,18 +136,16 @@ ArcticSeas_obs_period = 'full'
 # -- A simulation/observation missing from these dictionaries is skipped, with a message
 # -- in the log.
 ArcticSeas_gridfile = {
-    'CNRM-CM6.2 (runoffs corr)': '/cnrm/ioga/Users/guemas/gridfiles/meshmask/mesh_mask.cnrmcm6.nc',
-    'REF1': '/cnrm/ioga/Users/guemas/gridfiles/meshmask/mesh_mask.cnrmcm7.nc',
     'REF3': '/cnrm/ioga/Users/guemas/gridfiles/meshmask/mesh_mask.cnrmcm7.nc',
+    'n4arpv7.4': '/cnrm/ioga/Users/guemas/gridfiles/meshmask/mesh_mask.cnrmcm7.nc',
     # -- NSIDC polar stereographic 25 km grid (psn25, shared with CryoSat-2 RDEFT4),
     'nsidc_cdr_v6': '/cnrm/ioga/Users/guemas/gridfiles/meshmask/mesh_mask.psn25.nc',
     'cryosat2': '/cnrm/ioga/Users/guemas/gridfiles/meshmask/mesh_mask.psn25.nc',
 }
 
 ArcticSeas_maskfile = {
-    'CNRM-CM6.2 (runoffs corr)': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.ArcticSeas.cnrmcm6.nc',
-    'REF1': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.ArcticSeas.cnrmcm7.nc',
     'REF3': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.ArcticSeas.cnrmcm7.nc',
+    'n4arpv7.4': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.ArcticSeas.cnrmcm7.nc',
     'nsidc_cdr_v6': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.ArcticSeas.psn25.nc',
     'cryosat2': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.ArcticSeas.psn25.nc',
 }
@@ -186,9 +184,8 @@ ArcticSeas_workdir = '/cnrm/ioga/Users/guemas/NO_SAVE/ArcticSeas_workdir'
 # --     Where the concentration is 0, the product is 0 even if the thickness is not defined
 # --     (NaN) there.
 ArcticSeas_variable_names = {
-    'CNRM-CM6.2 (runoffs corr)': {'sic': 'siconc', 'sit': 'sivolu'},
-    'REF1': {'sic': 'siconc', 'sit': 'sivolu'},
     'REF3': {'sic': 'siconc', 'sit': 'sivolu'},
+    'n4arpv7.4': {'sic': 'siconc', 'sit': 'sivolu'},
     'nsidc_cdr_v6': {'sic': 'cdr_seaice_conc_monthly'},
     'cryosat2': {'sit': ['sea_ice_thickness', 'ice_con']},
     # -- ice_con is already a fraction in the regrouped files: no 'sic' entry needed

@@ -13,7 +13,7 @@ calias("N4CPL", 'hurs','hurs',scale=100.) #
 
 file_patterns = []
 file_patterns.append('${root}/${experiment}/${experiment}_*_monthly_${variable}_YYYY-YYYY.nc')
-cproject('N3CPL', 'experiment', 'variable','root','model')
+cproject('N3CPL', 'experiment', 'variable','root','model', sep=';')
 dataloc(project = 'N3CPL', organization = 'generic', url = file_patterns)
 calias("N3CPL", 'tos','tos',offset=273.15)
 calias("N3CPL", 'thetao','thetao',offset=273.15)
