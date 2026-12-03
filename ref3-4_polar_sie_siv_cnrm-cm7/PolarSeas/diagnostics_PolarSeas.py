@@ -2,13 +2,14 @@
 # --                                                                                                    - \
 # --      Scientific diagnostics for the                                                                 - \
 # --          CliMAF Earth System Model Evaluation Platform                                               - |
-# --      diagnostics_ArcticSeas.py                                                                       - |
+# --      diagnostics_PolarSeas.py                                                                        - |
 # --        ==> add html code to 'index' (initialized with 'header')                                      - |
 # --            using the CliMAF html toolbox (start_line, cell, close_table... )                         - |
-# --            to create the Arctic Seas atlas page                                                      - |
+# --            to create the Polar Seas atlas page                                                       - |
 # --                                                                                                      - |
 # --      Time series of sea ice extent (sic) and sea ice volume (sit) computed as an                     - |
-# --      area-weighted sum over each Arctic sea, using the external script comp_seaiceindex.py           - |
+# --      area-weighted sum over each Arctic and/or Antarctic sea (PolarSeas_WhichPole), using the        - |
+#         external script comp_seaiceindex.py                                                             - |
 #         (sea_ice_diag_tools repository) applied to a mask file describing the individual seas and       - |
 #         a grid file giving the cell areas. If not provided by the user, the mask file for the           - |
 #         individual seas is computed by create_mask_regions.py from the sea_ice_diag_tools repository    - |
@@ -47,8 +48,8 @@ def sanitize(name):
 
 
 def model_label_of(wmodel):
-    """Identifier for a simulation or an observation, used to look it up in the ArcticSeas_*
-    per-simulation dictionaries (params_ArcticSeas.py) and in log/error messages: its
+    """Identifier for a simulation or an observation, used to look it up in the PolarSeas_*
+    per-simulation dictionaries (params_PolarSeas.py) and in log/error messages: its
     customname if defined, else its experiment if defined (simulations), else its project if
     defined (observations, which usually have no experiment), else unknown dataset."""
     return wmodel.get('customname', wmodel.get('experiment', wmodel.get('project', 'unknown dataset')))
@@ -57,9 +58,9 @@ def model_label_of(wmodel):
 # -- Generic name for the variables on which the area-weighted sum should be
 # -- computed : 'sic' -> sea ice extent, 'sit' -> sea ice volume.
 # -- Fixed names (not a user parameter). A correspondance is set in
-# -- params_ArcticSeas.py to find actual netcdf variable for a given
-# -- simulation through ArcticSeas_variable_names.
-ARCTIC_SEAS_VARIABLES = ['sic', 'sit']
+# -- params_PolarSeas.py to find actual netcdf variable for a given
+# -- simulation through PolarSeas_variable_names.
+SEA_ICE_VARIABLES = ['sic', 'sit']
 
 # -- File names for the cache files (stored in one directory per experiment)
 # -- sie/siv = sea ice extent/volume (area-weighted sum)
@@ -74,7 +75,7 @@ CACHE_VARIABLE_LABELS = {
 # -- of the sea on the grid of the simulation/observation (in m2)
 SEA_AREA_ATTRIBUTE = 'total_area_m2'  # at the time of writing
 
-# -- (color, linestyle) for the observations (ArcticSeas_obs), so that
+# -- (color, linestyle) for the observations (PolarSeas_obs), so that
 # -- they stand out from the simulations (colors of SIM_COLORS, solid lines)
 OBS_STYLES = [('black', '-'), ('black', '--'), ('black', ':'), ('black', '-.'),
               ('grey', '-'), ('grey', '--'), ('grey', ':'), ('grey', '-.')]
@@ -85,6 +86,35 @@ OBS_STYLES = [('black', '-'), ('black', '--'), ('black', ':'), ('black', '-.'),
 # -- when other simulations are missing from some of them (colors repeat beyond 9 simulations)
 SIM_COLORS = ['tab:blue', 'tab:orange', 'tab:green', 'tab:red', 'tab:purple',
               'tab:brown', 'tab:pink', 'tab:olive', 'tab:cyan']
+
+# -- Accepted values of PolarSeas_WhichPole (params_PolarSeas.py), compared after str() and
+# -- lower(), so that 'North', 'north', 'N', 'n', 'South', 'south', 'S', 's', 'both', 'Both' and
+# -- 2 (integer or string) are all understood, and the pole(s) they stand for
+WHICHPOLE_VALUES = {
+    'north': ['north'],
+    'n': ['north'],
+    'south': ['south'],
+    's': ['south'],
+    'both': ['north', 'south'],
+    '2': ['north', 'south'],
+}
+
+# -- Settings of each pole: name used in the titles, prefix of its optional parameters in
+# -- params_PolarSeas.py (Arctic_latcutoff, Arctic_seas_list, Antarctic_latcutoff,
+# -- Antarctic_seas_list) and polar map written by check_masks.py
+POLE_SETTINGS = {
+    'north': dict(name='Arctic', check_masks_png='check_masks_arctic.png'),
+    'south': dict(name='Antarctic', check_masks_png='check_masks_antarctic.png'),
+}
+
+# -- Name of the latitude variable of the grid files, used to find the hemisphere of each sea
+# -- when <Arctic/Antarctic>_seas_list is not provided, if the mask file does not give it in its
+# -- attribute 'based_on_latitude' (written by create_mask_regions.py)
+DEFAULT_LATITUDE_NAME = 'gphit'
+
+# -- Default southernmost (northernmost for the Antarctic) absolute latitude shown on the polar
+# -- maps of the seas, as in check_masks.py
+DEFAULT_LATCUTOFF = 45.
 
 
 def latest_year_of_wmodel(wmodel):
@@ -135,7 +165,7 @@ SEA_WARNING_PATTERN = re.compile(r"Missing values found in field for sea '([^']+
 # (?: ... )? recognizes this optional text without capturing it as group(2)
 # \([^)]*\) means any characters between parentheses except a closing parenthesis
 # WARNING : if the comp_seaiceindex message were to change, the change should be reflected in
-# SEA_WARNING_PATTERN otherwise the ArcticSeas option could not detect it
+# SEA_WARNING_PATTERN otherwise the PolarSeas component could not detect it
 
 
 def report_failed_comput(message_failed_comput, message):
@@ -147,7 +177,7 @@ def report_failed_comput(message_failed_comput, message):
     message_failed_comput, but also the warning messages about wrong user settings in
     message_warnings: those which do not prevent the computation (a default value is used
     instead, or some results may be missing or incorrectly labelled)."""
-    print("ArcticSeas: " + message)
+    print("PolarSeas: " + message)
     if message not in message_failed_comput:
         message_failed_comput.append(message)
 
@@ -195,7 +225,7 @@ def read_sea_warnings(cache_file):
 
 
 def is_daily(wmodel):
-    """True if the dataset described by the dictionary wmodel (datasets_setup.py or ArcticSeas_obs)
+    """True if the dataset described by the dictionary wmodel (datasets_setup.py or PolarSeas_obs)
     holds daily data, which this atlas does not handle yet: 'daily' (or 'day') as 'frequency' or
     'ts_frequency', or a CMIP table name containing 'day' (e.g. 'SIday')."""
     frequencies = [str(wmodel.get(key, '')).lower() for key in ('frequency', 'ts_frequency')]
@@ -205,7 +235,7 @@ def is_daily(wmodel):
 
 def covers_sea(obs_seas, label, sea):
     """False if the observation product designated by label is restricted, by the key 'seas'
-    of its ArcticSeas_obs entry (sent here through the dictionary obs_seas), to a list of seas
+    of its PolarSeas_obs entry (sent here through the dictionary obs_seas), to a list of seas
     which does not include the sea named sea (e.g. this product does not cover that sea);
     True otherwise (simulations, and observations without such a restriction).
     If obs_seas gives None for a label, or has no entry for it (simulations), this function returns
@@ -230,8 +260,8 @@ def sea_areas_text(sea, label_groups, seaindex_files):
         area = None
         for label in labels:
             # The area is read in the cache of the first dataset of the group which has one
-            for variable in ARCTIC_SEAS_VARIABLES:
-                # We loop on the Arctic variables just in case some are missing because it is the
+            for variable in SEA_ICE_VARIABLES:
+                # We loop on the sea ice variables just in case some are missing because it is the
                 # same land/sea mask for all variables of a given experiment but observations often
                 # have only one of the variables
                 outfile = seaindex_files.get(variable, dict()).get(label)
@@ -270,7 +300,7 @@ def chunked_in_time(da, chunk_time):
     try:
         return da.chunk({da.dims[0]: chunk_time})
     except (ImportError, ValueError) as e:
-        print("ArcticSeas: data could not be chunked (is dask installed ?), read at once -> %s" % e)
+        print("PolarSeas: data could not be chunked (is dask installed ?), read at once -> %s" % e)
         return da
 
 
@@ -413,7 +443,7 @@ def plotted_series(da, months, period='full'):
     """Returns a tuple (x values, y values) to be plotted from a monthly time series
     da which already holds at this stage the data in the units to be plotted (e.g. /1e12)
     months can be None or a list of numbers between 1 and 12 computed by
-    season_months from a season of ArcticSeas_seasons provided in params_ArcticSeas.py,
+    season_months from a season of PolarSeas_seasons provided in params_PolarSeas.py,
     If months is None, the function returns the original da monthly values together with
     its original monthly time axis.
     If months is a list of months, this functions computes seasonal averages through
@@ -446,7 +476,7 @@ def obs_climatology_curve(da, clim_period, months, sim_times):
     of the experiments. For annual or seasonal means, a single mean value is repeated each
     year. For monthly climatologies, the mean of each calendar month is repeated in cycles.
     The input argument months is the list of calendar months of the season (obtained by
-    season_months), or None for monthly values (for 'monthly' in ArcticSeas_seasons).
+    season_months), or None for monthly values (for 'monthly' in PolarSeas_seasons).
     The output is a tuple :
     (values along sim_times, first year, last year of the climatology), or None if no
     observation falls within clim_period.
@@ -490,27 +520,23 @@ def obs_climatology_curve(da, clim_period, months, sim_times):
     return values, int(years.min()), int(years.max())
 
 
-if do_ArcticSeas_timeseries:
-    #
-    # ==> -- Open the section and an html file - Function from CLIMAF library
-    # -----------------------------------------------------------------------------------------
-    index += section("Sea ice extent and volume per Arctic sea", level=4)
+if do_PolarSeas_timeseries:
     #
     # ==> -- Control the size of the thumbnail -> thumbN_size
     # Note: thumbnail_size is None in share/default/default_atlas_settings.py, and can be set
-    # in params_ArcticSeas.py (only read for this component); thumbnail_size_global otherwise
+    # in params_PolarSeas.py (only read for this component); thumbnail_size_global otherwise
     # -----------------------------------------------------------------------------------------
     if thumbnail_size:
         thumbN_size = thumbnail_size
     else:
         thumbN_size = thumbnail_size_global
     #
-    # ==> -- Season(s) from ArcticSeas_seasons in params_ArcticSeas.py: a single season or a list of
+    # ==> -- Season(s) from PolarSeas_seasons in params_PolarSeas.py: a single season or a list of
     # ==> -- seasons. Each season can be 'ANM', a series of month initials such as 'DJF' or 'NDJFMA',
-    # ==> -- or 'monthly' for monthly values. If ArcticSeas_seasons is not provided or provided with
+    # ==> -- or 'monthly' for monthly values. If PolarSeas_seasons is not provided or provided with
     # ==> -- only invalid seasons, 'ANM' (annual means) is used. An invalid season is skipped.
     # -----------------------------------------------------------------------------------------
-    requested_seasons = ArcticSeas_seasons if 'ArcticSeas_seasons' in dir() else 'ANM'
+    requested_seasons = PolarSeas_seasons if 'PolarSeas_seasons' in dir() else 'ANM'
     if isinstance(requested_seasons, str):
         requested_seasons = [requested_seasons]
         # requested_seasons becomes a list of strings, one for each season
@@ -519,13 +545,13 @@ if do_ArcticSeas_timeseries:
     # the figures in addition to the logs : invalid season, missing grid, mask, data...
     message_failed_comput = []
     # message_warnings gathers, the same way (through report_failed_comput), the messages about
-    # settings of params_ArcticSeas.py or datasets_setup.py which are probably wrong but do not
+    # settings of params_PolarSeas.py or datasets_setup.py which are probably wrong but do not
     # prevent the computation (a default value is used instead, or the results may be affected);
     # they are shown in red on the atlas page with 'Warning - ' instead of 'Not computed - '
     message_warnings = []
     season_specs = []
     # season_specs is a list of (season_label, season_month_list) tuples, one (label, month) tuple
-    # for each valid season, in the order given by ArcticSeas_seasons (season_month_list is None
+    # for each valid season, in the order given by PolarSeas_seasons (season_month_list is None
     # for 'monthly'); the figures are produced, and gathered in the atlas page, season by season
     for season in requested_seasons:
         season = str(season) # Only in case of typing error - error message printed with this
@@ -548,89 +574,140 @@ if do_ArcticSeas_timeseries:
             # pointing at the months it includes
     if not season_specs:
         report_failed_comput(message_failed_comput,
-                             "no valid season in ArcticSeas_seasons, using 'ANM' (annual means) instead")
+                             "no valid season in PolarSeas_seasons, using 'ANM' (annual means) instead")
         season_specs = [('ANM', season_months('ANM'))]
         # we use annual means if no valid season was specified by the user
     #
-    # ==> -- Southernmost latitude shown on the polar maps of the Arctic seas (ArcticSeas_latcutoff
-    # ==> -- in params_ArcticSeas.py; 45 by default, as in check_masks.py)
+    # ==> -- Pole(s) to plot (PolarSeas_WhichPole in params_PolarSeas.py): 'North' (Arctic seas),
+    # ==> -- 'South' (Antarctic seas) or 'both' (Arctic part then Antarctic part of the page);
+    # ==> -- 'North' if not provided or invalid
     # -----------------------------------------------------------------------------------------
-    map_latcutoff = float(ArcticSeas_latcutoff) \
-        if 'ArcticSeas_latcutoff' in dir() and ArcticSeas_latcutoff is not None else 45.
+    which_pole = PolarSeas_WhichPole if 'PolarSeas_WhichPole' in dir() else 'North'
+    poles = WHICHPOLE_VALUES.get(str(which_pole).strip().lower())
+    # str() for the integer 2, strip() for spaces typed around the value, lower() for 'North'/'N'...
+    # poles is None if the value is not a key of WHICHPOLE_VALUES
+    if poles is None:
+        report_failed_comput(message_warnings, "PolarSeas_WhichPole = %r should be 'North' (or 'north', "
+                             "'N'), 'South' (or 'south', 'S') or 'both' (or 2), using 'North'" % (which_pole,))
+        # %r shows the value with its quotes if it is a string, so that a wrong type is visible
+        poles = WHICHPOLE_VALUES['north']
+    #
+    # ==> -- Settings specific to each pole (optional, in params_PolarSeas.py):
+    # ==> --   <Arctic/Antarctic>_latcutoff : absolute latitude at which the polar maps of the seas
+    # ==> --                                  are cut off (DEFAULT_LATCUTOFF if not provided)
+    # ==> --   <Arctic/Antarctic>_seas_list : seas to plot (if not provided: all the seas of the mask
+    # ==> --                                  files lying in the hemisphere of this pole, see below)
+    # ==> -- pole_specs : pole -> dict(name, latcutoff, seas_list, check_masks_png), for the pole(s) to plot
+    # -----------------------------------------------------------------------------------------
+    pole_specs = dict()
+    for pole in poles:
+        pole_name = POLE_SETTINGS[pole]['name']
+        # pole_name is 'Arctic' or 'Antarctic', the prefix of the parameters of this pole
+        latcutoff = globals().get(pole_name + '_latcutoff')
+        # globals() is the dictionary of all the variables defined so far, including those of
+        # params_PolarSeas.py; get returns None if <pole_name>_latcutoff is not defined there
+        if latcutoff is None:
+            latcutoff = DEFAULT_LATCUTOFF
+        elif not isinstance(latcutoff, (int, float)) or not 0. < abs(latcutoff) < 90.:
+            report_failed_comput(message_warnings, "%s_latcutoff = %r should be a latitude between 0 and 90, "
+                                 "using %g" % (pole_name, latcutoff, DEFAULT_LATCUTOFF))
+            latcutoff = DEFAULT_LATCUTOFF
+        latcutoff = abs(float(latcutoff))
+        # check_masks.py expects an absolute latitude (e.g. 50 for 50S): -50 is accepted as well
+        seas_list = globals().get(pole_name + '_seas_list')
+        if isinstance(seas_list, str):
+            seas_list = [seas_list]
+            # a single sea given as a string becomes a list
+        if seas_list is not None and not isinstance(seas_list, (list, tuple)):
+            report_failed_comput(message_warnings, "%s_seas_list = %r should be a list of sea names, using "
+                                 "all the seas of the mask files in this hemisphere" % (pole_name, seas_list))
+            seas_list = None
+        if not seas_list:
+            # not provided, None or empty list: None, all the seas of the mask files lying in the
+            # hemisphere of this pole are plotted (seas_per_pole below)
+            seas_list = None
+        pole_specs[pole] = dict(name=pole_name, latcutoff=latcutoff,
+                                seas_list=None if seas_list is None else list(seas_list),
+                                check_masks_png=POLE_SETTINGS[pole]['check_masks_png'])
+    #
+    # ==> -- Open the section and an html file - Function from CLIMAF library
+    # -----------------------------------------------------------------------------------------
+    index += section("Sea ice extent and volume per %s sea"
+                     % ' and '.join(pole_specs[pole]['name'] for pole in poles), level=4)
     #
     # ==> -- Number of time steps read at once when processing the data (None: all at once)
     # -----------------------------------------------------------------------------------------
-    chunk_time = ArcticSeas_chunk_time if 'ArcticSeas_chunk_time' in dir() else None
+    chunk_time = PolarSeas_chunk_time if 'PolarSeas_chunk_time' in dir() else None
     #
     # ==> -- Concentration threshold (fraction) above which a grid cell counts in the sea ice extent
     # -----------------------------------------------------------------------------------------
-    extent_threshold = ArcticSeas_extent_threshold if 'ArcticSeas_extent_threshold' in dir() else 0.15
+    extent_threshold = PolarSeas_extent_threshold if 'PolarSeas_extent_threshold' in dir() else 0.15
     if not isinstance(extent_threshold, (int, float)) or not 0. < extent_threshold <= 1.:
         # e.g. 15 instead of 0.15: no grid cell would reach it, and the extent would be 0
-        report_failed_comput(message_warnings, "ArcticSeas_extent_threshold = %s should be a fraction "
+        report_failed_comput(message_warnings, "PolarSeas_extent_threshold = %s should be a fraction "
                              "between 0 and 1 (e.g. 0.15 for 15%%), using 0.15" % extent_threshold)
         extent_threshold = 0.15
     #
     # ==> -- What to plot when some simulations are missing for a sea/variable
     # -----------------------------------------------------------------------------------------
-    on_missing_simulations = ArcticSeas_on_missing_simulations \
-        if 'ArcticSeas_on_missing_simulations' in dir() else 'error'
+    on_missing_simulations = PolarSeas_on_missing_simulations \
+        if 'PolarSeas_on_missing_simulations' in dir() else 'error'
     if on_missing_simulations not in ('error', 'partial'):
-        report_failed_comput(message_warnings, "ArcticSeas_on_missing_simulations = '%s' should be "
+        report_failed_comput(message_warnings, "PolarSeas_on_missing_simulations = '%s' should be "
                              "'error' or 'partial', using 'error'" % on_missing_simulations)
         on_missing_simulations = 'error'
     #
-    # Working directory (ArcticSeas_workdir in params_ArcticSeas.py, or ArcticSeas_workfiles
+    # Working directory (PolarSeas_workdir in params_PolarSeas.py, or PolarSeas_workfiles
     # under the execution directory by default), created if non-existant already
     # -----------------------------------------------------------------------------------------
-    if 'ArcticSeas_workdir' in dir() and ArcticSeas_workdir:
-        workdir = ArcticSeas_workdir
+    if 'PolarSeas_workdir' in dir() and PolarSeas_workdir:
+        workdir = PolarSeas_workdir
     else:
-        workdir = os.path.join(getcwd(), 'ArcticSeas_workfiles')
+        workdir = os.path.join(getcwd(), 'PolarSeas_workfiles')
     if not os.path.isdir(workdir):
         os.makedirs(workdir)
     #
-    # Complete path to the scripts required for the diagnostics under ArcticSeas
+    # Complete path to the scripts required for the diagnostics under PolarSeas
     # -----------------------------------------------------------------------------------------
-    comp_seaiceindex_script = os.path.join(ArcticSeas_tools_dir, 'comp_seaiceindex.py')
-    create_mask_regions_script = os.path.join(ArcticSeas_tools_dir, 'masks', 'create_mask_regions.py')
-    check_masks_script = os.path.join(ArcticSeas_tools_dir, 'masks', 'check_masks.py')
+    comp_seaiceindex_script = os.path.join(PolarSeas_tools_dir, 'comp_seaiceindex.py')
+    create_mask_regions_script = os.path.join(PolarSeas_tools_dir, 'masks', 'create_mask_regions.py')
+    check_masks_script = os.path.join(PolarSeas_tools_dir, 'masks', 'check_masks.py')
     #
     # Writing error messages in the html page - functions used from CLIMAF library
     # -----------------------------------------------------------------------------------------
     if not os.path.exists(comp_seaiceindex_script):
         index += open_table()
         index += start_line('Error')
-        index += "comp_seaiceindex.py not found at %s ; check ArcticSeas_tools_dir in params_ArcticSeas.py" \
+        index += "comp_seaiceindex.py not found at %s ; check PolarSeas_tools_dir in params_PolarSeas.py" \
                   % comp_seaiceindex_script
         index += close_line() + close_table()
-        print("ArcticSeas: comp_seaiceindex.py not found at %s ; check ArcticSeas_tools_dir in "
-              "params_ArcticSeas.py, atlas not produced" % comp_seaiceindex_script)
+        print("PolarSeas: comp_seaiceindex.py not found at %s ; check PolarSeas_tools_dir in "
+              "params_PolarSeas.py, atlas not produced" % comp_seaiceindex_script)
 
     else:
         # -- Simulations may not all share the same grid/land-sea mask (different NEMO
-        # -- configurations, resolutions...). ArcticSeas_gridfile and ArcticSeas_maskfile
-        # -- (params_ArcticSeas.py) are dictionaries giving, for each simulation (keyed by
+        # -- configurations, resolutions...). PolarSeas_gridfile and PolarSeas_maskfile
+        # -- (params_PolarSeas.py) are dictionaries giving, for each simulation (keyed by
         # -- its 'customname', or its 'experiment' if it has none), the grid description file
-        # -- to use and the matching Arctic-seas mask file (built on demand if missing). A
+        # -- to use and the matching polar seas mask file (built on demand if missing). A
         # -- simulation with a grid file but no mask file entry gets one derived automatically
-        # -- from its grid file's name, under ArcticSeas_cache_dir.
+        # -- from its grid file's name, under PolarSeas_cache_dir.
         # -- Simulations sharing the same grid should repeat the same paths: the mask itself is
         # -- then only built once.
         # -----------------------------------------------------------------------------------------
         def resolve_grid_and_mask(wmodel):
-            """Returns the complete path for the gridfile if defined in params_ArcticSeas.py (None
+            """Returns the complete path for the gridfile if defined in params_PolarSeas.py (None
                if not), the matching maskfile (declared, or derived from the gridfile name if not),
                and the model_label to use for the plots"""
             model_label = model_label_of(wmodel)
-            if model_label not in ArcticSeas_gridfile:
+            if model_label not in PolarSeas_gridfile:
                 return None, None, model_label
-            gridfile = ArcticSeas_gridfile[model_label]
-            if model_label in ArcticSeas_maskfile:
-                maskfile = ArcticSeas_maskfile[model_label]
+            gridfile = PolarSeas_gridfile[model_label]
+            if model_label in PolarSeas_maskfile:
+                maskfile = PolarSeas_maskfile[model_label]
             else:
-                # -- No mask file declared for this simulation in ArcticSeas_maskfile: derive
-                # -- automatically a name from its grid file's name, under ArcticSeas_cache_dir.
+                # -- No mask file declared for this simulation in PolarSeas_maskfile: derive
+                # -- automatically a name from its grid file's name, under PolarSeas_cache_dir.
                 # -- It does not need to exist yet -- ensure_mask() below builds it on demand,
                 # -- exactly like any explicitly declared mask file.
                 # -- We start from the name of the gridfile without the path and the extension
@@ -640,7 +717,7 @@ if do_ArcticSeas_timeseries:
                 for token in ('mesh_mask', 'meshmask'):
                     grid_name = grid_name.replace(token, '')
                 grid_name = grid_name.strip('._-')
-                maskfile = os.path.join(ArcticSeas_cache_dir, 'masks', 'mask.ArcticSeas.%s.nc' % grid_name)
+                maskfile = os.path.join(PolarSeas_cache_dir, 'masks', 'mask.PolarSeas.%s.nc' % grid_name)
             return gridfile, maskfile, model_label
 
         def ensure_mask(gridfile, maskfile):
@@ -648,7 +725,7 @@ if do_ArcticSeas_timeseries:
             if os.path.exists(maskfile):
                 return True
             if not os.path.exists(create_mask_regions_script):
-                print("ArcticSeas: create_mask_regions.py not found at %s ; cannot build %s"
+                print("PolarSeas: create_mask_regions.py not found at %s ; cannot build %s"
                       % (create_mask_regions_script, maskfile))
                 return False
             mask_dir = os.path.dirname(maskfile)
@@ -663,52 +740,64 @@ if do_ArcticSeas_timeseries:
                                  '--maskfile', gridfile, '--gridfile', gridfile,
                                  '--out', maskfile], check=True)
             except Exception as e:
-                print("ArcticSeas: create_mask_regions.py failed for %s -> %s" % (maskfile, e))
+                print("PolarSeas: create_mask_regions.py failed for %s -> %s" % (maskfile, e))
             return os.path.exists(maskfile)
 
-        def ensure_check_masks_plot(gridfile, maskfile, label):
-            """(Re-)run check_masks.py for this grid and label (list of the simulations/observations
-            sharing this grid) if its plot is missing or predates maskfile.
+        def ensure_check_masks_plot(gridfile, maskfile, label, pole):
+            """(Re-)run check_masks.py for this grid, label (list of the simulations/observations
+            sharing this grid) and pole ('north' or 'south') if its plot is missing or predates
+            maskfile.
             check_masks.py always writes fixed relative filenames ('check_masks_arctic.png',
             'check_masks_antarctic.png') in its current directory -- run it in workdir and
-            immediately rename the Arctic one to
-            <mask file name without .nc>_lat<latcutoff>_<label>.png, so every distinct grid ends
-            up with its own plot name, and a new latcutoff or a new label (e.g. a new observation
-            on the same grid) gives a new plot. MPLBACKEND=Agg avoids the script's closing
+            immediately rename the one of this pole to
+            <mask file name without .nc>_<Arctic/Antarctic>_lat<latcutoff>_<label>.png, so every
+            distinct grid and pole ends up with its own plot name, and a new latcutoff or a new
+            label (e.g. a new observation on the same grid) gives a new plot. The plot of the other
+            pole is removed: it is built with the latcutoff of this pole, and is (re)built by its
+            own call when that pole is plotted. MPLBACKEND=Agg avoids the script's closing
             plt.show() blocking/failing headless."""
-            png = os.path.join(workdir, '%s_lat%g_%s.png' % (os.path.splitext(os.path.basename(maskfile))[0],
-                                                             map_latcutoff, sanitize(label)))
+            latcutoff = pole_specs[pole]['latcutoff']
+            png = os.path.join(workdir, '%s_%s_lat%g_%s.png' % (os.path.splitext(os.path.basename(maskfile))[0],
+                                                                pole_specs[pole]['name'], latcutoff,
+                                                                sanitize(label)))
             # -- sanitize(label): spaces, commas, parentheses... of the label replaced by '_'
             need = not os.path.exists(png) or os.path.getmtime(png) < os.path.getmtime(maskfile)
             if need and os.path.exists(check_masks_script):
                 try:
-                    # -- --latcutoff: southernmost latitude shown on the polar map
+                    # -- --latcutoff: absolute latitude at which the polar map is cut off
                     subprocess.run(['python3', check_masks_script,
                                      '--gridfile', gridfile, '--mask', maskfile, '--label', label,
-                                     '--latcutoff', str(map_latcutoff)],
+                                     '--latcutoff', str(latcutoff)],
                                     cwd=workdir, check=True, env=dict(os.environ, MPLBACKEND='Agg'))
-                    generated = os.path.join(workdir, 'check_masks_arctic.png')
-                    if os.path.exists(generated):
-                        os.replace(generated, png)
+                    for other_pole, settings in POLE_SETTINGS.items():
+                        generated = os.path.join(workdir, settings['check_masks_png'])
+                        if not os.path.exists(generated):
+                            continue
+                        if other_pole == pole:
+                            os.replace(generated, png)
+                            # the plot of this pole gets its final name
+                        else:
+                            os.remove(generated)
+                            # the plot of the other pole is not kept
                 except Exception as e:
-                    print("ArcticSeas: check_masks.py failed for %s -> %s" % (label, e))
+                    print("PolarSeas: check_masks.py failed for %s -> %s" % (label, e))
             return png if os.path.exists(png) else None
             # WARNING : Remove plot for missing seas
 
         # -- Datasets to process: the simulations of `models` (datasets_setup.py) followed by the
-        # -- observations of ArcticSeas_obs (params_ArcticSeas.py)
+        # -- observations of PolarSeas_obs (params_PolarSeas.py)
         # -----------------------------------------------------------------------------------------
         # -- We do not change models so we do not really need that copy but for safety
         Wmodels = copy.deepcopy(models)
-        # -- Observational references (params_ArcticSeas.py) go through exactly the same
+        # -- Observational references (params_PolarSeas.py) go through exactly the same
         # -- processing as the simulations; their treatment is different only when checking for
         # -- missing observations, when computing their climatologies and when plotting
-        Wobs = copy.deepcopy(ArcticSeas_obs) if 'ArcticSeas_obs' in dir() and ArcticSeas_obs else []
-        # -- How each observation is plotted (see ArcticSeas_obs_display/ArcticSeas_obs_period
-        # -- in params_ArcticSeas.py, overridden by 'obs_display'/'obs_period' in each obs
-        # -- dictionary of ArcticSeas_obs)
-        default_obs_display = ArcticSeas_obs_display if 'ArcticSeas_obs_display' in dir() else 'real'
-        default_obs_period = ArcticSeas_obs_period if 'ArcticSeas_obs_period' in dir() else 'sim'
+        Wobs = copy.deepcopy(PolarSeas_obs) if 'PolarSeas_obs' in dir() and PolarSeas_obs else []
+        # -- How each observation is plotted (see PolarSeas_obs_display/PolarSeas_obs_period
+        # -- in params_PolarSeas.py, overridden by 'obs_display'/'obs_period' in each obs
+        # -- dictionary of PolarSeas_obs)
+        default_obs_display = PolarSeas_obs_display if 'PolarSeas_obs_display' in dir() else 'real'
+        default_obs_period = PolarSeas_obs_period if 'PolarSeas_obs_period' in dir() else 'sim'
         obs_settings = dict()  # obs label -> (obs_display, obs_period)
         obs_seas = dict()  # obs label -> list of the seas it covers (key 'seas'), None for all the seas
         for obs in Wobs:
@@ -743,8 +832,8 @@ if do_ArcticSeas_timeseries:
             # labels for clarity
             if sim_labels_all.count(label) > 1:
                 # we count how many times label is in the sim_labels_all list
-                # two simulations with the same label share the same settings (ArcticSeas_gridfile,
-                # ArcticSeas_variable_names...) and the same cache files: one overwrites the other
+                # two simulations with the same label share the same settings (PolarSeas_gridfile,
+                # PolarSeas_variable_names...) and the same cache files: one overwrites the other
                 report_failed_comput(message_warnings, "%d simulations share the label %s in "
                                      "datasets_setup.py; give them different customnames, otherwise "
                                      "their settings and cache will be mixed up"
@@ -764,7 +853,7 @@ if do_ArcticSeas_timeseries:
         for model in Wdatasets:
             gridfile, maskfile, label = resolve_grid_and_mask(model)
             if gridfile is None:
-                print("ArcticSeas: no ArcticSeas_gridfile/ArcticSeas_maskfile entry for %s, skipping"
+                print("PolarSeas: no PolarSeas_gridfile/PolarSeas_maskfile entry for %s, skipping"
                       % label)
                 continue
             if maskfile in grids_needed:
@@ -785,39 +874,25 @@ if do_ArcticSeas_timeseries:
             index += "This atlas does not handle daily data yet; daily dataset(s): %s. " \
                      "Please use monthly data (frequency='monthly')." % ', '.join(daily_labels)
             index += close_line() + close_table()
-            print("ArcticSeas: daily data not handled yet, atlas not produced -> %s"
+            print("PolarSeas: daily data not handled yet, atlas not produced -> %s"
                   % ', '.join(daily_labels))
 
         elif not available_masks:
             index += open_table()
             index += start_line('Error')
-            index += "No Arctic seas mask file could be found or built for any of the " \
+            index += "No polar seas mask file could be found or built for any of the " \
                       "simulations or observations (see the job log for details)."
             index += close_line() + close_table()
 
         # Finally !!! We have everything we need to run the actual diagnostics
         # --------------------------------------------------------------------------------------------
         else:
-            # -- Plot of the Arctic seas geometry, one per distinct grid (not one per
-            # -- simulation: the label already lists every simulation sharing that grid)
-            # -----------------------------------------------------------------------------------------
-            index += open_table()
-            index += start_line('Arctic seas')
-            for maskfile, (gridfile, shared_labels) in available_masks.items():
-                combined_label = ', '.join(shared_labels)
-                png = ensure_check_masks_plot(gridfile, maskfile, combined_label)
-                if png:
-                    index += cell(combined_label, png, thumbnail=thumbN_size, hover=hover,
-                                   **alternative_dir)
-                # Options thumbnail, hover, alternative_dir set globally in C-ESM-EP, check those in
-                # case of issues with the plotting on the html
-            index += close_line() + close_table()
-
-            # -- Links to the sections of the page holding the figures of each season
-            # -- (anchors season_<label>, set before each season section below)
-            season_links = ' | '.join('<a href="#season_%s">%s</a>' % (sanitize(season_label), season_label)
-                                      for (season_label, season_month_list) in season_specs)
-            index += '<p style="text-align:center; font-size:150%">Seasons: ' + season_links + '</p>\n'
+            # -- With both poles, links to the Arctic and Antarctic parts of the page (anchors
+            # -- pole_<north/south>, set before each part below)
+            if len(poles) > 1:
+                pole_links = ' | '.join('<a href="#pole_%s">%s</a>' % (pole, pole_specs[pole]['name'])
+                                        for pole in poles)
+                index += '<p style="text-align:center; font-size:150%">Poles: ' + pole_links + '</p>\n'
 
             # -- Get the list of seas from all the mask files: they should all describe the same
             # -- set of named seas (netcdf variable names, e.g. 'barentse'), discretized on
@@ -830,9 +905,14 @@ if do_ArcticSeas_timeseries:
             available_seas = []
             sea_display_names = dict()  # sea -> its long_name (e.g. 'Barents Sea')
             seas_per_maskfile = dict()  # maskfile -> list of its seas
-            for maskfile in available_masks:
+            seas_without_points = dict()  # maskfile -> list of its seas without any point on its grid
+            sea_hemispheres = dict()  # sea -> set of the hemispheres ('north'/'south') of its points,
+            # over all the mask files (only needed for a pole without <Arctic/Antarctic>_seas_list)
+            find_hemispheres = any(pole_specs[pole]['seas_list'] is None for pole in poles)
+            # True if at least one pole has no list of seas: all the seas of its hemisphere are plotted
+            for maskfile, (gridfile, labels) in available_masks.items():
                 # available_masks is a dictionary, its entries/keys are the complete path and filenames
-                # of the available maskfiles
+                # of the available maskfiles, its values the gridfile and labels using that maskfile
                 with xr.open_dataset(maskfile) as mask_ds:
                     seas_per_maskfile[maskfile] = list(mask_ds.data_vars)
                     # the list of variables of sea masks becomes a simple list of strings with the sea names
@@ -844,27 +924,71 @@ if do_ArcticSeas_timeseries:
                             sea_display_names[sea] = mask_ds[sea].attrs.get('long_name', sea)
                             # we get the long name for each sea, potentially overwriting it if the long
                             # name of the last mask file is different
+                    seas_without_points[maskfile] = [sea for sea in mask_ds.data_vars
+                                                     if not (mask_ds[sea] == 1).any()]
+                    # seas which have no point (mask == 1, as in comp_seaiceindex.py) on the grid of this
+                    # mask file, e.g. the Antarctic seas on a grid covering the Arctic only
+                    if not find_hemispheres:
+                        continue
+                    # -- Hemisphere(s) of the points of each sea of this mask file, from the latitudes
+                    # -- of its grid file: name of the latitude variable written by create_mask_regions.py
+                    # -- in the attribute 'based_on_latitude' of the mask file (gphit if not there)
+                    lat_name = mask_ds.attrs.get('based_on_latitude', DEFAULT_LATITUDE_NAME)
+                    try:
+                        with xr.open_dataset(gridfile) as grid_ds:
+                            latitude = grid_ds[lat_name].squeeze(drop=True).values
+                            # squeeze removes the dimensions of length 1 (e.g. time) to keep (y, x)
+                    except Exception as e:
+                        report_failed_comput(message_warnings, "latitudes %s of the grid file %s could not be "
+                                             "read (%s): the seas of the mask file %s are not sorted by "
+                                             "hemisphere" % (lat_name, gridfile, e, maskfile))
+                        continue
+                    for sea in mask_ds.data_vars:
+                        sea_mask = mask_ds[sea].squeeze(drop=True).values == 1
+                        # True on the points of the sea, as in comp_seaiceindex.py (mask == 1)
+                        if sea_mask.shape != latitude.shape:
+                            continue
+                        sea_latitudes = latitude[sea_mask]
+                        # latitudes of the points of the sea only (none if the sea is not on this grid,
+                        # e.g. Antarctic seas on a grid of the Arctic only)
+                        if (sea_latitudes > 0).any():
+                            sea_hemispheres.setdefault(sea, set()).add('north')
+                        if (sea_latitudes < 0).any():
+                            sea_hemispheres.setdefault(sea, set()).add('south')
             #
-            # -- Determine which seas to plot according to params_ArcticSeas.py
+            # -- Determine which seas to plot for each pole according to params_PolarSeas.py:
+            # -- <Arctic/Antarctic>_seas_list, or, if not provided, all the seas of the mask files lying
+            # -- entirely in the hemisphere of the pole (a sea lying in both hemispheres, e.g. the
+            # -- global ocean 'globocea', is not plotted)
             # -----------------------------------------------------------------------------------------
-            if ArcticSeas_seas_list:
-                seas = [sea for sea in ArcticSeas_seas_list if sea in available_seas]
-                missing_seas = [sea for sea in ArcticSeas_seas_list if sea not in available_seas]
-            else:
-                seas = available_seas
-                missing_seas = []
-            if missing_seas:
-                report_failed_comput(message_warnings, "seas %s requested in ArcticSeas_seas_list not found "
-                                     "in any mask file, not plotted (available seas: %s)"
-                                     % (", ".join(missing_seas), ", ".join(available_seas)))
+            seas_per_pole = dict()  # pole -> list of its seas to plot, found in at least one mask file
+            seas = []  # seas to plot, all poles together
+            for pole in poles:
+                seas_list = pole_specs[pole]['seas_list']
+                if seas_list is None:
+                    seas_per_pole[pole] = [sea for sea in available_seas if sea_hemispheres.get(sea) == {pole}]
+                    # sea_hemispheres.get(sea) == {pole}: all the points of the sea, in all the mask files,
+                    # are in the hemisphere of this pole
+                    print("PolarSeas: %s seas found in the mask files (no %s_seas_list): %s"
+                          % (pole_specs[pole]['name'], pole_specs[pole]['name'], ", ".join(seas_per_pole[pole])))
+                else:
+                    seas_per_pole[pole] = [sea for sea in seas_list if sea in available_seas]
+                    missing_seas = [sea for sea in seas_list if sea not in available_seas]
+                    if missing_seas:
+                        report_failed_comput(message_warnings, "seas %s of %s_seas_list not found in any mask "
+                                             "file, not plotted (available seas: %s)"
+                                             % (", ".join(missing_seas), pole_specs[pole]['name'],
+                                                ", ".join(available_seas)))
+                seas += [sea for sea in seas_per_pole[pole] if sea not in seas]
+                # a sea given in both lists is checked only once below
             # -- Seas to be plotted missing from a mask file: the simulations/observations using it are
             # -- not plotted in these seas (only those which should be plotted there are listed: an
             # -- observation whose key 'seas' already leaves out that sea is not concerned)
             for maskfile, (gridfile, labels) in available_masks.items():
                 for sea in seas:
-                    # seas is the list of seas to be plotted: those of ArcticSeas_seas_list found in at
-                    # least one mask file, or, without ArcticSeas_seas_list, all the seas found in at
-                    # least one of the mask files (available_seas)
+                    # seas is the list of seas to be plotted for all the poles of PolarSeas_WhichPole:
+                    # those of <Arctic/Antarctic>_seas_list found in at least one mask file, or all the
+                    # seas of the mask files lying in the hemisphere of the pole without such a list
                     if sea in seas_per_maskfile[maskfile]:
                         continue
                     # Below this line, sea is missing from this maskfile, used by the
@@ -878,23 +1002,38 @@ if do_ArcticSeas_timeseries:
                         report_failed_comput(message_warnings, "sea %s not found in the mask file %s, used by "
                                              "%s: not plotted in this sea" % (sea, maskfile,
                                                                               ", ".join(concerned_labels)))
-            # -- Seas of the key 'seas' of an observation (ArcticSeas_obs) which do not exist in any
+            # -- Seas of the key 'seas' of an observation (PolarSeas_obs) which do not exist in any
             # -- mask file (e.g. misspelled): this observation would never be plotted in that sea
             for obs_label, seas_of_obs in obs_seas.items():
                 # obs_seas is a dictionary holding the list of seas where obs should be plotted
                 # (seas_of_obs) for each observational dataset - the obs_label customname is the key
                 unknown_seas = [sea for sea in (seas_of_obs or []) if sea not in available_seas]
-                # if obs_label has a seas_of_obs list of seas in ArcticSeas_obs, we loop over this list
+                # if obs_label has a seas_of_obs list of seas in PolarSeas_obs, we loop over this list
                 # if it has none (None), we replace it with an empty list to loop on nothing.
                 # Each sea of that list which is not in the available_seas (the seas of all the
                 # mask files), is added to unknown_seas
                 if unknown_seas:
-                    report_failed_comput(message_warnings, "seas %s of the key 'seas' of %s in ArcticSeas_obs "
+                    report_failed_comput(message_warnings, "seas %s of the key 'seas' of %s in PolarSeas_obs "
                                          "not found in any mask file (available seas: %s)"
                                          % (", ".join(unknown_seas), obs_label, ", ".join(available_seas)))
 
+            # -- Seas without any point on the grid of a simulation/observation (e.g. the Antarctic seas
+            # -- for an observation on a grid of the Arctic only): this simulation/observation is
+            # -- skipped in these seas, as if it did not cover them (not plotted, no warning, not
+            # -- reported as missing)
+            label_seas_without_points = dict()  # label -> list of the seas without any point on its grid
+            for maskfile, (gridfile, labels) in available_masks.items():
+                for label in labels:
+                    label_seas_without_points[label] = seas_without_points[maskfile]
+
+            def plotted_in_sea(label, sea):
+                """True if the simulation/observation designated by label is expected to have data in sea:
+                not left out by the key 'seas' of its PolarSeas_obs entry (covers_sea) and with at least
+                one point of sea on its grid."""
+                return covers_sea(obs_seas, label, sea) and sea not in label_seas_without_points.get(label, [])
+
             # ==> -- For each model/variable, reuse the cached
-            # ==> -- per-sea time series from ArcticSeas_cache_dir if it already covers the
+            # ==> -- per-sea time series from PolarSeas_cache_dir if it already covers the
             # ==> -- simulation's latest available year, otherwise (re-)compute it with
             # ==> -- comp_seaiceindex.py and update the cache
             # -----------------------------------------------------------------------------------------
@@ -903,14 +1042,14 @@ if do_ArcticSeas_timeseries:
             # organized by simulation and variable
             model_labels = [] # list of model and observations labels (i.e. customnames by default)
             #
-            # ARCTIC_SEAS_VARIABLES = ['sic', 'sit'] -- these are not necessarily the actual
+            # SEA_ICE_VARIABLES = ['sic', 'sit'] -- these are not necessarily the actual
             # netcdf variable name in the netcdf files that varies by simulation (e.g. N3CPL's volume
-            # variable is 'sivolu', not 'sit') and is looked up below in ArcticSeas_variable_names
-            # (params_ArcticSeas.py), a dict-of-dicts keyed by simulation then by ('sit'/'sic').
-            for variable in ARCTIC_SEAS_VARIABLES:
+            # variable is 'sivolu', not 'sit') and is looked up below in PolarSeas_variable_names
+            # (params_PolarSeas.py), a dict-of-dicts keyed by simulation then by ('sit'/'sic').
+            for variable in SEA_ICE_VARIABLES:
                 seaindex_files[variable] = dict()
                 # Wdatasets is a list of dictionaries holding information set in datasetsetup.py
-                # (simulations) followed by those set in ArcticSeas_obs (observations)
+                # (simulations) followed by those set in PolarSeas_obs (observations)
                 for model in Wdatasets:
                     wmodel = model.copy()
                     model_label = model_label_of(wmodel)
@@ -922,19 +1061,19 @@ if do_ArcticSeas_timeseries:
                     # -- a single name (e.g. 'sivolu') or a list of names whose product is used
                     # -- (e.g. ['sithic', 'siconc'] : thickness of the ice x concentration)
                     # -----------------------------------------------------------------------------------------
-                    real_variable = ArcticSeas_variable_names.get(model_label, dict()).get(variable)
+                    real_variable = PolarSeas_variable_names.get(model_label, dict()).get(variable)
                     if real_variable is None:
-                        message = "no ArcticSeas_variable_names entry for %s / %s, skipping" % (model_label, variable)
+                        message = "no PolarSeas_variable_names entry for %s / %s, skipping" % (model_label, variable)
                         if model_label in obs_labels:
                             # normal for an observation which does not provide this variable
                             # (e.g. no thickness in a concentration product): log only
-                            print("ArcticSeas: " + message)
+                            print("PolarSeas: " + message)
                         else:
                             report_failed_comput(message_failed_comput, message)
                             # we report in the log and on the atlas page that the variable is not declared
-                            # in ArcticSeas_variable_names
+                            # in PolarSeas_variable_names
                         continue
-                        # We skip to next model/obs here if variable not declared in params_ArcticSeas.py
+                        # We skip to next model/obs here if variable not declared in params_PolarSeas.py
 
                     # List of the netcdf variable names, with a single element if there is no product
                     real_variables = [real_variable] if isinstance(real_variable, str) else list(real_variable)
@@ -969,7 +1108,7 @@ if do_ArcticSeas_timeseries:
 
                     # Build a name for the output files (sea ice volume and sea ice extent)
                     cache_label = CACHE_VARIABLE_LABELS[variable]
-                    cache_file = os.path.join(ArcticSeas_cache_dir, sanitize(model_label), cache_label + '.nc')
+                    cache_file = os.path.join(PolarSeas_cache_dir, sanitize(model_label), cache_label + '.nc')
                     # Finding the last simulation/observation year both in the input and output files
                     simulation_latest_year = latest_year_of_wmodel(wmodel)
                     cache_latest_year = latest_year_in_ncfile(cache_file)
@@ -986,7 +1125,7 @@ if do_ArcticSeas_timeseries:
                     gridfile, maskfile, label = resolve_grid_and_mask(wmodel)
 
                     if gridfile is None:
-                        report_failed_comput(message_failed_comput, "no ArcticSeas_gridfile/ArcticSeas_maskfile entry "
+                        report_failed_comput(message_failed_comput, "no PolarSeas_gridfile/PolarSeas_maskfile entry "
                                              "for %s, skipping" % model_label)
                         continue
                     if not os.path.exists(gridfile):
@@ -1001,7 +1140,7 @@ if do_ArcticSeas_timeseries:
                     try:
                         # Name of the sea ice concentration of this simulation/observation, to
                         # detect below whether it is published as a percentage
-                        sic_name = ArcticSeas_variable_names.get(model_label, dict()).get('sic')
+                        sic_name = PolarSeas_variable_names.get(model_label, dict()).get('sic')
                         datafiles = [] # datafiles is a list of complete paths to single files
                         # containing one variable for the whole period for each variable in
                         # the list real_variables
@@ -1011,7 +1150,7 @@ if do_ArcticSeas_timeseries:
                         # its own, or to be multiplied by the thickness to obtain a sea ice volume
                         for real_name in real_variables:
                             # Gather in dataset dat all informations about model read in datasetup.py
-                            # or in ArcticSeas_obs for the observations together with
+                            # or in PolarSeas_obs for the observations together with
                             # the period of the netcdf files computed by get_period_manager
                             dat = ds(**dict(wmodel, variable=real_name))
                             # variable is set to real_name (same value as before get_period_manager
@@ -1049,8 +1188,8 @@ if do_ArcticSeas_timeseries:
                                '--scale', *[str(scale) for scale in scales],
                                '--mask', maskfile,
                                '--grid', gridfile,
-                               '--dxvar', ArcticSeas_dxvar,
-                               '--dyvar', ArcticSeas_dyvar,
+                               '--dxvar', PolarSeas_dxvar,
+                               '--dyvar', PolarSeas_dyvar,
                                '--meanORsum', 'sum',
                                '--out', cache_file]
                         if chunk_time:
@@ -1081,7 +1220,7 @@ if do_ArcticSeas_timeseries:
                         # if there is an error, the script stops with sys.exit('message')
                         # we aim at capturing that message in the last line of its standard error
                         # (e.g. 'Variable sivolu missing from input file ...',
-                        # 'dxvar missing from input file' for a wrong ArcticSeas_dxvar)
+                        # 'dxvar missing from input file' for a wrong PolarSeas_dxvar)
                         stderr_lines = [line for line in (e.stderr or '').splitlines() if line.strip()]
                         # if e.stderr is None (standard error not captured), we use '' to be able to split it
                         # we split the content of e.stderr in lines and remove empty ones
@@ -1099,7 +1238,7 @@ if do_ArcticSeas_timeseries:
                         report_failed_comput(message_failed_comput, "failed to compute %s (variable %s) for %s -> %s"
                                              % (variable, real_variable_text, model_label, e))
 
-            # ==> -- Monthly plots ('monthly' in ArcticSeas_seasons) use the dates of the files as x
+            # ==> -- Monthly plots ('monthly' in PolarSeas_seasons) use the dates of the files as x
             # ==> -- values: dates in a non-standard calendar (e.g. noleap, 360_day) are cftime objects,
             # ==> -- which matplotlib only plots with the nc-time-axis package, and cannot mix with
             # ==> -- standard dates (i.e. in another simulation, or an observation with obs_display =
@@ -1137,12 +1276,12 @@ if do_ArcticSeas_timeseries:
                     # calendars_text = label1 (calendar1)
                     # or calendars_text = label1 (calendar1), label2 (calendar2), label3 (calendar3)
                     # with any number of label (calendar)
-                    message = "Monthly plots ('monthly' in ArcticSeas_seasons) with a non-standard calendar: " + \
+                    message = "Monthly plots ('monthly' in PolarSeas_seasons) with a non-standard calendar: " + \
                               calendars_text + ". Plotting these dates needs the nc-time-axis package, " \
                               "and fails if they are mixed with standard dates (other simulations, " \
                               "observations with obs_display = 'real'): use a season such " \
                               "as 'ANM' instead."
-                    print("ArcticSeas: WARNING - " + message)
+                    print("PolarSeas: WARNING - " + message)
                     index += open_table()
                     index += start_line('<font color="red">Warning - ' + message + '</font>')
                     index += close_line() + close_table()
@@ -1190,10 +1329,11 @@ if do_ArcticSeas_timeseries:
                 # cache_file_per_dataset : {simulation/observation label: its cache file} for this variable
                 for model_label, cache_file in cache_file_per_dataset.items():
                     for warned_sea, message in read_sea_warnings(cache_file).items():
-                        if not covers_sea(obs_seas, model_label, warned_sea):
+                        if not plotted_in_sea(model_label, warned_sea):
                             continue
                             # no warning for a sea where the user already stated that this
-                            # observation is not available through the seas key in ArcticSeas_obs
+                            # observation is not available through the seas key in PolarSeas_obs,
+                            # nor for a sea without any point on the grid of this dataset
                         # For this set of variable and experiment/observation, if we have a warning
                         # message about the sea warned_sea, we append it to previous messages for
                         # this warned sea (to nothing if there was none before)
@@ -1232,7 +1372,7 @@ if do_ArcticSeas_timeseries:
                             # whether there are any duplication of values for the same dates and returns
                             # the number of duplicates if there are any (n_removed) together with
                             # a True/False flag if both values are the same / different for the same dates
-                            if n_removed and not identical and covers_sea(obs_seas, model_label, sea):
+                            if n_removed and not identical and plotted_in_sea(model_label, sea):
                                 # We found two different values for one or more dates
                                 warnings_per_sea.setdefault(sea, []).append(
                                     (model_label, variable,
@@ -1249,239 +1389,279 @@ if do_ArcticSeas_timeseries:
             # -- per group of simulations/observations sharing the same grid and mask
             area_label_groups = [labels for (gridfile, labels) in available_masks.values()]
             # -- area_label_groups is a list of lists of labels using the same mask (hence the same grid)
-            for season_label, season_month_list in season_specs:
-                # -- One section per season, with an anchor reached from the links below the maps
-                # -- of the seas; season_label and season_month_list are used below by the plots
-                season_title = 'Monthly' if season_month_list is None else season_label
-                index += '<a id="season_%s"></a>\n' % sanitize(season_label)
-                index += '<h2 style="text-align:center; font-size:300%%">%s</h2>\n' % season_title
+            for pole in poles:
+                # -- One part of the page per pole (anchor pole_<north/south>, reached from the links at
+                # -- the top of the page with both poles): title, maps of the seas, links to the seasons,
+                # -- then one section per season
+                pole_name = pole_specs[pole]['name']
+                # 'Arctic' or 'Antarctic'
+                index += '<a id="pole_%s"></a>\n' % pole
+                index += '<h1 style="text-align:center; font-size:400%%">%s seas</h1>\n' % pole_name
+                #
+                # -- Plot of the seas geometry of this pole, one per distinct grid (not one per
+                # -- simulation: the label already lists every simulation sharing that grid)
+                # -----------------------------------------------------------------------------------------
                 index += open_table()
-                for sea in seas:
-                    sea_name = sea_display_names.get(sea, sea)
-                    # If sea_display_names is not defined for sea, sea_name is sea
-                    # The long_name attributes of seas were gathered earlier in sea_diplay_names
-                    title = sea_name + '<br><span style="font-size:70%">Sea area (Thousand km2): ' + \
-                        sea_areas_text(sea, area_label_groups, seaindex_files) + '</span>'
-                        # sea_areas_text is a function defined earlier which returns a line with
-                        # group of model_labels : area_of_the_sea; group of model_labels area_of_the_sea, etc ...
-                    row_cells = ''
-                    # row_cells is the html code containing the cells (figures) of this sea which are added to
-                    # the page after the title, once we know which datasets are plotted in this season
-                    plotted = set()
-                    # plotted : set of (model_label, variable) actually plotted for this sea and season,
-                    # to show only their warnings below the title and not the warnings about datasets
-                    # and variables which are not plotted (e.g. no warning about CryoSat-2,
-                    # observed in winter only, in the ANM or MJJASO sections where it is not plotted)
-                    # we use a set instead of a list because membership tests are quicker and
-                    # duplicates are automatically dropped in sets
-                    for variable, plot_specs in variable_plot_specs.items():
-                        # variable : sic/sit
-                        # plot_specs : dictionary holding the plot title and ylabel for this variable
+                index += start_line('%s seas' % pole_name)
+                for maskfile, (gridfile, shared_labels) in available_masks.items():
+                    combined_label = ', '.join(shared_labels)
+                    png = ensure_check_masks_plot(gridfile, maskfile, combined_label, pole)
+                    if png:
+                        index += cell(combined_label, png, thumbnail=thumbN_size, hover=hover,
+                                      **alternative_dir)
+                    # Options thumbnail, hover, alternative_dir set globally in C-ESM-EP, check those in
+                    # case of issues with the plotting on the html
+                index += close_line() + close_table()
+                #
+                # -- Links to the sections of this pole holding the figures of each season
+                # -- (anchors <pole>_<season label>, set before each season section below)
+                season_links = ' | '.join('<a href="#%s_%s">%s</a>' % (pole, sanitize(season_label), season_label)
+                                          for (season_label, season_month_list) in season_specs)
+                index += '<p style="text-align:center; font-size:150%">Seasons: ' + season_links + '</p>\n'
 
-                        # -- Gather the data available for this sea/variable first, so we know
-                        # -- which simulations (if any) are missing before deciding whether to
-                        # -- plot the available ones or to report an error instead
-                        # -----------------------------------------------------------------------------------------
-                        curves = []  # list of tuples (model_label, time_values, data_values) containing
-                                     # the model label and the x and y values to be plotted for each simulation
-                                     # which actually has data to be plotted
-                        obs_series = dict()  # a dictionary holding for each obs label a DataArray with the
-                                     # monthly data for this observational dataset if the sea is in its cache file
-                        present_labels = [] # only the labels of the models or obs which have data for this sea
-                        for model_label, outfile in seaindex_files.get(variable, dict()).items():
-                            # if variable is not in seaindex_files, empty dictionary so we do not
-                            # go through this loop
-                            # if variable is in seaindex_files, we loop through the list of (model_label, cachefile)
-                            # for this variable
-                            if not os.path.exists(outfile):
-                                continue
-                            # if the cachefile is not there, we go to next model or observation for this variable
-                            if not covers_sea(obs_seas, model_label, sea):
-                                continue
-                            # observation restricted to other seas (key 'seas' in ArcticSeas_obs): not plotted here
-                            with xr.open_dataset(outfile) as out_ds:
-                                if sea not in out_ds.data_vars:
+                for season_label, season_month_list in season_specs:
+                    # -- One section per season, with an anchor reached from the links below the maps
+                    # -- of the seas; season_label and season_month_list are used below by the plots
+                    season_title = 'Monthly' if season_month_list is None else season_label
+                    index += '<a id="%s_%s"></a>\n' % (pole, sanitize(season_label))
+                    index += '<h2 style="text-align:center; font-size:300%%">%s - %s</h2>\n' \
+                             % (pole_name, season_title)
+                    index += open_table()
+                    for sea in seas_per_pole[pole]:
+                        sea_name = sea_display_names.get(sea, sea)
+                        # If sea_display_names is not defined for sea, sea_name is sea
+                        # The long_name attributes of seas were gathered earlier in sea_diplay_names
+                        title = sea_name + '<br><span style="font-size:70%">Sea area (Thousand km2): ' + \
+                            sea_areas_text(sea, [labels for labels in area_label_groups
+                                                 if sea not in label_seas_without_points.get(labels[0], [])],
+                                           seaindex_files) + '</span>'
+                            # sea_areas_text is a function defined earlier which returns a line with
+                            # group of model_labels : area_of_the_sea; group of model_labels area_of_the_sea, etc ...
+                            # The groups sharing a grid without any point of this sea are left out (their
+                            # area would be 0); labels[0] is enough since all the labels of a group share
+                            # the same mask file
+                        row_cells = ''
+                        # row_cells is the html code containing the cells (figures) of this sea which are added to
+                        # the page after the title, once we know which datasets are plotted in this season
+                        plotted = set()
+                        # plotted : set of (model_label, variable) actually plotted for this sea and season,
+                        # to show only their warnings below the title and not the warnings about datasets
+                        # and variables which are not plotted (e.g. no warning about CryoSat-2,
+                        # observed in winter only, in the ANM or MJJASO sections where it is not plotted)
+                        # we use a set instead of a list because membership tests are quicker and
+                        # duplicates are automatically dropped in sets
+                        for variable, plot_specs in variable_plot_specs.items():
+                            # variable : sic/sit
+                            # plot_specs : dictionary holding the plot title and ylabel for this variable
+
+                            # -- Gather the data available for this sea/variable first, so we know
+                            # -- which simulations (if any) are missing before deciding whether to
+                            # -- plot the available ones or to report an error instead
+                            # -----------------------------------------------------------------------------------------
+                            curves = []  # list of tuples (model_label, time_values, data_values) containing
+                                         # the model label and the x and y values to be plotted for each simulation
+                                         # which actually has data to be plotted
+                            obs_series = dict()  # a dictionary holding for each obs label a DataArray with the
+                                         # monthly data for this observational dataset if the sea is in its cache file
+                            present_labels = [] # only the labels of the models or obs which have data for this sea
+                            for model_label, outfile in seaindex_files.get(variable, dict()).items():
+                                # if variable is not in seaindex_files, empty dictionary so we do not
+                                # go through this loop
+                                # if variable is in seaindex_files, we loop through the list of (model_label, cachefile)
+                                # for this variable
+                                if not os.path.exists(outfile):
                                     continue
-                                # if we do not have any data for this sea for this model we go to next model or obs
-                                da = out_ds[sea].load()
-                            # -- The file out_ds is closed here: da is loaded in RAM, we no longer need out_ds
-                            da = without_duplicate_dates(da)[0]
-                            # -- We remove duplicated dates/values in da because those repeated dates would trick
-                            # -- the seasonal_mean_complete_years function into considering seasons as incomplete because
-                            # -- it checks that the number of expected months in a season is indeed there
-                            # -- only the first value for each date is kept (a warning was set above, below the
-                            # -- sea title, if the repeated values were different)
-                            da = da / 1e12
-                            # -- sea ice extent (m^2 -> millions km^2) or volume (m^3 ->
-                            # -- thousand km^3), to match the plot's ylabel; purely local
-                            # -- to this plot, the cache file on disk is left untouched
-                            if model_label in obs_labels:
-                                # All observational data have been treated as model data and their cachefile are also
-                                # stored in seaindex_files so that if model_label is actually an obs_label, da needs
-                                # to be stored in the obs_series dictionary with the obs_label as key and not in the
-                                # curve list which is for model/experiment data
-                                obs_series[model_label] = da
-                            else:
-                                # -- Seasonal means of complete seasons only (ArcticSeas_seasons in params_ArcticSeas.py)
-                                time_values, data_values = plotted_series(da, season_month_list)
-                                # We obtain a tuple containing a numpy array of integer years if we computed a seasonal
-                                # mean (using only season with no missing data inside the season) as first element
-                                # and the corresponding seasonal means as second element
-                                # If no seasonal mean was requested (season_month_list = None), the tuple contains
-                                # a numpy array of datetime64 or cftime monthly dates and the corresponding monthly values
-                                curves.append((model_label, time_values, data_values))
-                                # curves is a list of tuples in which we add the tuple holding this model_label,
-                                # its time_values to be plotted along x, its data_values to be plotted along y
-                            present_labels.append(model_label)
-                            # only the labels of the model or observations that have data for this sea
-
-                        # -- Observations: either their actual dates within obs_period ('real'), or their
-                        # -- climatology over obs_period repeated along the simulation dates ('climato').
-                        # -- Without any simulation to follow, observations will be plotted in 'real' mode
-                        # -- within obs_period
-                        # -----------------------------------------------------------------------------------------
-                        obs_curves = []  # a list of tuples : (obs label, legend label, time_values, data_values)
-                        sim_times = None
-                        if curves:
-                            # If we do have model data for this sea, sim_times contains all the dates covered by
-                            # all the simulations of all models/experiments without duplicate
-                            sim_times = np.unique(np.concatenate([time_values for (mod_lab, time_values, data) in curves]))
-                        for obs_label, da in obs_series.items():
-                            # If we do have observations to plot, we loop over those observational datasets
-                            obs_display, obs_period = obs_settings[obs_label]
-                            # We get back the information stored earlier in obs_settings :
-                            # real / climato
-                            # full / sim / YYYY-YYYY
-                            if obs_period == 'sim':
-                                # -- From the first to the last year of the simulations for this diagnostics
-                                # -- ('full' if there is no simulation to follow)
-                                if sim_times is None:
-                                    obs_period = 'full'
+                                # if the cachefile is not there, we go to next model or observation for this variable
+                                if not plotted_in_sea(model_label, sea):
+                                    continue
+                                # observation restricted to other seas (key 'seas' in PolarSeas_obs), or
+                                # simulation/observation without any point of this sea on its grid: not plotted here
+                                with xr.open_dataset(outfile) as out_ds:
+                                    if sea not in out_ds.data_vars:
+                                        continue
+                                    # if we do not have any data for this sea for this model we go to next model or obs
+                                    da = out_ds[sea].load()
+                                # -- The file out_ds is closed here: da is loaded in RAM, we no longer need out_ds
+                                da = without_duplicate_dates(da)[0]
+                                # -- We remove duplicated dates/values in da because those repeated dates would trick
+                                # -- the seasonal_mean_complete_years function into considering seasons as incomplete because
+                                # -- it checks that the number of expected months in a season is indeed there
+                                # -- only the first value for each date is kept (a warning was set above, below the
+                                # -- sea title, if the repeated values were different)
+                                da = da / 1e12
+                                # -- sea ice extent (m^2 -> millions km^2) or volume (m^3 ->
+                                # -- thousand km^3), to match the plot's ylabel; purely local
+                                # -- to this plot, the cache file on disk is left untouched
+                                if model_label in obs_labels:
+                                    # All observational data have been treated as model data and their cachefile are also
+                                    # stored in seaindex_files so that if model_label is actually an obs_label, da needs
+                                    # to be stored in the obs_series dictionary with the obs_label as key and not in the
+                                    # curve list which is for model/experiment data
+                                    obs_series[model_label] = da
                                 else:
-                                    sim_years = sim_times if season_month_list \
-                                        else xr.DataArray(sim_times, dims='doesnotmatter').dt.year.values
-                                    # We only create a DataArray to use the dt.year.values and extract the year of each date
-                                    obs_period = '%d-%d' % (sim_years.min(), sim_years.max())
-                                    # For option 'sim', we build an obs_period covering all the years of all the simulations
-                            if obs_display == 'real' or sim_times is None:
-                                # If we do not have any sim_times (no simulation available to be plotted), we plot in mode 'real'
-                                # -- Only the points within obs_period (every point if 'full')
-                                time_values, data_values = plotted_series(da, season_month_list, obs_period)
-                                # We obtain a tuple containing a numpy array of integer years if we computed a seasonal
-                                # mean (using only season with no missing data inside the season) as first element
-                                # and the corresponding seasonal means as second element
-                                # If no seasonal mean was requested (season_month_list = None), the tuple contains
-                                # a numpy array of datetime64 or cftime monthly dates and the corresponding monthly values
-                                # If obs_period is 'full', the whole time series is output, if a period is provided
-                                # with YYYY-YYYY, only this period is output
-                                if len(time_values) == 0:
-                                    print("ArcticSeas: no %s data within obs_period %s for %s, not plotted"
-                                          % (obs_label, obs_period, sea))
-                                    continue
-                                obs_curves.append((obs_label, obs_label, time_values, data_values))
-                                # We include in the obs_curves list a new tuple with (obs_customname,
-                                # obs_legend, x data to be plotted, y data to be plotted)
-                            else:
-                                clim = obs_climatology_curve(da, obs_period, season_month_list, sim_times)
-                                # obs_climatology_curve computes a climatology of the DataArray da over the
-                                # obs_period period and repeats it along the sim_times time axis : a single
-                                # value for seasonal mean, a 12-month cycle for monthly means.
-                                # The months within the season are passed through season_month_list. If
-                                # season_month_list is None, we obtain a monthly climatology.
-                                # clim is a tuple holding the numpy array of y values to be plotted against
-                                # the sim_times x values, together with the first and last year of the climatology
-                                if clim is None:
-                                    print("ArcticSeas: no %s data within obs_period %s for %s, not plotted"
-                                          % (obs_label, obs_period, sea))
-                                    continue
-                                values, first_year, last_year = clim
-                                obs_curves.append((obs_label, '%s (clim %d-%d)' % (obs_label, first_year, last_year),
-                                                   sim_times, values))
-                                # We include in the obs_curves list a new tuple with (obs_customname,
-                                # obs_legend, x data to be plotted, y data to be plotted)
+                                    # -- Seasonal means of complete seasons only (PolarSeas_seasons in params_PolarSeas.py)
+                                    time_values, data_values = plotted_series(da, season_month_list)
+                                    # We obtain a tuple containing a numpy array of integer years if we computed a seasonal
+                                    # mean (using only season with no missing data inside the season) as first element
+                                    # and the corresponding seasonal means as second element
+                                    # If no seasonal mean was requested (season_month_list = None), the tuple contains
+                                    # a numpy array of datetime64 or cftime monthly dates and the corresponding monthly values
+                                    curves.append((model_label, time_values, data_values))
+                                    # curves is a list of tuples in which we add the tuple holding this model_label,
+                                    # its time_values to be plotted along x, its data_values to be plotted along y
+                                present_labels.append(model_label)
+                                # only the labels of the model or observations that have data for this sea
 
-                        # model_labels holds every simulation listed in datasets_setup.py and every
-                        # observation listed in params_ArcticSeas.py
-                        # Any of them missing from present_labels has no data here.
-                        missing_labels = [m for m in model_labels
-                                          if m not in present_labels and m not in obs_labels]
-                        # Observations are left out: a missing observation is just not plotted
-                        # if m is in obs_labels, we do not include it in missing_labels even if
-                        # there is no data for this observation
+                            # -- Observations: either their actual dates within obs_period ('real'), or their
+                            # -- climatology over obs_period repeated along the simulation dates ('climato').
+                            # -- Without any simulation to follow, observations will be plotted in 'real' mode
+                            # -- within obs_period
+                            # -----------------------------------------------------------------------------------------
+                            obs_curves = []  # a list of tuples : (obs label, legend label, time_values, data_values)
+                            sim_times = None
+                            if curves:
+                                # If we do have model data for this sea, sim_times contains all the dates covered by
+                                # all the simulations of all models/experiments without duplicate
+                                sim_times = np.unique(np.concatenate([time_values for (mod_lab, time_values, data) in curves]))
+                            for obs_label, da in obs_series.items():
+                                # If we do have observations to plot, we loop over those observational datasets
+                                obs_display, obs_period = obs_settings[obs_label]
+                                # We get back the information stored earlier in obs_settings :
+                                # real / climato
+                                # full / sim / YYYY-YYYY
+                                if obs_period == 'sim':
+                                    # -- From the first to the last year of the simulations for this diagnostics
+                                    # -- ('full' if there is no simulation to follow)
+                                    if sim_times is None:
+                                        obs_period = 'full'
+                                    else:
+                                        sim_years = sim_times if season_month_list \
+                                            else xr.DataArray(sim_times, dims='doesnotmatter').dt.year.values
+                                        # We only create a DataArray to use the dt.year.values and extract the year of each date
+                                        obs_period = '%d-%d' % (sim_years.min(), sim_years.max())
+                                        # For option 'sim', we build an obs_period covering all the years of all the simulations
+                                if obs_display == 'real' or sim_times is None:
+                                    # If we do not have any sim_times (no simulation available to be plotted), we plot in mode 'real'
+                                    # -- Only the points within obs_period (every point if 'full')
+                                    time_values, data_values = plotted_series(da, season_month_list, obs_period)
+                                    # We obtain a tuple containing a numpy array of integer years if we computed a seasonal
+                                    # mean (using only season with no missing data inside the season) as first element
+                                    # and the corresponding seasonal means as second element
+                                    # If no seasonal mean was requested (season_month_list = None), the tuple contains
+                                    # a numpy array of datetime64 or cftime monthly dates and the corresponding monthly values
+                                    # If obs_period is 'full', the whole time series is output, if a period is provided
+                                    # with YYYY-YYYY, only this period is output
+                                    if len(time_values) == 0:
+                                        print("PolarSeas: no %s data within obs_period %s for %s, not plotted"
+                                              % (obs_label, obs_period, sea))
+                                        continue
+                                    obs_curves.append((obs_label, obs_label, time_values, data_values))
+                                    # We include in the obs_curves list a new tuple with (obs_customname,
+                                    # obs_legend, x data to be plotted, y data to be plotted)
+                                else:
+                                    clim = obs_climatology_curve(da, obs_period, season_month_list, sim_times)
+                                    # obs_climatology_curve computes a climatology of the DataArray da over the
+                                    # obs_period period and repeats it along the sim_times time axis : a single
+                                    # value for seasonal mean, a 12-month cycle for monthly means.
+                                    # The months within the season are passed through season_month_list. If
+                                    # season_month_list is None, we obtain a monthly climatology.
+                                    # clim is a tuple holding the numpy array of y values to be plotted against
+                                    # the sim_times x values, together with the first and last year of the climatology
+                                    if clim is None:
+                                        print("PolarSeas: no %s data within obs_period %s for %s, not plotted"
+                                              % (obs_label, obs_period, sea))
+                                        continue
+                                    values, first_year, last_year = clim
+                                    obs_curves.append((obs_label, '%s (clim %d-%d)' % (obs_label, first_year, last_year),
+                                                       sim_times, values))
+                                    # We include in the obs_curves list a new tuple with (obs_customname,
+                                    # obs_legend, x data to be plotted, y data to be plotted)
 
-                        # -- Datasets with at least one value in this season (a simulation without any
-                        # -- complete season gives an empty series; an observation without any value
-                        # -- within obs_period is already left out of obs_curves)
-                        for model_label, time_values, data_values in curves:
-                            if len(time_values) > 0:
-                                plotted.add((model_label, variable))
-                        for obs_label, legend_label, time_values, data_values in obs_curves:
-                            plotted.add((obs_label, variable))
+                            # model_labels holds every simulation listed in datasets_setup.py and every
+                            # observation listed in params_PolarSeas.py
+                            # Any of them missing from present_labels has no data here.
+                            missing_labels = [m for m in model_labels
+                                              if m not in present_labels and m not in obs_labels
+                                              and plotted_in_sea(m, sea)]
+                            # Observations are left out: a missing observation is just not plotted
+                            # if m is in obs_labels, we do not include it in missing_labels even if
+                            # there is no data for this observation
+                            # A simulation without any point of this sea on its grid is not expected
+                            # here: it is not reported as missing either
 
-                        fig, ax = plt.subplots(figsize=(6, 4))
-                        # New figure created for each sea, each variable and associated diagnostics
-                        if not curves and not obs_curves:
-                            # -- Always an error message here, regardless of ArcticSeas_on_missing_simulations
-                            # -- when we don't have any observation nor any model data
-                            ax.text(0.5, 0.5, 'No data available for any simulation nor any observation',
-                                    ha='center', va='center', wrap=True, transform=ax.transAxes)
-                        elif missing_labels and on_missing_simulations == 'error':
-                            # -- As soon as a single simulation is missing, a message is shown here
-                            # -- instead of the figure with the other simulations and observations
-                            ax.text(0.5, 0.5, 'Data missing for: %s' % ', '.join(missing_labels),
-                                    ha='center', va='center', wrap=True, transform=ax.transAxes)
-                        else:
-                            # -- ArcticSeas_on_missing_simulations == 'partial' (or nothing missing):
-                            # -- plot the simulations that do have data, silently skipping the rest
-                            # -- Simulations first, then observations on top, each with a fixed style
-                            # -- (same color for a given simulation on every plot, from its rank among
-                            # -- the simulations of datasets_setup.py; same style for a given
-                            # -- observation on every plot, from its rank in ArcticSeas_obs)
-                            sim_labels = [m for m in model_labels if m not in obs_labels]
-                            # sim_labels : all the simulations in the order of datasets_setup.py,
-                            # whether or not they have data on this plot
+                            # -- Datasets with at least one value in this season (a simulation without any
+                            # -- complete season gives an empty series; an observation without any value
+                            # -- within obs_period is already left out of obs_curves)
                             for model_label, time_values, data_values in curves:
-                                color = SIM_COLORS[sim_labels.index(model_label) % len(SIM_COLORS)]
-                                ax.plot(time_values, data_values, lw=1.5, color=color, label=model_label)
+                                if len(time_values) > 0:
+                                    plotted.add((model_label, variable))
                             for obs_label, legend_label, time_values, data_values in obs_curves:
-                                color, linestyle = OBS_STYLES[obs_labels.index(obs_label) % len(OBS_STYLES)]
-                                ax.plot(time_values, data_values, lw=2, color=color, linestyle=linestyle,
-                                        label=legend_label, zorder=3)
-                            ax.legend(fontsize=8)
+                                plotted.add((obs_label, variable))
 
-                        ax.set_title("%s - %s (%s)" % (sea_name, plot_specs['title'], season_label))
-                        ax.set_xlabel('Time')
-                        ax.set_ylabel(plot_specs['ylabel'])
-                        fig.tight_layout()
+                            fig, ax = plt.subplots(figsize=(6, 4))
+                            # New figure created for each sea, each variable and associated diagnostics
+                            if not curves and not obs_curves:
+                                # -- Always an error message here, regardless of PolarSeas_on_missing_simulations
+                                # -- when we don't have any observation nor any model data
+                                ax.text(0.5, 0.5, 'No data available for any simulation nor any observation',
+                                        ha='center', va='center', wrap=True, transform=ax.transAxes)
+                            elif missing_labels and on_missing_simulations == 'error':
+                                # -- As soon as a single simulation is missing, a message is shown here
+                                # -- instead of the figure with the other simulations and observations
+                                ax.text(0.5, 0.5, 'Data missing for: %s' % ', '.join(missing_labels),
+                                        ha='center', va='center', wrap=True, transform=ax.transAxes)
+                            else:
+                                # -- PolarSeas_on_missing_simulations == 'partial' (or nothing missing):
+                                # -- plot the simulations that do have data, silently skipping the rest
+                                # -- Simulations first, then observations on top, each with a fixed style
+                                # -- (same color for a given simulation on every plot, from its rank among
+                                # -- the simulations of datasets_setup.py; same style for a given
+                                # -- observation on every plot, from its rank in PolarSeas_obs)
+                                sim_labels = [m for m in model_labels if m not in obs_labels]
+                                # sim_labels : all the simulations in the order of datasets_setup.py,
+                                # whether or not they have data on this plot
+                                for model_label, time_values, data_values in curves:
+                                    color = SIM_COLORS[sim_labels.index(model_label) % len(SIM_COLORS)]
+                                    ax.plot(time_values, data_values, lw=1.5, color=color, label=model_label)
+                                for obs_label, legend_label, time_values, data_values in obs_curves:
+                                    color, linestyle = OBS_STYLES[obs_labels.index(obs_label) % len(OBS_STYLES)]
+                                    ax.plot(time_values, data_values, lw=2, color=color, linestyle=linestyle,
+                                            label=legend_label, zorder=3)
+                                ax.legend(fontsize=8)
 
-                        png_path = os.path.join(workdir, 'ts_%s_%s_%s.png' % (sanitize(sea), variable,
-                                                                               sanitize(season_label)))
-                        # one figure per sea, variable and season
-                        fig.savefig(png_path, dpi=100)
-                        plt.close(fig)
+                            ax.set_title("%s - %s (%s)" % (sea_name, plot_specs['title'], season_label))
+                            ax.set_xlabel('Time')
+                            ax.set_ylabel(plot_specs['ylabel'])
+                            fig.tight_layout()
 
-                        row_cells += cell(plot_specs['title'], png_path, thumbnail=thumbN_size, hover=hover,
-                                          **alternative_dir)
-                    # -- Warnings below the sea title: only those of the datasets plotted in this season
-                    sea_warnings = []
-                    for model_label, variable, text, is_missing_values in warnings_per_sea.get(sea, []):
-                        if (model_label, variable) not in plotted:
-                            continue
-                        if is_missing_values and (model_label, variable) in dataset_periods:
-                            # The missing values are counted by comp_seaiceindex.py over all the months
-                            # of the files, not only those of the season shown in this section
-                            text += ', i.e. all the months of the %s period of %s' \
-                                    % (dataset_periods[(model_label, variable)], model_label)
-                            if season_month_list is not None and len(season_month_list) < 12:
-                                # a season shorter than the year (not 'ANM', not 'monthly')
-                                text += ', within and outside %s' % season_label
-                        sea_warnings.append(text)
-                    if sea_warnings:
-                        title += '<br><span style="font-size:70%; color:red">Warning - ' + \
-                                 '<br>Warning - '.join(sea_warnings) + '</span>'
-                    index += start_line(title) + row_cells
-                    index += close_line()
-                index += close_table()
+                            png_path = os.path.join(workdir, 'ts_%s_%s_%s.png' % (sanitize(sea), variable,
+                                                                                   sanitize(season_label)))
+                            # one figure per sea, variable and season
+                            fig.savefig(png_path, dpi=100)
+                            plt.close(fig)
+
+                            row_cells += cell(plot_specs['title'], png_path, thumbnail=thumbN_size, hover=hover,
+                                              **alternative_dir)
+                        # -- Warnings below the sea title: only those of the datasets plotted in this season
+                        sea_warnings = []
+                        for model_label, variable, text, is_missing_values in warnings_per_sea.get(sea, []):
+                            if (model_label, variable) not in plotted:
+                                continue
+                            if is_missing_values and (model_label, variable) in dataset_periods:
+                                # The missing values are counted by comp_seaiceindex.py over all the months
+                                # of the files, not only those of the season shown in this section
+                                text += ', i.e. all the months of the %s period of %s' \
+                                        % (dataset_periods[(model_label, variable)], model_label)
+                                if season_month_list is not None and len(season_month_list) < 12:
+                                    # a season shorter than the year (not 'ANM', not 'monthly')
+                                    text += ', within and outside %s' % season_label
+                            sea_warnings.append(text)
+                        if sea_warnings:
+                            title += '<br><span style="font-size:70%; color:red">Warning - ' + \
+                                     '<br>Warning - '.join(sea_warnings) + '</span>'
+                        index += start_line(title) + row_cells
+                        index += close_line()
+                    index += close_table()
 
 
 # -----------------------------------------------------------------------------------
