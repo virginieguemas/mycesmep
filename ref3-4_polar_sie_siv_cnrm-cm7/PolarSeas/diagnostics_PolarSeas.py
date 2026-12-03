@@ -58,7 +58,7 @@ def model_label_of(wmodel):
 # -- Generic name for the variables on which the area-weighted sum should be
 # -- computed : 'sic' -> sea ice extent, 'sit' -> sea ice volume.
 # -- Fixed names (not a user parameter). A correspondance is set in
-# -- params_PolarSeas.py to find actual netcdf variable for a given
+# -- params_PolarSeas.py to find the actual netcdf variables for a given
 # -- simulation through PolarSeas_variable_names.
 SEA_ICE_VARIABLES = ['sic', 'sit']
 
@@ -165,7 +165,7 @@ SEA_WARNING_PATTERN = re.compile(r"Missing values found in field for sea '([^']+
 # (?: ... )? recognizes this optional text without capturing it as group(2)
 # \([^)]*\) means any characters between parentheses except a closing parenthesis
 # WARNING : if the comp_seaiceindex message were to change, the change should be reflected in
-# SEA_WARNING_PATTERN otherwise the PolarSeas component could not detect it
+# SEA_WARNING_PATTERN otherwise the PolarSeas option could not detect it
 
 
 def report_failed_comput(message_failed_comput, message):
@@ -261,9 +261,9 @@ def sea_areas_text(sea, label_groups, seaindex_files):
         for label in labels:
             # The area is read in the cache of the first dataset of the group which has one
             for variable in SEA_ICE_VARIABLES:
-                # We loop on the sea ice variables just in case some are missing because it is the
-                # same land/sea mask for all variables of a given experiment but observations often
-                # have only one of the variables
+                # We loop on the sea ice variables ('sic', 'sit') just in case some are missing
+                # because it is the same land/sea mask for all variables of a given experiment
+                # but observations often have only one of the variables
                 outfile = seaindex_files.get(variable, dict()).get(label)
                 # seaindex_files = { variable : { model_label, cache_file } , variable : ... }
                 # We get the cache file corresponding to that label and that variable, None if there
@@ -579,17 +579,22 @@ if do_PolarSeas_timeseries:
         # we use annual means if no valid season was specified by the user
     #
     # ==> -- Pole(s) to plot (PolarSeas_WhichPole in params_PolarSeas.py): 'North' (Arctic seas),
-    # ==> -- 'South' (Antarctic seas) or 'both' (Arctic part then Antarctic part of the page);
+    # ==> -- 'South' (Antarctic seas) or 'both' (Arctic then Antarctic on the same page);
     # ==> -- 'North' if not provided or invalid
     # -----------------------------------------------------------------------------------------
     which_pole = PolarSeas_WhichPole if 'PolarSeas_WhichPole' in dir() else 'North'
     poles = WHICHPOLE_VALUES.get(str(which_pole).strip().lower())
-    # str() for the integer 2, strip() for spaces typed around the value, lower() for 'North'/'N'...
-    # poles is None if the value is not a key of WHICHPOLE_VALUES
+    # str() turns a potential integer 2 into a string of characters, strip() removes spaces typed
+    # around the user input, lower() turns everything into lowercase so that NORTH and north are
+    # equivalent ...
+    # poles becomes None if the user input value is not a key of WHICHPOLE_VALUES (see above)
     if poles is None:
         report_failed_comput(message_warnings, "PolarSeas_WhichPole = %r should be 'North' (or 'north', "
                              "'N'), 'South' (or 'south', 'S') or 'both' (or 2), using 'North'" % (which_pole,))
-        # %r shows the value with its quotes if it is a string, so that a wrong type is visible
+        # %r (repr) shows strings with their quotes, so that the string '3' and the number 3, or spaces
+        # typed around a word, can be told apart in the warning
+        # which_pole is inserted in a tuple of one element (which_pole,) so that it is printed
+        # whatever the user wrote, even a tuple, which % would otherwise unpack as several arguments
         poles = WHICHPOLE_VALUES['north']
     #
     # ==> -- Settings specific to each pole (optional, in params_PolarSeas.py):
