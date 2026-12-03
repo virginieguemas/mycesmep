@@ -723,6 +723,59 @@ if do_ArcticSeas_timeseries:
         # -- processing as the simulations; their treatment is different only when checking for
         # -- missing observations, when computing their climatologies and when plotting
         Wobs = copy.deepcopy(ArcticSeas_obs) if 'ArcticSeas_obs' in dir() and ArcticSeas_obs else []
+        # -- Check of the entries of ArcticSeas_obs before any call to CliMAF: a misspelled key
+        # -- (e.g. 'projet' instead of 'project') would otherwise only show up later as an obscure
+        # -- CliMAF error ("files not usable for ... -> 'project'"). Only the observations are
+        # -- checked: the simulations come from datasets_setup.py, which is shared with the other
+        # -- C-ESM-EP options, which add their own keys (e.g. ENSO_ts_period)
+        try:
+            from env.environment import cprojects as climaf_projects
+            # dictionary of the projects declared in CliMAF (by cproject, e.g. in my_projects.py):
+            # project name -> cproject object, whose attribute facets lists the facets of the project
+        except ImportError:
+            climaf_projects = None
+            # CliMAF version without env.environment: the projects and their facets are not checked
+        # Keys of an ArcticSeas_obs entry which are not CliMAF facets, but are used by ArcticSeas
+        arcticseas_obs_keys = ['customname', 'frequency', 'ts_period', 'seas', 'obs_display', 'obs_period']
+        # Facets that CliMAF gives to every project (cproject in climaf/classes.py)
+        climaf_forced_facets = ['project', 'simulation', 'variable', 'period', 'domain']
+        checked_obs = []
+        for obs in Wobs:
+            obs_project = obs.get('project')
+            # None if the key 'project' is missing (e.g. misspelled)
+            if climaf_projects is not None and obs_project in climaf_projects:
+                obs_facets = climaf_projects[obs_project].facets
+                # facets of the project declared in CliMAF, which always start with climaf_forced_facets
+                # (added by cproject), followed by the facets given in its declaration (my_projects.py)
+            else:
+                obs_facets = climaf_forced_facets
+                # no project, or project not declared in CliMAF: only the facets of every project
+            # 1. Keys which are neither ArcticSeas keys nor facets of the project (e.g. 'projet' or
+            # 'custonname'): reported and removed, so that they are not sent to CliMAF
+            for key in sorted(set(obs) - set(arcticseas_obs_keys) - set(obs_facets)):
+                # we compare the keys in the obs dictionary with the valid keys of ArcticSeas_obs (which
+                # are user inputs in params_ArcticSeas.py) and with the valid facets of the project
+                # the keys in obs which are not valid are then sorted by alphabetical order for the
+                # loop to report the warning messages always in the same order (not guaranteed by set)
+                report_failed_comput(message_warnings, "unknown key '%s' for %s in ArcticSeas_obs "
+                                     "(misspelled?), ignored" % (key, model_label_of(obs)))
+                obs.pop(key)
+                # We remove the invalid key
+            # 2. No 'project' key: CliMAF would use its default project, which does not know the
+            # files of this observation
+            if obs_project is None:
+                report_failed_comput(message_warnings, "observation %s has no 'project' key in "
+                                     "ArcticSeas_obs (misspelled?), not plotted" % model_label_of(obs))
+                continue
+            # 3. Project not declared in CliMAF (e.g. misspelled, or missing in my_projects.py)
+            if climaf_projects is not None and obs_project not in climaf_projects:
+                report_failed_comput(message_warnings, "project '%s' of %s in ArcticSeas_obs is not "
+                                     "declared in CliMAF (see my_projects.py), not plotted"
+                                     % (obs_project, model_label_of(obs)))
+                continue
+            checked_obs.append(obs)
+        Wobs = checked_obs
+        # Only the observations which passed the checks are kept
         # -- How each observation is plotted (see ArcticSeas_obs_display/ArcticSeas_obs_period
         # -- in params_ArcticSeas.py, overridden by 'obs_display'/'obs_period' in each obs
         # -- dictionary of ArcticSeas_obs)
@@ -765,9 +818,9 @@ if do_ArcticSeas_timeseries:
             # get_period_manager() (called below for every dataset) turns ts_period='full' into
             # period='*', i.e. every available date; here we force ts_period='full'
             obs.setdefault('frequency', 'monthly')
-            # 'frequency' describes the data in the files: if not set by the user, we choose 'monthly' 
-            # since it is the only one handled for now. It is needed by get_period_manager(), which 
-            # reads ts_period for 'daily', 'monthly' or 'yearly' data. The check of the frequency 
+            # 'frequency' describes the data in the files: if not set by the user, we choose 'monthly'
+            # since it is the only one handled for now. It is needed by get_period_manager(), which
+            # reads ts_period for 'daily', 'monthly' or 'yearly' data. The check of the frequency
             # later will stop the atlas for 'daily' or 'yearly' with an error message.
         obs_labels = [model_label_of(obs) for obs in Wobs]
         sim_labels_all = [model_label_of(model) for model in Wmodels]
