@@ -24,10 +24,16 @@
 #                   climaf cache (the one indicated by env variable CESMEP_CLIMAF_CACHE, if set, otherwise the
 #                   C-ESM-EP default one). At TGCC, outputs on thredds are included.
 #              Fourth optional argument run_label is used in reporting mails and defaults to "nolabel"
+# --        -> --local (anywhere on the command line, only at CNRM for now): the atlases are run right
+#                   away on the current machine (e.g. sxioga, for a quick test when aneto is overloaded)
+#                   instead of being submitted as jobs, with a low priority (nice) and one after the other.
+#                   The frontpage and the links are the same as with jobs; the log of each atlas is written
+#                   in comparison/component/job_C-ESM-EP.sh-local<date>.out
 # --    Examples:
 # --      > python run_C-ESM-EP.py comparison # runs all the components available in comparison
 # --      > python run_C-ESM-EP.py comparison comp1,comp2 # submit jobs for comp1 and comp2 in comparison
 # --      > python run_C-ESM-EP.py comparison url # returns the url of the frontpage
+# --      > python run_C-ESM-EP.py comparison comp1 --local # runs comp1 on the current machine
 # --
 # -- Author: Jerome Servonnat (LSCE-IPSL-CEA)
 # -- Contact: jerome.servonnat@lsce.ipsl.fr
@@ -97,6 +103,14 @@ def pysed(file, old_pattern, new_pattern):
 # --    and components to be run (components)
 # -----------------------------------------------------------------------------------------
 args = sys.argv
+
+# -- Option --local (anywhere on the command line): run the atlases on the current machine instead
+# -- of submitting jobs. It is removed from args so that the other arguments keep their positions
+run_locally = '--local' in args
+args = [arg for arg in args if arg != '--local']
+if run_locally and not atCNRM:
+    print('Option --local is only available at CNRM for now')
+    sys.exit(1)
 
 # -- List of all existing components
 allcomponents = ['MainTimeSeries',
@@ -620,6 +634,22 @@ for component in job_components:
               jobname + '\" ' + \
               '-e \"atlas_pathfilename=' + atlas_pathfilename + ',' + variables + '\"' + \
               ' ../../share/fp_template/copy_html_error_page.sh >/dev/null 2>&1 \n)\n'
+        if run_locally:
+            # -- Option --local: instead of submitting the job on aneto, run job_script right away on
+            # -- the current machine, with the same environment variables, a low priority (nice -n 19)
+            # -- and a log in the submit directory, as for an aneto job; as the err_on_ job does, the
+            # -- 'Error' page is copied in place of the atlas if the job fails
+            cmd = '( \n\t cd ' + submitdir + ' ; \n' + \
+                  '\t export ' + variables.replace(',', ' ') + ' ; \n' + \
+                  '\t log=$(pwd)/' + job_script + '-local$(date +%Y%m%d%H%M%S).out ; \n' + \
+                  '\t echo "    -> running on $(hostname), log in $log" ; \n' + \
+                  '\t if nice -n 19 bash ../' + job_script + ' > $log 2>&1 ; then \n' + \
+                  '\t\t echo "    -> done" ; \n' + \
+                  '\t else \n' + \
+                  '\t\t echo "    -> failed (see the log): Error page copied in place of the atlas" ; \n' + \
+                  '\t\t atlas_pathfilename=' + atlas_pathfilename + \
+                  ' bash ../../share/fp_template/copy_html_error_page.sh ; \n' + \
+                  '\t fi \n)\n'
     if atCerfacs:
         jobname = component + '_' + comparison + '_C-ESM-EP'
         if component not in metrics_components:
