@@ -103,6 +103,7 @@ ArcticSeas_obs = [
 ArcticSeas_seasons = ['ANM', 'NDJFMA', 'MJJASO']
 # -- Minimum latitude for stereographic projection: southernmost latitude shown on the
 # -- polar maps of the Arctic seas at the top of the page (check_masks.py --latcutoff)
+# -- 0. < ArcticSeas_latcutoff < 90.
 ArcticSeas_latcutoff =  50.
 
 # -- How the observations are plotted, since their dates sometimes do not match those of

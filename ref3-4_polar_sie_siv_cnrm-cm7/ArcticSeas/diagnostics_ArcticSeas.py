@@ -574,8 +574,20 @@ if do_ArcticSeas_timeseries:
     # ==> -- Southernmost latitude shown on the polar maps of the Arctic seas (ArcticSeas_latcutoff
     # ==> -- in params_ArcticSeas.py; 45 by default, as in check_masks.py)
     # -----------------------------------------------------------------------------------------
-    map_latcutoff = float(ArcticSeas_latcutoff) \
+    user_latcutoff = ArcticSeas_latcutoff \
         if 'ArcticSeas_latcutoff' in dir() and ArcticSeas_latcutoff is not None else 45.
+    try:
+        map_latcutoff = abs(float(user_latcutoff))
+        # float() also accepts a number written as a string (e.g. '50'); check_masks.py expects
+        # an absolute latitude: -50 is accepted as well and gives 50
+    except (TypeError, ValueError):
+        map_latcutoff = None
+        # not a number (e.g. 'abc' or a list): float() fails, which would stop the atlas
+    if map_latcutoff is None or not 0. < map_latcutoff < 90.:
+        # e.g. 100 or 90: no grid cell would be kept by check_masks.py, which would give an empty map
+        report_failed_comput(message_warnings, "ArcticSeas_latcutoff = %r should be a latitude between "
+                             "0 and 90, using 45" % (user_latcutoff,))
+        map_latcutoff = 45.
     #
     # ==> -- Number of time steps read at once when processing the data (None: all at once)
     # -----------------------------------------------------------------------------------------
