@@ -721,7 +721,10 @@ if argument.lower() not in ['url', 'clean']:
                 path_to_comparison_on_web_server
         if onCiclad or onSpirit or atCNRM or atCerfacs:
             cmd = 'cp -f share/fp_template/CESMEP_bandeau.png ' + path_to_comparison_on_web_server
-    os.system(cmd)
+        os.system(cmd)
+        # -- inside the if: otherwise, when the image is already there, cmd still holds the
+        # -- previous command (the mv of the frontpage), which would be run again and would fail
+        # -- ('mv: cannot stat C-ESM-EP_<comparison>.html')
 
     # -- Launch a job that sends a mail when all atlas jobs are completed
     if one_mail_per_component is False and email is not None :
