@@ -53,7 +53,9 @@ ArcticSeas_tools_dir = '/cnrm/ioga/Users/guemas/diag_tools/sea_ice_diag_tools'
 # -- to avoid interactions with other diagnostics.
 # -- Same syntax as an entry of models in datasets_setup.py:
 # -- a CliMAF dataset description (the project is declared in my_projects.py),
-# -- with 'frequency' and 'ts_period' ('full' = every available date).
+# -- with 'frequency' ('monthly'). No 'ts_period': the full series of each observation is
+# -- always read (and cached once for all comparisons); ArcticSeas_obs_period and the
+# -- 'obs_period' key (see below) choose the dates which are plotted.
 # -- Each observation is then looked up by its 'customname' (or by its 'project' if it
 # -- has no 'customname') in ArcticSeas_gridfile, ArcticSeas_maskfile and
 # -- ArcticSeas_variable_names exactly like a simulation; only the available
@@ -67,8 +69,8 @@ ArcticSeas_tools_dir = '/cnrm/ioga/Users/guemas/diag_tools/sea_ice_diag_tools'
 # -- the observation is plotted, for a product which does not cover all the seas; in the
 # -- other seas, it is neither plotted nor warned about. Without 'seas': all the seas.
 ArcticSeas_obs = [
-    dict(project='NSIDC_CDR_V6', customname='nsidc_cdr_v6', frequency='monthly', ts_period='full'),
-    dict(project='CRYOSAT2', customname='cryosat2', frequency='monthly', ts_period='full',
+    dict(project='NSIDC_CDR_V6', customname='nsidc_cdr_v6', frequency='monthly'),
+    dict(project='CRYOSAT2', customname='cryosat2', frequency='monthly',
          seas=['eastsibe', 'laptevse', 'karaseax', 'barentse', 'lincolns', 'beaufort', 'chukchis',
                'centrarc', 'wcentarc', 'ecentarc']),
 # -- CryoSat-2 RDEFT4 gives no thickness in the Atlantic seas and in the Canadian

@@ -730,6 +730,21 @@ if do_ArcticSeas_timeseries:
                                      "or 'YYYY-YYYY', using 'sim'" % (obs_period, model_label_of(obs)))
                 obs_period = 'sim'
             obs_settings[model_label_of(obs)] = (obs_display, obs_period)
+            # -- The full series of each observation is always read (ts_period='full'): it allows
+            # -- a single cache to serve any comparison, whatever the period requested for plotting:
+            # -- obs_period chooses which dates are plotted.
+            # -- Another choice of ts_period would restrict the cache, which is recomputed only when
+            # -- the series extends further in time: the earlier years would not come back if ts_period
+            # -- were later set to 'full'
+            if str(obs.get('ts_period', 'full')) != 'full':
+                # .get captures the user choice for ts_period in obs dictionary, 'full' (second argument
+                # of get) is the default when 'ts_period' is not set (it does not need to be set)
+                report_failed_comput(message_warnings, "ts_period '%s' for %s ignored: the full series "
+                                     "of the observations is always read, obs_period chooses the dates "
+                                     "plotted" % (obs['ts_period'], model_label_of(obs)))
+            obs['ts_period'] = 'full'
+            # get_period_manager() (called below for every dataset) turns ts_period='full' into
+            # period='*', i.e. every available date
         obs_labels = [model_label_of(obs) for obs in Wobs]
         sim_labels_all = [model_label_of(model) for model in Wmodels]
         # we keep the labels of all simulations to be able to check whether they appear twice or if their
