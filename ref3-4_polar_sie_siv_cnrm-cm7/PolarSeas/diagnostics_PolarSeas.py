@@ -89,7 +89,7 @@ SIM_COLORS = ['tab:blue', 'tab:orange', 'tab:green', 'tab:red', 'tab:purple',
 
 # -- Accepted values of PolarSeas_WhichPole (params_PolarSeas.py), compared after str() and
 # -- lower(), so that 'North', 'north', 'N', 'n', 'South', 'south', 'S', 's', 'both', 'Both' and
-# -- 2 (integer or string) are all understood, and the pole(s) they stand for
+# -- 2 (integer or string) are all understood, and associated to the pole(s) they stand for
 WHICHPOLE_VALUES = {
     'north': ['north'],
     'n': ['north'],
@@ -224,13 +224,32 @@ def read_sea_warnings(cache_file):
     return sea_warnings
 
 
-def is_daily(wmodel):
-    """True if the dataset described by the dictionary wmodel (datasets_setup.py or PolarSeas_obs)
-    holds daily data, which this atlas does not handle yet: 'daily' (or 'day') as 'frequency' or
-    'ts_frequency', or a CMIP table name containing 'day' (e.g. 'SIday')."""
-    frequencies = [str(wmodel.get(key, '')).lower() for key in ('frequency', 'ts_frequency')]
-    return any(frequency in ('daily', 'day') for frequency in frequencies) or \
-        'day' in str(wmodel.get('table', '')).lower()
+def unhandled_frequency(wmodel):
+    """'daily' or 'yearly' if the dataset described by the dictionary wmodel (datasets_setup.py or
+    PolarSeas_obs) holds data at a frequency which this atlas does not handle yet, None otherwise
+    (monthly data):
+      - 'daily' for 'daily' (or 'day') as 'frequency', or a CMIP table name containing 'day'
+        (e.g. 'SIday')
+      - 'yearly' for 'yearly' (or 'year', 'annual', 'yr') as 'frequency', or a CMIP table name
+        containing 'yr' (e.g. 'Oyr')
+    Only 'frequency' is checked, since it is the frequency with which PolarSeas reads the data
+    (through get_period_manager): 'ts_frequency', which other C-ESM-EP options use for their
+    time series (frequency_manager_for_diag), is not used by PolarSeas"""
+    frequency = str(wmodel.get('frequency', '')).lower()
+    # If 'frequency' is not a key of wmodel, the default is ''
+    table = str(wmodel.get('table', '')).lower()
+    # If 'table' is not a key of wmodel, the default is ''. 'table' exists only for the CMIP5/CMIP6
+    # projects of CliMAF (e.g. table='SImon' or 'SIday'), where the frequency is often given by the
+    # table rather than by 'frequency'; it is absent for the CNRM projects and the observations, so
+    # that the tests on table below have no effect for them
+    if frequency in ('daily', 'day') or 'day' in table:
+        return 'daily'
+    if frequency in ('yearly', 'year', 'annual', 'yr') or 'yr' in table:
+        return 'yearly'
+        # yearly data would give empty curves without this check: the seasonal means keep only
+        # the years with all the months of the season, and yearly data have one value per year
+        # Handling yearly data will be added in the future
+    return None
 
 
 def covers_sea(obs_seas, label, sea):
@@ -580,7 +599,7 @@ if do_PolarSeas_timeseries:
     #
     # ==> -- Pole(s) to plot (PolarSeas_WhichPole in params_PolarSeas.py): 'North' (Arctic seas),
     # ==> -- 'South' (Antarctic seas) or 'both' (Arctic then Antarctic on the same page);
-    # ==> -- 'North' if not provided or invalid
+    # ==> -- 'North' if argument not provided by the user or invalid
     # -----------------------------------------------------------------------------------------
     which_pole = PolarSeas_WhichPole if 'PolarSeas_WhichPole' in dir() else 'North'
     poles = WHICHPOLE_VALUES.get(str(which_pole).strip().lower())
@@ -608,17 +627,25 @@ if do_PolarSeas_timeseries:
     for pole in poles:
         pole_name = POLE_SETTINGS[pole]['name']
         # pole_name is 'Arctic' or 'Antarctic', the prefix of the parameters of this pole
-        latcutoff = globals().get(pole_name + '_latcutoff')
+        user_latcutoff = globals().get(pole_name + '_latcutoff')
         # globals() is the dictionary of all the variables defined so far, including those of
         # params_PolarSeas.py; get returns None if <pole_name>_latcutoff is not defined there
-        if latcutoff is None:
+        if user_latcutoff is None:
             latcutoff = DEFAULT_LATCUTOFF
-        elif not isinstance(latcutoff, (int, float)) or not 0. < abs(latcutoff) < 90.:
-            report_failed_comput(message_warnings, "%s_latcutoff = %r should be a latitude between 0 and 90, "
-                                 "using %g" % (pole_name, latcutoff, DEFAULT_LATCUTOFF))
-            latcutoff = DEFAULT_LATCUTOFF
-        latcutoff = abs(float(latcutoff))
-        # check_masks.py expects an absolute latitude (e.g. 50 for 50S): -50 is accepted as well
+        else:
+            try:
+                latcutoff = abs(float(user_latcutoff))
+                # float() also accepts a number written as a string (e.g. '50'); check_masks.py
+                # expects an absolute latitude (e.g. 50 for 50S): -50 is accepted as well
+            except (TypeError, ValueError):
+                latcutoff = None
+                # not a number (e.g. 'abc' or a list): float() fails, which would stop the atlas
+            if latcutoff is None or not 0. < latcutoff < 90.:
+                # e.g. 100 or 90: no grid cell would be kept by check_masks.py, which would give
+                # an empty map
+                report_failed_comput(message_warnings, "%s_latcutoff = %r should be a latitude between "
+                                     "0 and 90, using %g" % (pole_name, user_latcutoff, DEFAULT_LATCUTOFF))
+                latcutoff = DEFAULT_LATCUTOFF
         seas_list = globals().get(pole_name + '_seas_list')
         if isinstance(seas_list, str):
             seas_list = [seas_list]
@@ -798,6 +825,59 @@ if do_PolarSeas_timeseries:
         # -- processing as the simulations; their treatment is different only when checking for
         # -- missing observations, when computing their climatologies and when plotting
         Wobs = copy.deepcopy(PolarSeas_obs) if 'PolarSeas_obs' in dir() and PolarSeas_obs else []
+        # -- Check of the entries of PolarSeas_obs before any call to CliMAF: a misspelled key
+        # -- (e.g. 'projet' instead of 'project') would otherwise only show up later as an obscure
+        # -- CliMAF error ("files not usable for ... -> 'project'"). Only the observations are
+        # -- checked: the simulations come from datasets_setup.py, which is shared with the other
+        # -- C-ESM-EP options, which add their own keys (e.g. ENSO_ts_period)
+        try:
+            from env.environment import cprojects as climaf_projects
+            # dictionary of the projects declared in CliMAF (by cproject, e.g. in my_projects.py):
+            # project name -> cproject object, whose attribute facets lists the facets of the project
+        except ImportError:
+            climaf_projects = None
+            # CliMAF version without env.environment: the projects and their facets are not checked
+        # Keys of an PolarSeas_obs entry which are not CliMAF facets, but are used by PolarSeas
+        polarseas_obs_keys = ['customname', 'frequency', 'ts_period', 'seas', 'obs_display', 'obs_period']
+        # Facets that CliMAF gives to every project (cproject in climaf/classes.py)
+        climaf_forced_facets = ['project', 'simulation', 'variable', 'period', 'domain']
+        checked_obs = []
+        for obs in Wobs:
+            obs_project = obs.get('project')
+            # None if the key 'project' is missing (e.g. misspelled)
+            if climaf_projects is not None and obs_project in climaf_projects:
+                obs_facets = climaf_projects[obs_project].facets
+                # facets of the project declared in CliMAF, which always start with climaf_forced_facets
+                # (added by cproject), followed by the facets given in its declaration (my_projects.py)
+            else:
+                obs_facets = climaf_forced_facets
+                # no project, or project not declared in CliMAF: only the facets of every project
+            # 1. Keys which are neither PolarSeas keys nor facets of the project (e.g. 'projet' or
+            # 'custonname'): reported and removed, so that they are not sent to CliMAF
+            for key in sorted(set(obs) - set(polarseas_obs_keys) - set(obs_facets)):
+                # we compare the keys in the obs dictionary with the valid keys of PolarSeas_obs (which
+                # are user inputs in params_PolarSeas.py) and with the valid facets of the project
+                # the keys in obs which are not valid are then sorted by alphabetical order for the
+                # loop to report the warning messages always in the same order (not guaranteed by set)
+                report_failed_comput(message_warnings, "unknown key '%s' for %s in PolarSeas_obs "
+                                     "(misspelled?), ignored" % (key, model_label_of(obs)))
+                obs.pop(key)
+                # We remove the invalid key
+            # 2. No 'project' key: CliMAF would use its default project, which does not know the
+            # files of this observation
+            if obs_project is None:
+                report_failed_comput(message_warnings, "observation %s has no 'project' key in "
+                                     "PolarSeas_obs (misspelled?), not plotted" % model_label_of(obs))
+                continue
+            # 3. Project not declared in CliMAF (e.g. misspelled, or missing in my_projects.py)
+            if climaf_projects is not None and obs_project not in climaf_projects:
+                report_failed_comput(message_warnings, "project '%s' of %s in PolarSeas_obs is not "
+                                     "declared in CliMAF (see my_projects.py), not plotted"
+                                     % (obs_project, model_label_of(obs)))
+                continue
+            checked_obs.append(obs)
+        Wobs = checked_obs
+        # Only the observations which passed the checks are kept
         # -- How each observation is plotted (see PolarSeas_obs_display/PolarSeas_obs_period
         # -- in params_PolarSeas.py, overridden by 'obs_display'/'obs_period' in each obs
         # -- dictionary of PolarSeas_obs)
@@ -824,6 +904,26 @@ if do_PolarSeas_timeseries:
                                      "or 'YYYY-YYYY', using 'sim'" % (obs_period, model_label_of(obs)))
                 obs_period = 'sim'
             obs_settings[model_label_of(obs)] = (obs_display, obs_period)
+            # -- The full series of each observation is always read (ts_period='full'): it allows
+            # -- a single cache to serve any comparison, whatever the period requested for plotting:
+            # -- obs_period chooses which dates are plotted.
+            # -- Another choice of ts_period would restrict the cache, which is recomputed only when
+            # -- the series extends further in time: the earlier years would not come back if ts_period
+            # -- were later set to 'full'
+            if str(obs.get('ts_period', 'full')) != 'full':
+                # .get captures the user choice for ts_period in obs dictionary, 'full' (second argument
+                # of get) is the default when 'ts_period' is not set (it does not need to be set)
+                report_failed_comput(message_warnings, "ts_period '%s' for %s ignored: the full series "
+                                     "of the observations is always read, obs_period chooses the dates "
+                                     "plotted" % (obs['ts_period'], model_label_of(obs)))
+            obs['ts_period'] = 'full'
+            # get_period_manager() (called below for every dataset) turns ts_period='full' into
+            # period='*', i.e. every available date; here we force ts_period='full'
+            obs.setdefault('frequency', 'monthly')
+            # 'frequency' describes the data in the files: if not set by the user, we choose 'monthly'
+            # since it is the only one handled for now. It is needed by get_period_manager(), which
+            # reads ts_period for 'daily', 'monthly' or 'yearly' data. The check of the frequency
+            # later will stop the atlas for 'daily' or 'yearly' with an error message.
         obs_labels = [model_label_of(obs) for obs in Wobs]
         sim_labels_all = [model_label_of(model) for model in Wmodels]
         # we keep the labels of all simulations to be able to check whether they appear twice or if their
@@ -844,11 +944,13 @@ if do_PolarSeas_timeseries:
                                      "their settings and cache will be mixed up"
                                      % (sim_labels_all.count(label), label))
         Wdatasets = Wmodels + Wobs
-        # -- Daily data are not handled yet (seasonal means, which keep only the seasons with all
-        # -- their months, and the check of the cache, which reads the years in a monthly period,
-        # -- both expect monthly data):
-        # -- daily_labels -> labels of the daily datasets, if any
-        daily_labels = [model_label_of(model) for model in Wdatasets if is_daily(model)]
+        # -- Only monthly data are handled for now: daily and yearly data are not (seasonal means,
+        # -- which keep only the seasons with all their months, and the check of the period covered
+        # -- by the cache file, which reads the years in a monthly period, both expect monthly data):
+        # -- unhandled_labels -> 'label (daily)' or 'label (yearly)' for these datasets, if any
+        unhandled_labels = ['%s (%s)' % (model_label_of(model), unhandled_frequency(model))
+                            for model in Wdatasets if unhandled_frequency(model)]
+        # if 'daily' or 'yearly' / None results in if True / False
 
         # -- Find every distinct grid/mask actually needed by the simulations and
         # -- observations, then build/locate each of them (deduplicated by mask file)
@@ -873,14 +975,17 @@ if do_PolarSeas_timeseries:
         # Build all required maskfiles only once thanks to the information stored in grids_needed
         # If maskfile properly built fill in available_masks
 
-        if daily_labels:
+        if unhandled_labels:
+            # if the list is not empty
             index += open_table()
             index += start_line('Error')
-            index += "This atlas does not handle daily data yet; daily dataset(s): %s. " \
-                     "Please use monthly data (frequency='monthly')." % ', '.join(daily_labels)
+            index += "This atlas only handles monthly data for now; daily or yearly dataset(s): %s. " \
+                     "Please use monthly data (frequency='monthly'), or contact virginie.guemas@meteo.fr " \
+                     "to have daily or yearly data handled." % ', '.join(unhandled_labels)
             index += close_line() + close_table()
-            print("PolarSeas: daily data not handled yet, atlas not produced -> %s"
-                  % ', '.join(daily_labels))
+            print("PolarSeas: only monthly data handled for now, atlas not produced -> %s "
+                  "(contact virginie.guemas@meteo.fr to have daily or yearly data handled)"
+                  % ', '.join(unhandled_labels))
 
         elif not available_masks:
             index += open_table()

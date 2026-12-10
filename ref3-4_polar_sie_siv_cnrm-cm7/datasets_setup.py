@@ -154,26 +154,6 @@ period='2000-2049'
 if atCNRM:
     models = [
            dict(project = 'N3CPL',
-           model = 'CNRM-CM62-LR',
-           clim_period = '1870-1899',
-           ts_period = 'full',
-           mip = 'CMIP',
-           frequency = 'monthly',
-           experiment = 'piC-LR_633_oas5_x2553_trip_t0d',
-           customname = 'CNRM-CM6.2 (runoffs corr)',
-           root = '/cnrm/ioga/Users/voldoire/NO_SAVE/CM6/REFNEMO4')
-   ,
-           dict(project = 'N4CPL',
-           model = 'CNRM-CM62-LR',  
-           clim_period = '1920-1949', 
-           ts_period = 'full',
-           mip = 'CMIP', 
-           frequency = 'monthly',
-           experiment = 'AOGCM_drv632_NEMO422_LR_t7', 
-           customname='REF1', 
-           root='/cnrm/ioga/Users/voldoire/NO_SAVE/NEMO4/LR')
-    ,
-           dict(project = 'N3CPL',
            model='CNRM-CM62-LR',  
            clim_period = '2020-2049',
            ts_period = 'full',
@@ -182,6 +162,16 @@ if atCNRM:
            experiment='CM67_N4_3_REF3', 
            customname='REF3', 
            root='/cnrm/ioga/Users/voldoire/NO_SAVE/NEMO4/LR')
+           ,
+           dict(project = 'N3CPL',
+           model='CNRM-CM62-LR',  
+           clim_period = '1920-1949',
+           ts_period = 'full',
+           mip='CMIP', 
+           frequency='monthly',
+           experiment='CMP7_v7.4_t1.139', 
+           customname='n4arpv7.4', 
+           root='/cnrm/cmip7/pre-cmip7/pre_cm7/pre7')
 
     ]
     for model in models:

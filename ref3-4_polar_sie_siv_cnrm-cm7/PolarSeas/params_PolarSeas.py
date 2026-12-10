@@ -61,7 +61,10 @@ PolarSeas_tools_dir = '/cnrm/ioga/Users/guemas/diag_tools/sea_ice_diag_tools'
 # -- to avoid interactions with other diagnostics.
 # -- Same syntax as an entry of models in datasets_setup.py:
 # -- a CliMAF dataset description (the project is declared in my_projects.py),
-# -- with 'frequency' and 'ts_period' ('full' = every available date).
+# -- without 'ts_period': the full series of each observation is always read (and cached
+# -- once for all comparisons); PolarSeas_obs_period and the 'obs_period' key (see below)
+# -- choose the dates which are plotted. 'frequency' is optional, 'monthly' by default
+# -- (the only one handled for now).
 # -- Each observation is then looked up by its 'customname' (or by its 'project' if it
 # -- has no 'customname') in PolarSeas_gridfile, PolarSeas_maskfile and
 # -- PolarSeas_variable_names exactly like a simulation; only the available
@@ -75,8 +78,8 @@ PolarSeas_tools_dir = '/cnrm/ioga/Users/guemas/diag_tools/sea_ice_diag_tools'
 # -- the observation is plotted, for a product which does not cover all the seas; in the
 # -- other seas, it is neither plotted nor warned about. Without 'seas': all the seas.
 PolarSeas_obs = [
-    dict(project='NSIDC_CDR_V6', customname='nsidc_cdr_v6', frequency='monthly', ts_period='full'),
-    dict(project='CRYOSAT2', customname='cryosat2', frequency='monthly', ts_period='full',
+    dict(project='NSIDC_CDR_V6', customname='nsidc_cdr_v6'),
+    dict(project='CRYOSAT2', customname='cryosat2',
          seas=['eastsibe', 'laptevse', 'karaseax', 'barentse', 'lincolns', 'beaufort', 'chukchis',
                'centrarc', 'wcentarc', 'ecentarc']),
 # -- CryoSat-2 RDEFT4 gives no thickness in the Atlantic seas and in the Canadian
@@ -141,18 +144,16 @@ PolarSeas_obs_period = 'full'
 # -- A simulation/observation missing from these dictionaries is skipped, with a message
 # -- in the log.
 PolarSeas_gridfile = {
-    'CNRM-CM6.2 (runoffs corr)': '/cnrm/ioga/Users/guemas/gridfiles/meshmask/mesh_mask.cnrmcm6.nc',
-    'REF1': '/cnrm/ioga/Users/guemas/gridfiles/meshmask/mesh_mask.cnrmcm7.nc',
     'REF3': '/cnrm/ioga/Users/guemas/gridfiles/meshmask/mesh_mask.cnrmcm7.nc',
+    'n4arpv7.4': '/cnrm/ioga/Users/guemas/gridfiles/meshmask/mesh_mask.cnrmcm7.nc',
     # -- NSIDC polar stereographic 25 km grid (psn25, shared with CryoSat-2 RDEFT4),
     'nsidc_cdr_v6': '/cnrm/ioga/Users/guemas/gridfiles/meshmask/mesh_mask.psn25.nc',
     'cryosat2': '/cnrm/ioga/Users/guemas/gridfiles/meshmask/mesh_mask.psn25.nc',
 }
 
 PolarSeas_maskfile = {
-    'CNRM-CM6.2 (runoffs corr)': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.ArcticSeas.cnrmcm6.nc',
-    'REF1': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.ArcticSeas.cnrmcm7.nc',
     'REF3': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.ArcticSeas.cnrmcm7.nc',
+    'n4arpv7.4': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.ArcticSeas.cnrmcm7.nc',
     'nsidc_cdr_v6': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.ArcticSeas.psn25.nc',
     'cryosat2': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.ArcticSeas.psn25.nc',
 }
@@ -191,9 +192,8 @@ PolarSeas_workdir = '/cnrm/ioga/Users/guemas/NO_SAVE/ArcticSeas_workdir'
 # --     Where the concentration is 0, the product is 0 even if the thickness is not defined
 # --     (NaN) there.
 PolarSeas_variable_names = {
-    'CNRM-CM6.2 (runoffs corr)': {'sic': 'siconc', 'sit': 'sivolu'},
-    'REF1': {'sic': 'siconc', 'sit': 'sivolu'},
     'REF3': {'sic': 'siconc', 'sit': 'sivolu'},
+    'n4arpv7.4': {'sic': 'siconc', 'sit': 'sivolu'},
     'nsidc_cdr_v6': {'sic': 'cdr_seaice_conc_monthly'},
     'cryosat2': {'sit': ['sea_ice_thickness', 'ice_con']},
     # -- ice_con is already a fraction in the regrouped files: no 'sic' entry needed
