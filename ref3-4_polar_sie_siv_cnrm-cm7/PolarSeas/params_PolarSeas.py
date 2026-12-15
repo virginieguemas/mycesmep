@@ -242,9 +242,9 @@ index_name = None
 # -- (check_masks.py --latcutoff); 45 if not provided
 Arctic_latcutoff = 50.
 
-# -- Arctic seas to plot (netcdf variable names found in PolarSeas_maskfile); if not provided
-# -- (or None, or an empty list): the individual Arctic seas of create_mask_regions.py (the same
-# -- as on the maps of check_masks.py, without mediterr...). Required if a mask
+# -- Arctic seas to plot ; if not provided (or None, or an empty list):
+# -- the individual Arctic seas of create_mask_regions.py (the same as on the maps of
+# -- check_masks.py, without mediterr, globocea, nhemisph). Required if a mask
 # -- file provided by the user does not contain any of these seas (the atlas stops otherwise)
 Arctic_seas_list = [
     'arcticoc',  # Arctic Ocean (overall basin)
@@ -277,9 +277,9 @@ Arctic_seas_list = [
 # -- (check_masks.py --latcutoff, e.g. 50 for 50S; -50 is accepted as well); 45 if not provided
 Antarctic_latcutoff = 50.
 
-# -- Antarctic seas to plot (netcdf variable names found in PolarSeas_maskfile); if not provided
-# -- (or None, or an empty list): the individual Antarctic seas of create_mask_regions.py (the same
-# -- as on the maps of check_masks.py, without tryoshni). Required if a mask file
+# -- Antarctic seas to plot ; if not provided (or None, or an empty list):
+# -- the individual Antarctic seas of create_mask_regions.py (the same as on the maps of
+# -- check_masks.py, without tryoshni, shemisph). Required if a mask file
 # -- provided by the user does not contain any of these seas (the atlas stops otherwise)
 Antarctic_seas_list = [
     'antarcti',  # Antarctic Ocean (south of 60S)
