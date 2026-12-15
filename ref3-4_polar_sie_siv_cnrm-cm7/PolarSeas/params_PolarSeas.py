@@ -33,7 +33,7 @@ atlas_head_title = "Polar Seas - Sea Ice Extent and Volume"
 # -- each region described in a mask netcdf file (one region = one data variable in the
 # -- mask file), weighting by the grid cell area (dxvar*dyvar) taken from a grid file.
 # --   -> applied to 'sic' >= PolarSeas_extent_threshold => sea ice extent per sea
-# --   -> applied to 'sit'                                => sea ice volume per sea
+# --   -> applied to 'sit'                               => sea ice volume per sea
 #
 # -- The sea mask file can be computed by create_mask_regions.py from the same
 # -- sea_ice_diag_tools repository, given the a grid description file holding
@@ -44,12 +44,12 @@ do_PolarSeas_timeseries = True
 # WARNING : put there to do as other examples do, but why is that useful ?
 
 # -- Pole(s) whose seas are plotted:
-# --   'North' (or 'north', 'N') -> Arctic seas
-# --   'South' (or 'south', 'S') -> Antarctic seas
-# --   'both' (or 2)             -> Arctic part, then Antarctic part of the page
+# --   'north' -> Arctic seas
+# --   'south' -> Antarctic seas
+# --   'both'  -> Arctic part, then Antarctic part of the page
 # -- 'both' if not provided or invalid. The settings specific to each pole are given in the
 # -- optional sections 'Arctic seas' and 'Antarctic seas' at the end of this file.
-PolarSeas_WhichPole = 'North'
+PolarSeas_WhichPole = 'north'
 
 # -- Path to the sea_ice_diag_tools clone holding :
 # -- comp_seaiceindex.py, create_mask_regions.py and check_masks.py
@@ -236,7 +236,7 @@ thumbnail_size = '450*300'
 index_name = None
 
 # ---------------------------------------------------------------------------- >
-# -- Arctic seas (optional section, read only if PolarSeas_WhichPole is 'North' or 'both')
+# -- Arctic seas (optional section, read only if PolarSeas_WhichPole is 'north' or 'both')
 # ---------------------------------------------------------------------------- >
 # -- Absolute latitude at which the polar maps of the Arctic seas are cut off
 # -- (check_masks.py --latcutoff); 45 if not provided
@@ -244,7 +244,7 @@ Arctic_latcutoff = 50.
 
 # -- Arctic seas to plot (netcdf variable names found in PolarSeas_maskfile); if not provided
 # -- (or None, or an empty list): the individual Arctic seas of create_mask_regions.py (the same
-# -- as on the maps of check_masks.py, without arcticoc, margseas, centrarc...). Required if a mask
+# -- as on the maps of check_masks.py, without mediterr...). Required if a mask
 # -- file provided by the user does not contain any of these seas (the atlas stops otherwise)
 Arctic_seas_list = [
     'arcticoc',  # Arctic Ocean (overall basin)
@@ -271,7 +271,7 @@ Arctic_seas_list = [
 ]
 
 # ---------------------------------------------------------------------------- >
-# -- Antarctic seas (optional section, read only if PolarSeas_WhichPole is 'South' or 'both')
+# -- Antarctic seas (optional section, read only if PolarSeas_WhichPole is 'south' or 'both')
 # ---------------------------------------------------------------------------- >
 # -- Absolute latitude at which the polar maps of the Antarctic seas are cut off
 # -- (check_masks.py --latcutoff, e.g. 50 for 50S; -50 is accepted as well); 45 if not provided
@@ -279,7 +279,7 @@ Antarctic_latcutoff = 50.
 
 # -- Antarctic seas to plot (netcdf variable names found in PolarSeas_maskfile); if not provided
 # -- (or None, or an empty list): the individual Antarctic seas of create_mask_regions.py (the same
-# -- as on the maps of check_masks.py, without antarcti, tryoshni). Required if a mask file
+# -- as on the maps of check_masks.py, without tryoshni). Required if a mask file
 # -- provided by the user does not contain any of these seas (the atlas stops otherwise)
 Antarctic_seas_list = [
     'antarcti',  # Antarctic Ocean (south of 60S)

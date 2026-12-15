@@ -109,17 +109,17 @@ POLE_SETTINGS = {
 
 # -- Seas plotted for each pole when <Arctic/Antarctic>_seas_list is not provided in
 # -- params_PolarSeas.py: the individual seas of the mask files written by create_mask_regions.py,
-# -- the same as on the maps of check_masks.py (globocea, nhemisph, shemisph, mediterr, framstra, 
+# -- the same as on the maps of check_masks.py (globocea, nhemisph, shemisph, mediterr, framstra,
 # -- framstru, framstrv, tryoshni are left out). A mask file which contains
 # -- none of the seas of a pole (e.g. a mask file built by the user with other sea names)
 # -- requires <Arctic/Antarctic>_seas_list for that pole
 STANDARD_SEAS = {
-    'north': ['arcticoc', 'centrarc', 'wcentarc', 'ecentarc', 'eastsibe', 
-              'laptevse', 'karaseax', 'barentse', 'whitesea', 'greenlds', 
-              'norwegia', 'icelands', 'davisstr', 'hudsonst', 'hudsonba', 
+    'north': ['arcticoc', 'centrarc', 'wcentarc', 'ecentarc', 'eastsibe',
+              'laptevse', 'karaseax', 'barentse', 'whitesea', 'greenlds',
+              'norwegia', 'icelands', 'davisstr', 'hudsonst', 'hudsonba',
               'baffinba', 'lincolns', 'nwpassag', 'beaufort', 'chukchis',
               'margseas'],
-    'south': ['antarcti', 'rossseax', 'amundsen', 'bellings', 'weddells', 
+    'south': ['antarcti', 'rossseax', 'amundsen', 'bellings', 'weddells',
               'lazarevs', 'riiserla', 'cosmonau', 'cooperat', 'davissea',
               'mawsonse', 'dumontdu', 'somovsea'],
 }
@@ -1012,43 +1012,54 @@ if do_PolarSeas_timeseries:
         # -- found, without duplicates).
         # -- The seas which are missing from each mask file will be reported below
         # -----------------------------------------------------------------------------------------
-        available_seas = []
+        available_seas = [] # List of all seas to plot, available in at least one mask file
         sea_display_names = dict()  # sea -> its long_name (e.g. 'Barents Sea')
         seas_per_maskfile = dict()  # maskfile -> list of its seas
-        seas_without_points = dict()  # maskfile -> list of its seas without any point on its grid
+        label_seas_without_points = dict()  # label -> list of the seas without any point on its grid
         for maskfile, (gridfile, labels) in available_masks.items():
             # available_masks is a dictionary, its entries/keys are the complete path and filenames
             # of the available maskfiles, its values are the corresponding gridfile and list of labels
             # using that maskfile ; items allows to loop simultaneously on all those elements
             with xr.open_dataset(maskfile) as mask_ds:
                 seas_per_maskfile[maskfile] = list(mask_ds.data_vars)
-                # the list of variables of sea masks becomes a simple list of strings with the sea names
+                # the list of variables of each mask file becomes a simple list of strings with its sea names
                 for sea in mask_ds.data_vars:
                     if sea not in available_seas:
                         available_seas.append(sea)
                         # if they are not already in the available_seas list of seas, we add those
                         # seas to this list
                         sea_display_names[sea] = mask_ds[sea].attrs.get('long_name', sea)
-                        # we get the long name for each sea, potentially overwriting it if the long
-                        # name of the last mask file is different
-                seas_without_points[maskfile] = [sea for sea in mask_ds.data_vars
-                                                 if not (mask_ds[sea] == 1).any()]
+                        # we get the long name for each new sea
+                no_point_seas = [sea for sea in mask_ds.data_vars if not (mask_ds[sea] == 1).any()]
                 # seas which have no point on the grid of this mask file, e.g. the Antarctic seas
-                # on a grid covering the Arctic only, such as
-                # the cryosat or nsidc ones.
+                # on a grid covering the Arctic only, such as the cryosat or nsidc ones.
+                for label in labels:
+                    label_seas_without_points[label] = no_point_seas
+                    # all the simulations/observations sharing this mask file share its seas without points
         #
         # -- A pole without <Arctic/Antarctic>_seas_list requires mask files containing the standard
         # -- seas of create_mask_regions.py (STANDARD_SEAS): a mask file containing none of them (e.g.
         # -- built by the user with other sea names) stops the atlas with an error message below
         # -----------------------------------------------------------------------------------------
-        masks_without_standard_seas = []  # 'Arctic: maskfile (used by label, ...)' for each such case
-        required_seas_lists = []  # names of the parameters <Arctic/Antarctic>_seas_list to be provided
+        masks_without_standard_seas = []  # It stores a list of error message about masks which do not
+        # hold any of the standard seas whereas the Arctic_seas_list or Antarctic_seas_list has not been
+        # provided. Ex : 'Arctic: maskfile (used by label, ...)' for each case
+        required_seas_lists = []  # names of the parameters Arctic_seas_list, Antarctic_seas_list or both
+        # that the user should provide so that we know which seas to plot since they are not standard
         for pole in poles:
             if pole_specs[pole]['seas_list'] is not None:
                 continue
-                # the user chose the seas of this pole: any mask file is fine
+                # the user provided a list of seas for this pole: whether the mask file is computed here
+                # or provided by the user, we check later whether the seas listed in
+                # Arctic_seas_list or Antarctic_seas_list are in that mask file and warn the user
+                # about any one which would be missing (mispelled or forgotten in the user-mask)
             for maskfile, (gridfile, labels) in available_masks.items():
+                # available_masks is a dictionary, its entries/keys are the complete path and filenames
+                # of the available maskfiles, its values are the corresponding gridfile and list of labels
+                # using that maskfile ; items allows to loop simultaneously on all those elements
                 if set(STANDARD_SEAS[pole]) & set(seas_per_maskfile[maskfile]):
+                    # if the list of seas was not provided by the user, we check that we can find
+                    # at least one sea of the standard list in the mask file (provided or not by the user)
                     continue
                     # & : intersection of the two sets, not empty if at least one standard sea of
                     # this pole is in the mask file
@@ -1110,7 +1121,7 @@ if do_PolarSeas_timeseries:
                 if seas_list is None:
                     seas_per_pole[pole] = [sea for sea in STANDARD_SEAS[pole] if sea in available_seas]
                     # every mask file contains at least one of them (checked above, the atlas stops
-                    # otherwise); a standard sea missing from some mask files is reported just below
+                    # otherwise); a standard sea missing from some mask files is reported here
                     print("PolarSeas: standard %s seas found in the mask files (no %s_seas_list): %s"
                           % (pole_specs[pole]['name'], pole_specs[pole]['name'], ", ".join(seas_per_pole[pole])))
                 else:
@@ -1123,24 +1134,31 @@ if do_PolarSeas_timeseries:
                                                 ", ".join(available_seas)))
                 seas += [sea for sea in seas_per_pole[pole] if sea not in seas]
                 # a sea given in both lists is checked only once below
+
             # -- Seas to be plotted missing from a mask file: the simulations/observations using it are
             # -- not plotted in these seas (only those which should be plotted there are listed: an
             # -- observation whose key 'seas' already leaves out that sea is not concerned)
+            # -----------------------------------------------------------------------------------------
             for maskfile, (gridfile, labels) in available_masks.items():
+                # We loop simultaneously on the list of maskfiles and each grid file and set of labels
+                # it is used by.
                 for sea in seas:
-                    # seas is the list of seas to be plotted for all the poles of PolarSeas_WhichPole:
+                    # seas is the list of seas to be plotted for one or both poles:
                     # those of <Arctic/Antarctic>_seas_list found in at least one mask file, or, without
                     # such a list, the standard seas of the pole (STANDARD_SEAS) found in at least one
+                    # mask file
                     if sea in seas_per_maskfile[maskfile]:
+                              # maskfile -> list of its seas
                         continue
-                    # Below this line, sea is missing from this maskfile, used by the
-                    # simulations/observations of the labels list of models/observations
+                    # Below this line, sea is missing from this maskfile, which is used by the
+                    # simulations/observations designated by labels, a list of models/observations
                     concerned_labels = [label for label in labels if covers_sea(obs_seas, label, sea)]
                     # covers_sea returns True for all seas of a simulation and True only for seas covered
                     # by an observational product
                     if concerned_labels:
-                        # concerned_labels list all the labels except those which are not expected to have data
-                        # in that sea (observations which do not cover that sea)
+                        # concerned_labels list all the labels for which the maskfile has no mask for this
+                        # sea except those labels which are not expected to have data in that sea
+                        # (observations which do not cover that sea and specified in params_PolarSeas)
                         report_failed_comput(message_warnings, "sea %s not found in the mask file %s, used by "
                                              "%s: not plotted in this sea" % (sea, maskfile,
                                                                               ", ".join(concerned_labels)))
@@ -1159,19 +1177,16 @@ if do_PolarSeas_timeseries:
                                          "not found in any mask file (available seas: %s)"
                                          % (", ".join(unknown_seas), obs_label, ", ".join(available_seas)))
 
-            # -- Seas without any point on the grid of a simulation/observation (e.g. the Antarctic seas
-            # -- for an observation on a grid of the Arctic only): this simulation/observation is
-            # -- skipped in these seas, as if it did not cover them (not plotted, no warning, not
-            # -- reported as missing)
-            label_seas_without_points = dict()  # label -> list of the seas without any point on its grid
-            for maskfile, (gridfile, labels) in available_masks.items():
-                for label in labels:
-                    label_seas_without_points[label] = seas_without_points[maskfile]
-
             def plotted_in_sea(label, sea):
                 """True if the simulation/observation designated by label is expected to have data in sea:
                 not left out by the key 'seas' of its PolarSeas_obs entry (covers_sea) and with at least
-                one point of sea on its grid."""
+                one point of sea on its grid (not in label_seas_without_points)."""
+                # label_seas_without_points was built earlier as a dictionary matching for each simulation or
+                # observation lable, the list of seas for which there is no point on its grid (an Antarctic seas
+                # for a Arctic product), when we call this dictionary, we use [] as a default for labels which
+                # have no entry/keys (most labels)
+                # covers_sea returns True for all seas of a simulation and True only for seas covered
+                # by an observational product
                 return covers_sea(obs_seas, label, sea) and sea not in label_seas_without_points.get(label, [])
 
             # ==> -- For each model/variable, reuse the cached
@@ -1578,7 +1593,7 @@ if do_PolarSeas_timeseries:
                                                  if sea not in label_seas_without_points.get(labels[0], [])],
                                            seaindex_files) + '</span>'
                             # sea_areas_text is a function defined earlier which returns a line with
-                            # group of model_labels : area_of_the_sea; group of model_labels area_of_the_sea, etc ...
+                            # group of model_labels : area_of_the_sea; group of model_labels : area_of_the_sea, etc ...
                             # The groups sharing a grid without any point of this sea are left out (their
                             # area would be 0); labels[0] is enough since all the labels of a group share
                             # the same mask file
