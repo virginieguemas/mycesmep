@@ -88,7 +88,7 @@ SIM_COLORS = ['tab:blue', 'tab:orange', 'tab:green', 'tab:red', 'tab:purple',
               'tab:brown', 'tab:pink', 'tab:olive', 'tab:cyan']
 
 # -- Accepted values of PolarSeas_WhichPole (params_PolarSeas.py), compared after str() and
-# -- lower(), so that 'North', 'north', 'N', 'n', 'South', 'south', 'S', 's', 'both', 'Both' and
+# -- lower(), so that 'North', 'NORTH', 'N', 'South', 'SOUTH', 'S', 'BOTH', 'Both' and
 # -- 2 (integer or string) are all understood, and associated to the pole(s) they stand for
 WHICHPOLE_VALUES = {
     'north': ['north'],
@@ -107,10 +107,22 @@ POLE_SETTINGS = {
     'south': dict(name='Antarctic', check_masks_png='check_masks_antarctic.png'),
 }
 
-# -- Name of the latitude variable of the grid files, used to find the hemisphere of each sea
-# -- when <Arctic/Antarctic>_seas_list is not provided, if the mask file does not give it in its
-# -- attribute 'based_on_latitude' (written by create_mask_regions.py)
-DEFAULT_LATITUDE_NAME = 'gphit'
+# -- Seas plotted for each pole when <Arctic/Antarctic>_seas_list is not provided in
+# -- params_PolarSeas.py: the individual seas of the mask files written by create_mask_regions.py,
+# -- the same as on the maps of check_masks.py (globocea, nhemisph, shemisph, mediterr, framstra, 
+# -- framstru, framstrv, tryoshni are left out). A mask file which contains
+# -- none of the seas of a pole (e.g. a mask file built by the user with other sea names)
+# -- requires <Arctic/Antarctic>_seas_list for that pole
+STANDARD_SEAS = {
+    'north': ['arcticoc', 'centrarc', 'wcentarc', 'ecentarc', 'eastsibe', 
+              'laptevse', 'karaseax', 'barentse', 'whitesea', 'greenlds', 
+              'norwegia', 'icelands', 'davisstr', 'hudsonst', 'hudsonba', 
+              'baffinba', 'lincolns', 'nwpassag', 'beaufort', 'chukchis',
+              'margseas'],
+    'south': ['antarcti', 'rossseax', 'amundsen', 'bellings', 'weddells', 
+              'lazarevs', 'riiserla', 'cosmonau', 'cooperat', 'davissea',
+              'mawsonse', 'dumontdu', 'somovsea'],
+}
 
 # -- Default southernmost (northernmost for the Antarctic) absolute latitude shown on the polar
 # -- maps of the seas, as in check_masks.py
@@ -599,44 +611,47 @@ if do_PolarSeas_timeseries:
     #
     # ==> -- Pole(s) to plot (PolarSeas_WhichPole in params_PolarSeas.py): 'North' (Arctic seas),
     # ==> -- 'South' (Antarctic seas) or 'both' (Arctic then Antarctic on the same page);
-    # ==> -- 'North' if argument not provided by the user or invalid
+    # ==> -- 'both' if argument not provided by the user or invalid
     # -----------------------------------------------------------------------------------------
-    which_pole = PolarSeas_WhichPole if 'PolarSeas_WhichPole' in dir() else 'North'
+    which_pole = PolarSeas_WhichPole if 'PolarSeas_WhichPole' in dir() else 'both'
     poles = WHICHPOLE_VALUES.get(str(which_pole).strip().lower())
     # str() turns a potential integer 2 into a string of characters, strip() removes spaces typed
     # around the user input, lower() turns everything into lowercase so that NORTH and north are
     # equivalent ...
     # poles becomes None if the user input value is not a key of WHICHPOLE_VALUES (see above)
     if poles is None:
-        report_failed_comput(message_warnings, "PolarSeas_WhichPole = %r should be 'North' (or 'north', "
-                             "'N'), 'South' (or 'south', 'S') or 'both' (or 2), using 'North'" % (which_pole,))
-        # %r (repr) shows strings with their quotes, so that the string '3' and the number 3, or spaces
+        report_failed_comput(message_warnings, "PolarSeas_WhichPole = %r should be 'north', "
+                             "'south' or 'both', using 'both'" % (which_pole,))
+        # %r (repr) shows strings with their quotes, so that the string '2' and the number 2, or spaces
         # typed around a word, can be told apart in the warning
         # which_pole is inserted in a tuple of one element (which_pole,) so that it is printed
         # whatever the user wrote, even a tuple, which % would otherwise unpack as several arguments
-        poles = WHICHPOLE_VALUES['north']
+        poles = WHICHPOLE_VALUES['both']
     #
     # ==> -- Settings specific to each pole (optional, in params_PolarSeas.py):
     # ==> --   <Arctic/Antarctic>_latcutoff : absolute latitude at which the polar maps of the seas
     # ==> --                                  are cut off (DEFAULT_LATCUTOFF if not provided)
-    # ==> --   <Arctic/Antarctic>_seas_list : seas to plot (if not provided: all the seas of the mask
-    # ==> --                                  files lying in the hemisphere of this pole, see below)
+    # ==> --   <Arctic/Antarctic>_seas_list : seas to plot (if not provided: the seas of STANDARD_SEAS
+    # ==> --                                  for this pole found in the mask files, see below)
     # ==> -- pole_specs : pole -> dict(name, latcutoff, seas_list, check_masks_png), for the pole(s) to plot
     # -----------------------------------------------------------------------------------------
     pole_specs = dict()
     for pole in poles:
+        # poles is ['north'], ['south'] or ['north','south'] according to WHICHPOLE_VALUES
         pole_name = POLE_SETTINGS[pole]['name']
-        # pole_name is 'Arctic' or 'Antarctic', the prefix of the parameters of this pole
+        # pole_name is 'Arctic' or 'Antarctic', the prefix of the parameters for this pole
         user_latcutoff = globals().get(pole_name + '_latcutoff')
         # globals() is the dictionary of all the variables defined so far, including those of
         # params_PolarSeas.py; get returns None if <pole_name>_latcutoff is not defined there
+        # using dir() is not suitable here because we build the variable within the loop
         if user_latcutoff is None:
             latcutoff = DEFAULT_LATCUTOFF
         else:
             try:
                 latcutoff = abs(float(user_latcutoff))
                 # float() also accepts a number written as a string (e.g. '50'); check_masks.py
-                # expects an absolute latitude (e.g. 50 for 50S): -50 is accepted as well
+                # expects an absolute latitude (e.g. 50 for 50S): -50 is accepted in params_PolarSeas
+                # and formatted for check_masks.py
             except (TypeError, ValueError):
                 latcutoff = None
                 # not a number (e.g. 'abc' or a list): float() fails, which would stop the atlas
@@ -647,16 +662,20 @@ if do_PolarSeas_timeseries:
                                      "0 and 90, using %g" % (pole_name, user_latcutoff, DEFAULT_LATCUTOFF))
                 latcutoff = DEFAULT_LATCUTOFF
         seas_list = globals().get(pole_name + '_seas_list')
+        # globals() is the dictionary of all the variables defined so far, including those of
+        # params_PolarSeas.py; get returns None if <pole_name>_eas_list is not defined there
+        # using dir() is not suitable here because we build the variable within the loop
         if isinstance(seas_list, str):
             seas_list = [seas_list]
             # a single sea given as a string becomes a list
         if seas_list is not None and not isinstance(seas_list, (list, tuple)):
             report_failed_comput(message_warnings, "%s_seas_list = %r should be a list of sea names, using "
-                                 "all the seas of the mask files in this hemisphere" % (pole_name, seas_list))
+                                 "the standard %s seas of create_mask_regions.py"
+                                 % (pole_name, seas_list, pole_name))
             seas_list = None
         if not seas_list:
-            # not provided, None or empty list: None, all the seas of the mask files lying in the
-            # hemisphere of this pole are plotted (seas_per_pole below)
+            # not provided, None or empty list: None. In that case, the seas of STANDARD_SEAS for
+            # this pole found in the mask files are plotted (seas_per_pole below)
             seas_list = None
         pole_specs[pole] = dict(name=pole_name, latcutoff=latcutoff,
                                 seas_list=None if seas_list is None else list(seas_list),
@@ -664,8 +683,13 @@ if do_PolarSeas_timeseries:
     #
     # ==> -- Open the section and an html file - Function from CLIMAF library
     # -----------------------------------------------------------------------------------------
-    index += section("Sea ice extent and volume per %s sea"
-                     % ' and '.join(pole_specs[pole]['name'] for pole in poles), level=4)
+    if len(poles) > 1:
+        seas_title = 'polar'
+        # both poles: 'Sea ice extent and volume per polar sea'
+    else:
+        seas_title = pole_specs[poles[0]]['name']
+        # one pole: 'Arctic' or 'Antarctic'
+    index += section("Sea ice extent and volume per %s sea" % seas_title, level=4)
     #
     # ==> -- Number of time steps read at once when processing the data (None: all at once)
     # -----------------------------------------------------------------------------------------
@@ -775,24 +799,31 @@ if do_PolarSeas_timeseries:
                 print("PolarSeas: create_mask_regions.py failed for %s -> %s" % (maskfile, e))
             return os.path.exists(maskfile)
 
+        def check_masks_png_name(maskfile, pole, latcutoff, label):
+            """New name for the plot of check_masks.py for this mask file, pole ('north' or 'south'),
+            latcutoff and label (list of the simulations/observations sharing this grid):
+            <mask file name without .nc>_<Arctic/Antarctic>_lat<latcutoff>_<label>.png
+            sanitize(label): spaces, commas, parentheses... of the label replaced by '_'"""
+            return os.path.join(workdir, '%s_%s_lat%g_%s.png' % (os.path.splitext(os.path.basename(maskfile))[0],
+                                                                 POLE_SETTINGS[pole]['name'], latcutoff,
+                                                                 sanitize(label)))
+            # POLE_SETTINGS rather than pole_specs, which does not hold a pole that is not requested
+
         def ensure_check_masks_plot(gridfile, maskfile, label, pole):
             """(Re-)run check_masks.py for this grid, label (list of the simulations/observations
             sharing this grid) and pole ('north' or 'south') if its plot is missing or predates
             maskfile.
             check_masks.py always writes fixed relative filenames ('check_masks_arctic.png',
-            'check_masks_antarctic.png') in its current directory -- run it in workdir and
-            immediately rename the one of this pole to
+            'check_masks_antarctic.png') in its current directory -- we run it in workdir and
+            immediately rename them to
             <mask file name without .nc>_<Arctic/Antarctic>_lat<latcutoff>_<label>.png, so every
-            distinct grid and pole ends up with its own plot name, and a new latcutoff or a new
+            distinct grid ends up with its own plot name, and a new latcutoff or a new
             label (e.g. a new observation on the same grid) gives a new plot. The plot of the other
-            pole is removed: it is built with the latcutoff of this pole, and is (re)built by its
-            own call when that pole is plotted. MPLBACKEND=Agg avoids the script's closing
-            plt.show() blocking/failing headless."""
+            pole is kept as well, named with the latcutoff it was built with (the one of this pole),
+            and reused if that pole is plotted with the same latcutoff. MPLBACKEND=Agg avoids the
+            script's closing plt.show() blocking/failing headless."""
             latcutoff = pole_specs[pole]['latcutoff']
-            png = os.path.join(workdir, '%s_%s_lat%g_%s.png' % (os.path.splitext(os.path.basename(maskfile))[0],
-                                                                pole_specs[pole]['name'], latcutoff,
-                                                                sanitize(label)))
-            # -- sanitize(label): spaces, commas, parentheses... of the label replaced by '_'
+            png = check_masks_png_name(maskfile, pole, latcutoff, label)
             need = not os.path.exists(png) or os.path.getmtime(png) < os.path.getmtime(maskfile)
             if need and os.path.exists(check_masks_script):
                 try:
@@ -801,20 +832,18 @@ if do_PolarSeas_timeseries:
                                      '--gridfile', gridfile, '--mask', maskfile, '--label', label,
                                      '--latcutoff', str(latcutoff)],
                                     cwd=workdir, check=True, env=dict(os.environ, MPLBACKEND='Agg'))
-                    for other_pole, settings in POLE_SETTINGS.items():
+                    for any_pole, settings in POLE_SETTINGS.items():
                         generated = os.path.join(workdir, settings['check_masks_png'])
-                        if not os.path.exists(generated):
-                            continue
-                        if other_pole == pole:
-                            os.replace(generated, png)
-                            # the plot of this pole gets its final name
-                        else:
-                            os.remove(generated)
-                            # the plot of the other pole is not kept
+                        if os.path.exists(generated):
+                            os.replace(generated, check_masks_png_name(maskfile, any_pole, latcutoff, label))
+                            # both plots are kept, each named after its pole and the latcutoff used to
+                            # build them (the one for the requested pole here): the plot of the other pole
+                            # is reused if that pole is plotted with the same latcutoff, or kept for a
+                            # later use
                 except Exception as e:
                     print("PolarSeas: check_masks.py failed for %s -> %s" % (label, e))
             return png if os.path.exists(png) else None
-            # WARNING : Remove plot for missing seas
+            # Should I remove the missing seas (the ones the user is not interested in) from the plot ?
 
         # -- Datasets to process: the simulations of `models` (datasets_setup.py) followed by the
         # -- observations of PolarSeas_obs (params_PolarSeas.py)
@@ -975,6 +1004,60 @@ if do_PolarSeas_timeseries:
         # Build all required maskfiles only once thanks to the information stored in grids_needed
         # If maskfile properly built fill in available_masks
 
+        # -- Get the list of seas from all the mask files: they should all describe the same
+        # -- set of named seas (netcdf variable names, e.g. 'barentse'), discretized on
+        # -- different grids; their 'long_name' attribute (e.g. 'Barents Sea') labels the sections.
+        # -- A mask file provided by the user may however lack some seas (forgotten, misspelled):
+        # -- available_seas is a list of the sea names of all the mask files (in the order they are
+        # -- found, without duplicates).
+        # -- The seas which are missing from each mask file will be reported below
+        # -----------------------------------------------------------------------------------------
+        available_seas = []
+        sea_display_names = dict()  # sea -> its long_name (e.g. 'Barents Sea')
+        seas_per_maskfile = dict()  # maskfile -> list of its seas
+        seas_without_points = dict()  # maskfile -> list of its seas without any point on its grid
+        for maskfile, (gridfile, labels) in available_masks.items():
+            # available_masks is a dictionary, its entries/keys are the complete path and filenames
+            # of the available maskfiles, its values are the corresponding gridfile and list of labels
+            # using that maskfile ; items allows to loop simultaneously on all those elements
+            with xr.open_dataset(maskfile) as mask_ds:
+                seas_per_maskfile[maskfile] = list(mask_ds.data_vars)
+                # the list of variables of sea masks becomes a simple list of strings with the sea names
+                for sea in mask_ds.data_vars:
+                    if sea not in available_seas:
+                        available_seas.append(sea)
+                        # if they are not already in the available_seas list of seas, we add those
+                        # seas to this list
+                        sea_display_names[sea] = mask_ds[sea].attrs.get('long_name', sea)
+                        # we get the long name for each sea, potentially overwriting it if the long
+                        # name of the last mask file is different
+                seas_without_points[maskfile] = [sea for sea in mask_ds.data_vars
+                                                 if not (mask_ds[sea] == 1).any()]
+                # seas which have no point on the grid of this mask file, e.g. the Antarctic seas
+                # on a grid covering the Arctic only, such as
+                # the cryosat or nsidc ones.
+        #
+        # -- A pole without <Arctic/Antarctic>_seas_list requires mask files containing the standard
+        # -- seas of create_mask_regions.py (STANDARD_SEAS): a mask file containing none of them (e.g.
+        # -- built by the user with other sea names) stops the atlas with an error message below
+        # -----------------------------------------------------------------------------------------
+        masks_without_standard_seas = []  # 'Arctic: maskfile (used by label, ...)' for each such case
+        required_seas_lists = []  # names of the parameters <Arctic/Antarctic>_seas_list to be provided
+        for pole in poles:
+            if pole_specs[pole]['seas_list'] is not None:
+                continue
+                # the user chose the seas of this pole: any mask file is fine
+            for maskfile, (gridfile, labels) in available_masks.items():
+                if set(STANDARD_SEAS[pole]) & set(seas_per_maskfile[maskfile]):
+                    continue
+                    # & : intersection of the two sets, not empty if at least one standard sea of
+                    # this pole is in the mask file
+                masks_without_standard_seas.append('%s: %s (used by %s)' % (pole_specs[pole]['name'],
+                                                                            maskfile, ', '.join(labels)))
+                seas_list_name = pole_specs[pole]['name'] + '_seas_list'
+                if seas_list_name not in required_seas_lists:
+                    required_seas_lists.append(seas_list_name)
+
         if unhandled_labels:
             # if the list is not empty
             index += open_table()
@@ -994,92 +1077,41 @@ if do_PolarSeas_timeseries:
                       "simulations or observations (see the job log for details)."
             index += close_line() + close_table()
 
+        elif masks_without_standard_seas:
+            index += open_table()
+            index += start_line('Error')
+            index += "Mask file(s) without any of the standard seas of create_mask_regions.py -> %s. " \
+                     "For a mask file provided by the user, the list of the seas to plot is required: " \
+                     "please give %s in params_PolarSeas.py." \
+                     % ('; '.join(masks_without_standard_seas), ' and '.join(required_seas_lists))
+            index += close_line() + close_table()
+            print("PolarSeas: mask file(s) without any of the standard seas of create_mask_regions.py, "
+                  "atlas not produced -> %s (please give %s in params_PolarSeas.py)"
+                  % ('; '.join(masks_without_standard_seas), ' and '.join(required_seas_lists)))
+
         # Finally !!! We have everything we need to run the actual diagnostics
         # --------------------------------------------------------------------------------------------
         else:
-            # -- With both poles, links to the Arctic and Antarctic parts of the page (anchors
-            # -- pole_<north/south>, set before each part below)
+            # -- When both poles are requested, links to the Arctic and Antarctic parts of the page
+            # -- (anchors pole_<north/south>, set before each part below)
             if len(poles) > 1:
                 pole_links = ' | '.join('<a href="#pole_%s">%s</a>' % (pole, pole_specs[pole]['name'])
                                         for pole in poles)
                 index += '<p style="text-align:center; font-size:150%">Poles: ' + pole_links + '</p>\n'
 
-            # -- Get the list of seas from all the mask files: they should all describe the same
-            # -- set of named seas (netcdf variable names, e.g. 'barentse'), discretized on
-            # -- different grids; their 'long_name' attribute (e.g. 'Barents Sea') labels the sections.
-            # -- A mask file provided by the user may however lack some seas (forgotten, misspelled):
-            # -- available_seas is a list of the sea names of all the mask files (in the order they are
-            # -- found, without duplicates).
-            # -- The seas which are missing from each mask file will be reported below
-            # -----------------------------------------------------------------------------------------
-            available_seas = []
-            sea_display_names = dict()  # sea -> its long_name (e.g. 'Barents Sea')
-            seas_per_maskfile = dict()  # maskfile -> list of its seas
-            seas_without_points = dict()  # maskfile -> list of its seas without any point on its grid
-            sea_hemispheres = dict()  # sea -> set of the hemispheres ('north'/'south') of its points,
-            # over all the mask files (only needed for a pole without <Arctic/Antarctic>_seas_list)
-            find_hemispheres = any(pole_specs[pole]['seas_list'] is None for pole in poles)
-            # True if at least one pole has no list of seas: all the seas of its hemisphere are plotted
-            for maskfile, (gridfile, labels) in available_masks.items():
-                # available_masks is a dictionary, its entries/keys are the complete path and filenames
-                # of the available maskfiles, its values the gridfile and labels using that maskfile
-                with xr.open_dataset(maskfile) as mask_ds:
-                    seas_per_maskfile[maskfile] = list(mask_ds.data_vars)
-                    # the list of variables of sea masks becomes a simple list of strings with the sea names
-                    for sea in mask_ds.data_vars:
-                        if sea not in available_seas:
-                            available_seas.append(sea)
-                            # if they are not already in the available_seas list of seas, we add those
-                            # seas to this list
-                            sea_display_names[sea] = mask_ds[sea].attrs.get('long_name', sea)
-                            # we get the long name for each sea, potentially overwriting it if the long
-                            # name of the last mask file is different
-                    seas_without_points[maskfile] = [sea for sea in mask_ds.data_vars
-                                                     if not (mask_ds[sea] == 1).any()]
-                    # seas which have no point (mask == 1, as in comp_seaiceindex.py) on the grid of this
-                    # mask file, e.g. the Antarctic seas on a grid covering the Arctic only
-                    if not find_hemispheres:
-                        continue
-                    # -- Hemisphere(s) of the points of each sea of this mask file, from the latitudes
-                    # -- of its grid file: name of the latitude variable written by create_mask_regions.py
-                    # -- in the attribute 'based_on_latitude' of the mask file (gphit if not there)
-                    lat_name = mask_ds.attrs.get('based_on_latitude', DEFAULT_LATITUDE_NAME)
-                    try:
-                        with xr.open_dataset(gridfile) as grid_ds:
-                            latitude = grid_ds[lat_name].squeeze(drop=True).values
-                            # squeeze removes the dimensions of length 1 (e.g. time) to keep (y, x)
-                    except Exception as e:
-                        report_failed_comput(message_warnings, "latitudes %s of the grid file %s could not be "
-                                             "read (%s): the seas of the mask file %s are not sorted by "
-                                             "hemisphere" % (lat_name, gridfile, e, maskfile))
-                        continue
-                    for sea in mask_ds.data_vars:
-                        sea_mask = mask_ds[sea].squeeze(drop=True).values == 1
-                        # True on the points of the sea, as in comp_seaiceindex.py (mask == 1)
-                        if sea_mask.shape != latitude.shape:
-                            continue
-                        sea_latitudes = latitude[sea_mask]
-                        # latitudes of the points of the sea only (none if the sea is not on this grid,
-                        # e.g. Antarctic seas on a grid of the Arctic only)
-                        if (sea_latitudes > 0).any():
-                            sea_hemispheres.setdefault(sea, set()).add('north')
-                        if (sea_latitudes < 0).any():
-                            sea_hemispheres.setdefault(sea, set()).add('south')
-            #
             # -- Determine which seas to plot for each pole according to params_PolarSeas.py:
-            # -- <Arctic/Antarctic>_seas_list, or, if not provided, all the seas of the mask files lying
-            # -- entirely in the hemisphere of the pole (a sea lying in both hemispheres, e.g. the
-            # -- global ocean 'globocea', is not plotted)
+            # -- <Arctic/Antarctic>_seas_list, or, if not provided, the standard seas of this pole
+            # -- (STANDARD_SEAS) found in the mask files
             # -----------------------------------------------------------------------------------------
             seas_per_pole = dict()  # pole -> list of its seas to plot, found in at least one mask file
             seas = []  # seas to plot, all poles together
             for pole in poles:
                 seas_list = pole_specs[pole]['seas_list']
                 if seas_list is None:
-                    seas_per_pole[pole] = [sea for sea in available_seas if sea_hemispheres.get(sea) == {pole}]
-                    # sea_hemispheres.get(sea) == {pole}: all the points of the sea, in all the mask files,
-                    # are in the hemisphere of this pole
-                    print("PolarSeas: %s seas found in the mask files (no %s_seas_list): %s"
+                    seas_per_pole[pole] = [sea for sea in STANDARD_SEAS[pole] if sea in available_seas]
+                    # every mask file contains at least one of them (checked above, the atlas stops
+                    # otherwise); a standard sea missing from some mask files is reported just below
+                    print("PolarSeas: standard %s seas found in the mask files (no %s_seas_list): %s"
                           % (pole_specs[pole]['name'], pole_specs[pole]['name'], ", ".join(seas_per_pole[pole])))
                 else:
                     seas_per_pole[pole] = [sea for sea in seas_list if sea in available_seas]
@@ -1097,8 +1129,8 @@ if do_PolarSeas_timeseries:
             for maskfile, (gridfile, labels) in available_masks.items():
                 for sea in seas:
                     # seas is the list of seas to be plotted for all the poles of PolarSeas_WhichPole:
-                    # those of <Arctic/Antarctic>_seas_list found in at least one mask file, or all the
-                    # seas of the mask files lying in the hemisphere of the pole without such a list
+                    # those of <Arctic/Antarctic>_seas_list found in at least one mask file, or, without
+                    # such a list, the standard seas of the pole (STANDARD_SEAS) found in at least one
                     if sea in seas_per_maskfile[maskfile]:
                         continue
                     # Below this line, sea is missing from this maskfile, used by the

@@ -47,7 +47,7 @@ do_PolarSeas_timeseries = True
 # --   'North' (or 'north', 'N') -> Arctic seas
 # --   'South' (or 'south', 'S') -> Antarctic seas
 # --   'both' (or 2)             -> Arctic part, then Antarctic part of the page
-# -- 'North' if not provided or invalid. The settings specific to each pole are given in the
+# -- 'both' if not provided or invalid. The settings specific to each pole are given in the
 # -- optional sections 'Arctic seas' and 'Antarctic seas' at the end of this file.
 PolarSeas_WhichPole = 'North'
 
@@ -243,8 +243,9 @@ index_name = None
 Arctic_latcutoff = 50.
 
 # -- Arctic seas to plot (netcdf variable names found in PolarSeas_maskfile); if not provided
-# -- (or None, or an empty list): all the seas of the mask files lying entirely in the
-# -- Northern Hemisphere (a sea in both hemispheres, e.g. the global ocean, is then left out)
+# -- (or None, or an empty list): the individual Arctic seas of create_mask_regions.py (the same
+# -- as on the maps of check_masks.py, without arcticoc, margseas, centrarc...). Required if a mask
+# -- file provided by the user does not contain any of these seas (the atlas stops otherwise)
 Arctic_seas_list = [
     'arcticoc',  # Arctic Ocean (overall basin)
     'eastsibe',  # East Siberian Sea
@@ -277,8 +278,9 @@ Arctic_seas_list = [
 Antarctic_latcutoff = 50.
 
 # -- Antarctic seas to plot (netcdf variable names found in PolarSeas_maskfile); if not provided
-# -- (or None, or an empty list): all the seas of the mask files lying entirely in the
-# -- Southern Hemisphere (a sea in both hemispheres, e.g. the global ocean, is then left out)
+# -- (or None, or an empty list): the individual Antarctic seas of create_mask_regions.py (the same
+# -- as on the maps of check_masks.py, without antarcti, tryoshni). Required if a mask file
+# -- provided by the user does not contain any of these seas (the atlas stops otherwise)
 Antarctic_seas_list = [
     'antarcti',  # Antarctic Ocean (south of 60S)
     'rossseax',  # Ross Sea
