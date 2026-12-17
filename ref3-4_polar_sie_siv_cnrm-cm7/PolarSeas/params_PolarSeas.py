@@ -49,7 +49,7 @@ do_PolarSeas_timeseries = True
 # --   'both'  -> Arctic part, then Antarctic part of the page
 # -- 'both' if not provided or invalid. The settings specific to each pole are given in the
 # -- optional sections 'Arctic seas' and 'Antarctic seas' at the end of this file.
-PolarSeas_WhichPole = 'north'
+PolarSeas_WhichPole = 'both'
 
 # -- Path to the sea_ice_diag_tools clone holding :
 # -- comp_seaiceindex.py, create_mask_regions.py and check_masks.py
