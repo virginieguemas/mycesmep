@@ -673,9 +673,13 @@ if do_PolarSeas_timeseries:
                                  "the standard %s seas of create_mask_regions.py"
                                  % (pole_name, seas_list, pole_name))
             seas_list = None
-        if not seas_list:
+        elif not seas_list:
             # not provided, None or empty list: None. In that case, the seas of STANDARD_SEAS for
             # this pole found in the mask files are plotted (seas_per_pole below)
+            # elif: an invalid seas_list has already been reported just above
+            report_failed_comput(message_warnings, "%s_seas_list not provided in params_PolarSeas.py, using "
+                                 "the pre-defined list of standard %s seas of create_mask_regions.py"
+                                 % (pole_name, pole_name))
             seas_list = None
         pole_specs[pole] = dict(name=pole_name, latcutoff=latcutoff,
                                 seas_list=None if seas_list is None else list(seas_list),
