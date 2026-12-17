@@ -728,6 +728,13 @@ if do_PolarSeas_timeseries:
     comp_seaiceindex_script = os.path.join(PolarSeas_tools_dir, 'comp_seaiceindex.py')
     create_mask_regions_script = os.path.join(PolarSeas_tools_dir, 'masks', 'create_mask_regions.py')
     check_masks_script = os.path.join(PolarSeas_tools_dir, 'masks', 'check_masks.py')
+    if not os.path.exists(check_masks_script):
+        # -- Not blocking: only the maps of the seas are missing from the page
+        report_failed_comput(message_warnings, "check_masks.py not found at %s ; check PolarSeas_tools_dir "
+                                               "in params_PolarSeas.py, the maps of the seas are not plotted"
+                                               % check_masks_script)
+        print("PolarSeas: check_masks.py not found at %s, the maps of the seas are not plotted"
+              % check_masks_script)
     #
     # Writing error messages in the html page - functions used from CLIMAF library
     # -----------------------------------------------------------------------------------------
@@ -1564,6 +1571,15 @@ if do_PolarSeas_timeseries:
                 index += open_table()
                 index += start_line('%s seas' % pole_name)
                 for maskfile, (gridfile, shared_labels) in available_masks.items():
+                    # No map for a grid without any point in the seas of this pole (e.g. the
+                    # Antarctic map of an Arctic product such as nsidc_cdr_v6 or cryosat2).
+                    # shared_labels[0] is enough for the test below since all the labels of a
+                    # group share the same mask file
+                    if all(sea in label_seas_without_points.get(shared_labels[0], []) for sea in seas_per_pole[pole]):
+                        # label_seas_without_points = dictionary :
+                        #       label -> list of the seas without any point on its grid
+                        continue  # we skip to the next maskfile since none of the seas of this pole has
+                                  # any point on its grid
                     combined_label = ', '.join(shared_labels)
                     png = ensure_check_masks_plot(gridfile, maskfile, combined_label, pole)
                     if png:
