@@ -152,8 +152,8 @@ PolarSeas_gridfile = {
 }
 
 PolarSeas_maskfile = {
-    'REF3': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.PolarSeas.cnrmcm7.nc',
-    'n4arpv7.4': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.PolarSeas.cnrmcm7.nc',
+    'REF3': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.test_custom.cnrmcm7.nc',
+    'n4arpv7.4': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.test_custom.cnrmcm7.nc',
     'nsidc_cdr_v6': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.PolarSeas.psn25.nc',
     'cryosat2': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.PolarSeas.psn25.nc',
 }
@@ -164,8 +164,11 @@ PolarSeas_dyvar = 'e2t'
 # -- are cached, one sub-directory per simulation/observation (based on its key, e.g. its
 # -- customname), one netcdf file per variable. Reused across atlas runs: a
 # -- simulation is only (re-)processed by comp_seaiceindex.py if no cache exists yet,
-# -- or if the simulation now extends further in time than what is cached (i.e. it was
-# -- lengthened since the cache was last built).
+# -- if the simulation now extends further in time than what is cached (i.e. it was
+# -- lengthened since the cache was last built), or if its mask file holds seas missing
+# -- from the cache (e.g. a new mask file with other sea names). Any other change (e.g. a
+# -- mask file modified without new sea names, new input data over the same period)
+# -- requires removing the sub-directory of that simulation/observation by hand.
 PolarSeas_cache_dir = '/cnrm/ioga/Users/guemas/NO_SAVE/ArcticSeas_cache'
 
 # -- Working directory for the files produced at each atlas run: figures (time series,
@@ -251,6 +254,11 @@ Arctic_latcutoff = 50.
 # -- On the map, each sea is drawn over the previous ones of the list: the seas holding other
 # -- ones (arcticoc, centrarc, margseas) must come first, or they would hide the individual
 # -- Arctic seas.
+Arctic_seas_list = ['my_arcticoc', 'my_centrarc', 'my_margseas', 'my_wcentarc', 'my_ecentarc',
+                    'my_eastsibe', 'my_laptevse', 'my_karaseax', 'my_barentse', 'my_whitesea',
+                    'my_greenlds', 'my_norwegia', 'my_icelands', 'my_davisstr', 'my_hudsonst',
+                    'my_hudsonba', 'my_baffinba', 'my_lincolns', 'my_nwpassag', 'my_beaufort',
+                    'my_chukchis']
 # Arctic_seas_list = [
 #     'arcticoc',  # Arctic Ocean (overall basin)
 #     'centrarc',  # Central Arctic
@@ -290,6 +298,9 @@ Antarctic_latcutoff = 50.
 # -- stops if it finds none
 # -- On the map, each sea is drawn over the previous ones of the list: antarcti, which holds
 # -- the other ones, must come first, or it would hide the individual Antarctic seas.
+Antarctic_seas_list = ['my_antarcti', 'my_rossseax', 'my_amundsen', 'my_bellings', 'my_weddells',
+                       'my_lazarevs', 'my_riiserla', 'my_cosmonau', 'my_cooperat', 'my_davissea',
+                       'my_mawsonse', 'my_dumontdu', 'my_somovsea']
 # Antarctic_seas_list = [
 #     'antarcti',  # Antarctic Ocean (south of 60S)
 #     'rossseax',  # Ross Sea

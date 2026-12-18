@@ -169,6 +169,16 @@ def latest_year_in_ncfile(ncfile):
     # If for any reason the last year of the file can not be computed, this function returns None
 
 
+def seas_in_ncfile(ncfile):
+    """Set of seas contained in a per-sea cache file written by comp_seaiceindex.py (one variable
+    per sea of its mask file); empty set if it cannot be read (for example if it does not exist)."""
+    try:
+        with xr.open_dataset(ncfile) as cached:
+            return set(cached.data_vars)
+    except Exception:
+        return set()
+
+
 # -- Message issued by comp_seaiceindex.py when the field has missing values within a sea
 SEA_WARNING_PATTERN = re.compile(r"Missing values found in field for sea '([^']+)' where mask == 1"
                                  r"(?: \([^)]*\))?")
@@ -1199,10 +1209,10 @@ if do_PolarSeas_timeseries:
                 # by an observational product
                 return covers_sea(obs_seas, label, sea) and sea not in label_seas_without_points.get(label, [])
 
-            # ==> -- For each model/variable, reuse the cached
-            # ==> -- per-sea time series from PolarSeas_cache_dir if it already covers the
-            # ==> -- simulation's latest available year, otherwise (re-)compute it with
-            # ==> -- comp_seaiceindex.py and update the cache
+            # ==> -- For each model/variable, reuse the cached per-sea time series from
+            # ==> -- PolarSeas_cache_dir if it already covers the simulation's latest
+            # ==> -- available year and holds all the seas of its mask file, otherwise
+            # ==> -- (re-)compute it with comp_seaiceindex.py and update the cache
             # -----------------------------------------------------------------------------------------
             seaindex_files = dict()
             # seaindex_files is defined to contain the file names holding the sea ice extent / volume
@@ -1273,6 +1283,9 @@ if do_PolarSeas_timeseries:
                         continue
                         # We skip to next model/obs here if period is not available = no input data found
 
+                    # -- Grid and matching sea mask for this simulation or observation
+                    gridfile, maskfile, label = resolve_grid_and_mask(wmodel)
+
                     # Build a name for the output files (sea ice volume and sea ice extent)
                     cache_label = CACHE_VARIABLE_LABELS[variable]
                     cache_file = os.path.join(PolarSeas_cache_dir, sanitize(model_label), cache_label + '.nc')
@@ -1280,16 +1293,16 @@ if do_PolarSeas_timeseries:
                     simulation_latest_year = latest_year_of_wmodel(wmodel)
                     cache_latest_year = latest_year_in_ncfile(cache_file)
                     up_to_date = (cache_latest_year is not None and simulation_latest_year is not None
-                                  and cache_latest_year >= simulation_latest_year)
-                    # The output sea ice index file does not need to be updated.
+                                  and cache_latest_year >= simulation_latest_year
+                                  and set(seas_per_maskfile.get(maskfile, [])) <= seas_in_ncfile(cache_file))
+                    # The output sea ice index file does not need to be updated if it covers the latest
+                    # year and holds all the seas of the mask file (a new mask file with other sea names
+                    # requires a new computation)
 
                     if up_to_date:
                         seaindex_files[variable][model_label] = cache_file
                         continue
                         # Here we skip to the next model/obs because we do not need to update the diagnostics
-
-                    # -- Grid and matching sea mask for this simulation or observation
-                    gridfile, maskfile, label = resolve_grid_and_mask(wmodel)
 
                     if gridfile is None:
                         report_failed_comput(message_failed_comput, "no PolarSeas_gridfile/PolarSeas_maskfile entry "
