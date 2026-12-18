@@ -152,10 +152,10 @@ PolarSeas_gridfile = {
 }
 
 PolarSeas_maskfile = {
-    'REF3': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.ArcticSeas.cnrmcm7.nc',
-    'n4arpv7.4': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.ArcticSeas.cnrmcm7.nc',
-    'nsidc_cdr_v6': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.ArcticSeas.psn25.nc',
-    'cryosat2': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.ArcticSeas.psn25.nc',
+    'REF3': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.PolarSeas.cnrmcm7.nc',
+    'n4arpv7.4': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.PolarSeas.cnrmcm7.nc',
+    'nsidc_cdr_v6': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.PolarSeas.psn25.nc',
+    'cryosat2': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.PolarSeas.psn25.nc',
 }
 PolarSeas_dxvar = 'e1t'
 PolarSeas_dyvar = 'e2t'
@@ -242,33 +242,38 @@ index_name = None
 # -- (check_masks.py --latcutoff); 45 if not provided
 Arctic_latcutoff = 50.
 
-# -- Arctic seas to plot ; if not provided (or None, or an empty list):
-# -- the individual Arctic seas of create_mask_regions.py (the same as on the maps of
-# -- check_masks.py, without mediterr, globocea, nhemisph). Required if a mask
-# -- file provided by the user does not contain any of these seas (the atlas stops otherwise)
-Arctic_seas_list = [
-    'arcticoc',  # Arctic Ocean (overall basin)
-    'eastsibe',  # East Siberian Sea
-    'laptevse',  # Laptev Sea
-    'karaseax',  # Kara Sea
-    'barentse',  # Barents Sea
-    'whitesea',  # White Sea
-    'greenlds',  # Greenland Sea
-    'norwegia',  # Norwegian Sea
-    'icelands',  # Iceland Sea
-    'davisstr',  # Davis Strait
-    'hudsonst',  # Hudson Strait
-    'hudsonba',  # Hudson Bay
-    'baffinba',  # Baffin Bay
-    'lincolns',  # Lincoln Sea
-    'nwpassag',  # Northwestern Passages
-    'beaufort',  # Beaufort Sea
-    'chukchis',  # Chukchi Sea
-    'margseas',  # Arctic Marginal Seas (union of the 16 seas above)
-    'centrarc',  # Central Arctic
-    'wcentarc',  # Western Central Arctic
-    'ecentarc',  # Eastern Central Arctic
-]
+# -- Arctic seas to plot ; if not provided (or None, or an empty list), the individual
+# -- Arctic seas of create_mask_regions.py (without mediterr, globocea, nhemisph) are used.
+# -- This argument is required if the user only wants a subset of these default seas (see the
+# -- full list in the comment below). It is also required if the user provides a mask file
+# -- with other sea names: otherwise the atlas only plots the default seas it finds in it, or
+# -- stops if it finds none
+# -- On the map, each sea is drawn over the previous ones of the list: the seas holding other
+# -- ones (arcticoc, centrarc, margseas) must come first, or they would hide the individual
+# -- Arctic seas.
+# Arctic_seas_list = [
+#     'arcticoc',  # Arctic Ocean (overall basin)
+#     'centrarc',  # Central Arctic
+#     'margseas',  # Arctic Marginal Seas (union of the 16 individual seas below)
+#     'wcentarc',  # Western Central Arctic
+#     'ecentarc',  # Eastern Central Arctic
+#     'eastsibe',  # East Siberian Sea
+#     'laptevse',  # Laptev Sea
+#     'karaseax',  # Kara Sea
+#     'barentse',  # Barents Sea
+#     'whitesea',  # White Sea
+#     'greenlds',  # Greenland Sea
+#     'norwegia',  # Norwegian Sea
+#     'icelands',  # Iceland Sea
+#     'davisstr',  # Davis Strait
+#     'hudsonst',  # Hudson Strait
+#     'hudsonba',  # Hudson Bay
+#     'baffinba',  # Baffin Bay
+#     'lincolns',  # Lincoln Sea
+#     'nwpassag',  # Northwestern Passages
+#     'beaufort',  # Beaufort Sea
+#     'chukchis',  # Chukchi Sea
+# ]
 
 # ---------------------------------------------------------------------------- >
 # -- Antarctic seas (optional section, read only if PolarSeas_WhichPole is 'south' or 'both')
@@ -277,26 +282,29 @@ Arctic_seas_list = [
 # -- (check_masks.py --latcutoff, e.g. 50 for 50S; -50 is accepted as well); 45 if not provided
 Antarctic_latcutoff = 50.
 
-# -- Antarctic seas to plot ; if not provided (or None, or an empty list):
-# -- the individual Antarctic seas of create_mask_regions.py (the same as on the maps of
-# -- check_masks.py, without tryoshni, shemisph). Required if a mask file
-# -- provided by the user does not contain any of these seas (the atlas stops otherwise)
-Antarctic_seas_list = [
-    'antarcti',  # Antarctic Ocean (south of 60S)
-    'rossseax',  # Ross Sea
-    'amundsen',  # Amundsen Sea
-    'bellings',  # Bellingshausen Sea
-    'weddells',  # Weddell Sea
-    'lazarevs',  # Lazarev Sea
-    'riiserla',  # Riiser-Larsen Sea
-    'cosmonau',  # Cosmonauts Sea
-    'cooperat',  # Cooperation Sea
-    'davissea',  # Davis Sea
-    'tryoshni',  # Tryoshnikova Gulf
-    'mawsonse',  # Mawson Sea
-    'dumontdu',  # Dumont d'Urville Sea
-    'somovsea',  # Somov Sea
-]
+# -- Antarctic seas to plot ; if not provided (or None, or an empty list), the individual
+# -- Antarctic seas of create_mask_regions.py (without tryoshni, shemisph) are used.
+# -- This argument is required if the user only wants a subset of these default seas (see the
+# -- full list in the comment below). It is also required if the user provides a mask file
+# -- with other sea names: otherwise the atlas only plots the default seas it finds in it, or
+# -- stops if it finds none
+# -- On the map, each sea is drawn over the previous ones of the list: antarcti, which holds
+# -- the other ones, must come first, or it would hide the individual Antarctic seas.
+# Antarctic_seas_list = [
+#     'antarcti',  # Antarctic Ocean (south of 60S)
+#     'rossseax',  # Ross Sea
+#     'amundsen',  # Amundsen Sea
+#     'bellings',  # Bellingshausen Sea
+#     'weddells',  # Weddell Sea
+#     'lazarevs',  # Lazarev Sea
+#     'riiserla',  # Riiser-Larsen Sea
+#     'cosmonau',  # Cosmonauts Sea
+#     'cooperat',  # Cooperation Sea
+#     'davissea',  # Davis Sea
+#     'mawsonse',  # Mawson Sea
+#     'dumontdu',  # Dumont d'Urville Sea
+#     'somovsea',  # Somov Sea
+# ]
 
 # ---------------------------------------------------------------------------------------- #
 # -- END                                                                                -- #

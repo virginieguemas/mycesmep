@@ -101,10 +101,13 @@ WHICHPOLE_VALUES = {
 
 # -- Settings of each pole: name used in the titles, prefix of its optional parameters in
 # -- params_PolarSeas.py (Arctic_latcutoff, Arctic_seas_list, Antarctic_latcutoff,
-# -- Antarctic_seas_list) and polar map written by check_masks.py
+# -- Antarctic_seas_list), polar map written by check_masks.py and option of check_masks.py
+# -- giving the seas to draw on that map
 POLE_SETTINGS = {
-    'north': dict(name='Arctic', check_masks_png='check_masks_arctic.png'),
-    'south': dict(name='Antarctic', check_masks_png='check_masks_antarctic.png'),
+    'north': dict(name='Arctic', check_masks_png='check_masks_arctic.png',
+                  check_masks_option='--arctic_seas'),
+    'south': dict(name='Antarctic', check_masks_png='check_masks_antarctic.png',
+                  check_masks_option='--antarctic_seas'),
 }
 
 # -- Seas plotted for each pole when <Arctic/Antarctic>_seas_list is not provided in
@@ -633,7 +636,7 @@ if do_PolarSeas_timeseries:
     # ==> --                                  are cut off (DEFAULT_LATCUTOFF if not provided)
     # ==> --   <Arctic/Antarctic>_seas_list : seas to plot (if not provided: the seas of STANDARD_SEAS
     # ==> --                                  for this pole found in the mask files, see below)
-    # ==> -- pole_specs : pole -> dict(name, latcutoff, seas_list, check_masks_png), for the pole(s) to plot
+    # ==> -- pole_specs : pole -> dict(name, latcutoff, seas_list), for the pole(s) to plot
     # -----------------------------------------------------------------------------------------
     pole_specs = dict()
     for pole in poles:
@@ -678,8 +681,7 @@ if do_PolarSeas_timeseries:
             # this pole found in the mask files are plotted (seas_per_pole below)
             seas_list = None
         pole_specs[pole] = dict(name=pole_name, latcutoff=latcutoff,
-                                seas_list=None if seas_list is None else list(seas_list),
-                                check_masks_png=POLE_SETTINGS[pole]['check_masks_png'])
+                                seas_list=None if seas_list is None else list(seas_list))
     #
     # ==> -- Open the section and an html file - Function from CLIMAF library
     # -----------------------------------------------------------------------------------------
@@ -795,62 +797,60 @@ if do_PolarSeas_timeseries:
             if not os.path.isdir(mask_dir):
                 os.makedirs(mask_dir)
             try:
-                # We need to use a subprocess here because 1. the script uses variable names that
-                # could overwrite local variables otherwise, 2. it reads its arguments from the
-                # command line and stops with sys.exit() on any error, which would stop the
-                # diagnostics otherwise
+                # A subprocess rather than an import because the script reads its arguments
+                # from the command line, runs at import time and stops with sys.exit() on any
+                # error, which would also stop the diagnostics
                 subprocess.run(['python3', create_mask_regions_script,
                                  '--maskfile', gridfile, '--gridfile', gridfile,
                                  '--out', maskfile], check=True)
+                # check=True allows to capture the error message below
             except Exception as e:
                 print("PolarSeas: create_mask_regions.py failed for %s -> %s" % (maskfile, e))
             return os.path.exists(maskfile)
 
-        def check_masks_png_name(maskfile, pole, latcutoff, label):
-            """New name for the plot of check_masks.py for this mask file, pole ('north' or 'south'),
-            latcutoff and label (list of the simulations/observations sharing this grid):
-            <mask file name without .nc>_<Arctic/Antarctic>_lat<latcutoff>_<label>.png
-            sanitize(label): spaces, commas, parentheses... of the label replaced by '_'"""
-            return os.path.join(workdir, '%s_%s_lat%g_%s.png' % (os.path.splitext(os.path.basename(maskfile))[0],
-                                                                 POLE_SETTINGS[pole]['name'], latcutoff,
-                                                                 sanitize(label)))
-            # POLE_SETTINGS rather than pole_specs, which does not hold a pole that is not requested
+        def list_check_masks_seas(maskfile, pole):
+            """List of seas to draw on the map of this pole ('north' or 'south') for this mask file:
+            - None if <pole_name>_seas_list is not given in params_PolarSeas.py; check_masks.py then
+            uses its own default list
+            - the seas of <pole_name>_seas_list found in the mask file otherwise"""
+            if pole_specs[pole]['seas_list'] is None:
+                return None
+            return [sea for sea in pole_specs[pole]['seas_list'] if sea in seas_per_maskfile.get(maskfile, [])]
+            # STANDARD_SEAS is not passed to check_masks.py: it contains seas holding other ones
+            # (arcticoc, centrarc, margseas, antarcti) which would hide them on the map
 
-        def ensure_check_masks_plot(gridfile, maskfile, label, pole):
-            """(Re-)run check_masks.py for this grid, label (list of the simulations/observations
-            sharing this grid) and pole ('north' or 'south') if its plot is missing or predates
-            maskfile.
-            check_masks.py always writes fixed relative filenames ('check_masks_arctic.png',
-            'check_masks_antarctic.png') in its current directory -- we run it in workdir and
-            immediately rename them to
-            <mask file name without .nc>_<Arctic/Antarctic>_lat<latcutoff>_<label>.png, so every
-            distinct grid ends up with its own plot name, and a new latcutoff or a new
-            label (e.g. a new observation on the same grid) gives a new plot. The plot of the other
-            pole is kept as well, named with the latcutoff it was built with (the one of this pole),
-            and reused if that pole is plotted with the same latcutoff. MPLBACKEND=Agg avoids the
-            script's closing plt.show() blocking/failing headless."""
-            latcutoff = pole_specs[pole]['latcutoff']
-            png = check_masks_png_name(maskfile, pole, latcutoff, label)
-            need = not os.path.exists(png) or os.path.getmtime(png) < os.path.getmtime(maskfile)
-            if need and os.path.exists(check_masks_script):
-                try:
-                    # -- --latcutoff: absolute latitude at which the polar map is cut off
-                    subprocess.run(['python3', check_masks_script,
-                                     '--gridfile', gridfile, '--mask', maskfile, '--label', label,
-                                     '--latcutoff', str(latcutoff)],
-                                    cwd=workdir, check=True, env=dict(os.environ, MPLBACKEND='Agg'))
-                    for any_pole, settings in POLE_SETTINGS.items():
-                        generated = os.path.join(workdir, settings['check_masks_png'])
-                        if os.path.exists(generated):
-                            os.replace(generated, check_masks_png_name(maskfile, any_pole, latcutoff, label))
-                            # both plots are kept, each named after its pole and the latcutoff used to
-                            # build them (the one for the requested pole here): the plot of the other pole
-                            # is reused if that pole is plotted with the same latcutoff, or kept for a
-                            # later use
-                except Exception as e:
-                    print("PolarSeas: check_masks.py failed for %s -> %s" % (label, e))
-            return png if os.path.exists(png) else None
-            # TODO: should I remove the missing seas (the ones the user is not interested in) from the plot ?
+        def plot_seas_map(gridfile, maskfile, label, pole):
+            """Runs check_masks.py for this grid, label (list of the simulations/observations sharing
+            this grid) and pole ('north' or 'south') at each run of the atlas, with the latcutoff and
+            the seas of this pole (list_check_masks_seas), and returns its map of the seas renamed
+            <mask file name without .nc>_<Arctic/Antarctic>_<label>.png (None if it failed).
+            check_masks.py writes check_masks_arctic.png and check_masks_antarctic.png in its current
+            directory (workdir here): only the map of this pole is kept.
+            MPLBACKEND=Agg avoids the script's closing plt.show() blocking/failing headless."""
+            if not os.path.exists(check_masks_script):
+                return None
+                # already reported on the page
+            png = os.path.join(workdir, '%s_%s_%s.png' % (os.path.splitext(os.path.basename(maskfile))[0],
+                                                          pole_specs[pole]['name'], sanitize(label)))
+            # sanitize(label): spaces, commas, parentheses... of the label replaced by '_'
+            # --latcutoff: absolute latitude at which the polar map is cut off
+            command = ['python3', check_masks_script, '--gridfile', gridfile, '--mask', maskfile,
+                       '--label', label, '--latcutoff', str(pole_specs[pole]['latcutoff'])]
+            seas = list_check_masks_seas(maskfile, pole)
+            if seas is not None:
+                command += [POLE_SETTINGS[pole]['check_masks_option'], ','.join(seas)]
+                # --arctic_seas / --antarctic_seas: seas to draw, comma-separated
+            try:
+                # A subprocess rather than an import because the script reads its arguments
+                # from the command line, runs at import time and stops with sys.exit() on any
+                # error, which would also stop the diagnostics
+                subprocess.run(command, cwd=workdir, check=True, env=dict(os.environ, MPLBACKEND='Agg'))
+                # check=True allows to capture the error message below
+                os.replace(os.path.join(workdir, POLE_SETTINGS[pole]['check_masks_png']), png)
+            except Exception as e:
+                print("PolarSeas: check_masks.py failed for %s -> %s" % (label, e))
+                return None
+            return png
 
         # -- Datasets to process: the simulations of `models` (datasets_setup.py) followed by the
         # -- observations of PolarSeas_obs (params_PolarSeas.py)
@@ -1580,8 +1580,12 @@ if do_PolarSeas_timeseries:
                         #       label -> list of the seas without any point on its grid
                         continue  # we skip to the next maskfile since none of the seas of this pole has
                                   # any point on its grid
+                    if list_check_masks_seas(maskfile, pole) == []:
+                        continue  # we also skip to the next maskfile when the current mask file
+                                  # holds none of the seas of <pole_name>_seas_list
+                                  # (the map would only show the unclassified ocean)
                     combined_label = ', '.join(shared_labels)
-                    png = ensure_check_masks_plot(gridfile, maskfile, combined_label, pole)
+                    png = plot_seas_map(gridfile, maskfile, combined_label, pole)
                     if png:
                         index += cell(combined_label, png, thumbnail=thumbN_size, hover=hover,
                                       **alternative_dir)
