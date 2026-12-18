@@ -1,0 +1,311 @@
+at CNRM
+Thu Dec 17 14:19:38 CET 2026
+$comparison
+ref3-4_polar_sie_siv_cnrm-cm7
+$component
+PolarSeas
+$WD
+/mnt/lfs/d50/ioga/Users/guemas/cesmep/C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7/PolarSeas
+$cesmep_frontpage
+../
+Thu Dec 17 14:19:38 CET 2026
+PATH /cnrm/est/COMMON/climaf/climaf_3.0/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+PYTHONPATH /mnt/lfs/d50/ioga/Users/guemas/cesmep/C-ESM-EP/share/cesmep_modules:/cnrm/est/COMMON/climaf/climaf_3.0:/cnrm/est/COMMON/climaf/add_packages/lib/python3.12/site-packages/
+Unset MAGPLUS_DEBUG which causes issues with cdo
+Unset MAGPLUS_INFO which causes issues with cdo
+CLIMAF_CACHE = /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2
+CESMEP_CLIMAF_CACHE = /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2
+Running main_C-ESM-EP.py for season  with parameter file 
+Using CliMAF cache = /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2
+Unset MAGPLUS_DEBUG which causes issues with cdo
+Unset MAGPLUS_INFO which causes issues with cdo
+python => 3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]
+---
+Required softwares to run CliMAF => you are using the following versions/installations:
+warning  : pdftk not available, can not stamp pdf files
+warning  : At least one stamping requirement is not fulfilled, turn it to None.
+CliMAF climaf_version = 3.0
+CliMAF install => /cnrm/est/COMMON/climaf/climaf_3.0
+Cache directory set to : /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2 (use $CLIMAF_CACHE if set) 
+Cache directory for remote data set to : /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/remote_data (use $CLIMAF_REMOTE_CACHE if set) 
+warning  : defining ncview : command ncview is not executable
+warning  : defining curl_tau_atm : command ferret is not executable
+warning  : Binary cdftools not found. Some operators won't work
+Available macros read from ~/.climaf.macros are : []
+warning  : In no stamp mode, there is no way to seriously identify CRS from files in cache  !
+rootmainpath =  /mnt/lfs/d50/ioga/Users/guemas/cesmep/C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7/PolarSeas
+-- Use diagnostics_file = /mnt/lfs/d50/ioga/Users/guemas/cesmep/C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7/PolarSeas/../../ref3-4_polar_sie_siv_cnrm-cm7/PolarSeas/diagnostics_PolarSeas.py
+==> ----------------------------------- #
+==> Working on models:
+==> ----------------------------------- #
+  
+  project =  N3CPL
+  model =  CNRM-CM62-LR
+  clim_period =  2020-2049
+  ts_period =  full
+  mip =  CMIP
+  frequency =  monthly
+  experiment =  CM67_N4_3_REF3
+  customname =  REF3
+  root =  /cnrm/ioga/Users/voldoire/NO_SAVE/NEMO4/LR
+  --
+  --
+  project =  N3CPL
+  model =  CNRM-CM62-LR
+  clim_period =  1920-1949
+  ts_period =  full
+  mip =  CMIP
+  frequency =  monthly
+  experiment =  CMP7_v7.4_t1.139
+  customname =  n4arpv7.4
+  root =  /cnrm/cmip7/pre-cmip7/pre_cm7/pre7
+  --
+  --
+==> ----------------------------------- #
+==> Against reference:
+==> ----------------------------------- #
+  
+  reference = default
+  --> you are using the catalog of pre-defined references (in share/cesmep_modules/reference/reference.py)
+  --> you can setup you own references in custom_obs_dict.py for each variable independently
+PolarSeas: standard Arctic seas found in the mask files (no Arctic_seas_list): arcticoc, centrarc, wcentarc, ecentarc, eastsibe, laptevse, karaseax, barentse, whitesea, greenlds, norwegia, icelands, davisstr, hudsonst, hudsonba, baffinba, lincolns, nwpassag, beaufort, chukchis, margseas
+PolarSeas: standard Antarctic seas found in the mask files (no Antarctic_seas_list): antarcti, rossseax, amundsen, bellings, weddells, lazarevs, riiserla, cosmonau, cooperat, davissea, mawsonse, dumontdu, somovsea
+dat_dict before .resolve  {'project': 'N3CPL', 'model': 'CNRM-CM62-LR', 'clim_period': '2020-2049', 'ts_period': 'full', 'mip': 'CMIP', 'frequency': 'monthly', 'experiment': 'CM67_N4_3_REF3', 'customname': 'REF3', 'root': '/cnrm/ioga/Users/voldoire/NO_SAVE/NEMO4/LR', 'variable': 'siconc'}
+dat_dict before .resolve  {'project': 'N3CPL', 'model': 'CNRM-CM62-LR', 'clim_period': '1920-1949', 'ts_period': 'full', 'mip': 'CMIP', 'frequency': 'monthly', 'experiment': 'CMP7_v7.4_t1.139', 'customname': 'n4arpv7.4', 'root': '/cnrm/cmip7/pre-cmip7/pre_cm7/pre7', 'variable': 'siconc'}
+dat_dict before .resolve  {'project': 'NSIDC_CDR_V6', 'customname': 'nsidc_cdr_v6', 'ts_period': 'full', 'frequency': 'monthly', 'variable': 'cdr_seaice_conc_monthly'}
+PolarSeas: no PolarSeas_variable_names entry for cryosat2 / sic, skipping
+dat_dict before .resolve  {'project': 'N3CPL', 'model': 'CNRM-CM62-LR', 'clim_period': '2020-2049', 'ts_period': 'full', 'mip': 'CMIP', 'frequency': 'monthly', 'experiment': 'CM67_N4_3_REF3', 'customname': 'REF3', 'root': '/cnrm/ioga/Users/voldoire/NO_SAVE/NEMO4/LR', 'variable': 'sivolu'}
+dat_dict before .resolve  {'project': 'N3CPL', 'model': 'CNRM-CM62-LR', 'clim_period': '1920-1949', 'ts_period': 'full', 'mip': 'CMIP', 'frequency': 'monthly', 'experiment': 'CMP7_v7.4_t1.139', 'customname': 'n4arpv7.4', 'root': '/cnrm/cmip7/pre-cmip7/pre_cm7/pre7', 'variable': 'sivolu'}
+PolarSeas: no PolarSeas_variable_names entry for nsidc_cdr_v6 / sit, skipping
+dat_dict before .resolve  {'project': 'CRYOSAT2', 'customname': 'cryosat2', 'ts_period': 'full', 'frequency': 'monthly', 'variable': 'sea_ice_thickness'}
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+PolarSeas: no cryosat2 data within obs_period full for centrarc, not plotted
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+PolarSeas: no cryosat2 data within obs_period full for wcentarc, not plotted
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+PolarSeas: no cryosat2 data within obs_period full for ecentarc, not plotted
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+PolarSeas: no cryosat2 data within obs_period full for eastsibe, not plotted
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+PolarSeas: no cryosat2 data within obs_period full for laptevse, not plotted
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+PolarSeas: no cryosat2 data within obs_period full for karaseax, not plotted
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+PolarSeas: no cryosat2 data within obs_period full for barentse, not plotted
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+PolarSeas: no cryosat2 data within obs_period full for lincolns, not plotted
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+PolarSeas: no cryosat2 data within obs_period full for beaufort, not plotted
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+PolarSeas: no cryosat2 data within obs_period full for chukchis, not plotted
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+PolarSeas: no cryosat2 data within obs_period full for centrarc, not plotted
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+PolarSeas: no cryosat2 data within obs_period full for wcentarc, not plotted
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+PolarSeas: no cryosat2 data within obs_period full for ecentarc, not plotted
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+PolarSeas: no cryosat2 data within obs_period full for eastsibe, not plotted
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+PolarSeas: no cryosat2 data within obs_period full for laptevse, not plotted
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+PolarSeas: no cryosat2 data within obs_period full for karaseax, not plotted
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+PolarSeas: no cryosat2 data within obs_period full for barentse, not plotted
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+PolarSeas: no cryosat2 data within obs_period full for lincolns, not plotted
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+PolarSeas: no cryosat2 data within obs_period full for beaufort, not plotted
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+PolarSeas: no cryosat2 data within obs_period full for chukchis, not plotted
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+index_atlas in chtml.py =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/index_atlas
+Add compareCompanion
+outfile =  /cnrm/ioga/Users/guemas/NO_SAVE//C-ESM-EP/ref3-4_polar_sie_siv_cnrm-cm7_guemas/PolarSeas/atlas_PolarSeas_ref3-4_polar_sie_siv_cnrm-cm7.html
+The atlas is ready as  atlas_PolarSeas_ref3-4_polar_sie_siv_cnrm-cm7.html
+clean_args =  {'age': '+20'}
