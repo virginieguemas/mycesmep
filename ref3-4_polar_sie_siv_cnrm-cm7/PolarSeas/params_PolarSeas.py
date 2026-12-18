@@ -152,8 +152,8 @@ PolarSeas_gridfile = {
 }
 
 PolarSeas_maskfile = {
-    'REF3': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.test_custom.cnrmcm7.nc',
-    'n4arpv7.4': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.test_custom.cnrmcm7.nc',
+    'REF3': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.PolarSeas.cnrmcm7.nc',
+    'n4arpv7.4': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.PolarSeas.cnrmcm7.nc',
     'nsidc_cdr_v6': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.PolarSeas.psn25.nc',
     'cryosat2': '/cnrm/ioga/Users/guemas/gridfiles/seas/mask.PolarSeas.psn25.nc',
 }
@@ -251,11 +251,6 @@ Arctic_latcutoff = 50.
 # -- On the map, each sea is drawn over the previous ones of the list: the seas holding other
 # -- ones (arcticoc, centrarc, margseas) must come first, or they would hide the individual
 # -- Arctic seas.
-Arctic_seas_list = ['my_arcticoc', 'my_centrarc', 'my_wcentarc', 'my_ecentarc', 'my_eastsibe',
-                    'my_laptevse', 'my_karaseax', 'my_barentse', 'my_whitesea', 'my_greenlds',
-                    'my_norwegia', 'my_icelands', 'my_davisstr', 'my_hudsonst', 'my_hudsonba',
-                    'my_baffinba', 'my_lincolns', 'my_nwpassag', 'my_beaufort', 'my_chukchis',
-                    'my_margseas']
 # Arctic_seas_list = [
 #     'arcticoc',  # Arctic Ocean (overall basin)
 #     'centrarc',  # Central Arctic
@@ -295,9 +290,6 @@ Antarctic_latcutoff = 50.
 # -- stops if it finds none
 # -- On the map, each sea is drawn over the previous ones of the list: antarcti, which holds
 # -- the other ones, must come first, or it would hide the individual Antarctic seas.
-Antarctic_seas_list = ['my_antarcti', 'my_rossseax', 'my_amundsen', 'my_bellings', 'my_weddells',
-                       'my_lazarevs', 'my_riiserla', 'my_cosmonau', 'my_cooperat', 'my_davissea',
-                       'my_mawsonse', 'my_dumontdu', 'my_somovsea']
 # Antarctic_seas_list = [
 #     'antarcti',  # Antarctic Ocean (south of 60S)
 #     'rossseax',  # Ross Sea
