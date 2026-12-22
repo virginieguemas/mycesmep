@@ -1,10 +1,0 @@
-(0)	---------------
-(0)	  MAIN FIELD  
-(0)	---------------
-fatal:_NhlNewColor:no available colors
-(0)	using gsn_csm_contour_map
-
-
-stdout and stderr of script call :
-	 (ncl -Q /cnrm/est/COMMON/climaf/climaf_3.0/climaf/../scripts/gplot.ncl main_file='"/cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/c1/65fe9235cf3d7e8c08d3ea913fc7f8e6c8c59dab82bbc3d05fadd2.nc"'     plotname='"/cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/fd/982b4fb99fa56909435f45ef4917fb913df3dd56c9c1a2b498261d_8740.png"' colormap='"BlueWhiteOrangeRed"'    main_var='"rlutcs"'    title='"REF3 (vs CERES)"'           ccolors='"-50 -40 -30 -20 -10 -5 -2 2 5 10 20 30 40 50"'     contours='"1"'                   gsnLeftString='"2020-2049"' gsnRightString='"JJA"' gsnCenterString='"rlutcs"'  gsnStringFontHeightF=0.019   options='"gsnAddCyclic=True"'             )
-

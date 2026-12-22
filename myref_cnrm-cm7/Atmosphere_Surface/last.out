@@ -1,9 +1,0 @@
-(0)	---------------
-(0)	  MAIN FIELD  
-(0)	---------------
-(0)	using gsn_csm_contour_map
-
-
-stdout and stderr of script call :
-	 (ncl -Q /cnrm/est/COMMON/climaf/climaf_3.0/climaf/../scripts/gplot.ncl main_file='"/cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/d2/7f2fe2a2ec0af9180b71b0b94addfc62b9412e1d59a01f0a9c4150.nc"'     plotname='"/cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/ba/3add3afe3f927ba8ceae998190cb53f9ce4dae4f04e104248c1653_8195.png"' colormap='"precip_diff_12lev"'    main_var='"hurs"'    title='"REF3 (vs DASILVA)"'           ccolors='"-10 -9 -8 -7 -6 -5 -4 -3 -2 -1 0 1 2 3 4 5 6 7 8 9 10"'     contours='"1"' focus='"ocean"'                  gsnLeftString='"2020-2049"' gsnRightString='"JJA"' gsnCenterString='"hurs"'  gsnStringFontHeightF=0.019   options='"gsnAddCyclic=True"'             )
-
