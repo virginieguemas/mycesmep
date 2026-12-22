@@ -1,0 +1,43 @@
+debug    : TMPDIR found: /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2
+debug    : Create temporary dir /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdovux4s9d5
+debug    : CDO command init: cdo -O -f nc
+debug    : Alias and variable considered: None -- None
+debug    : Region considered: None
+debug    : Units considered: None
+debug    : Missing values considered: None
+debug    : Period considered: None
+debug    : Operator considered: zonmean
+debug    : Command launched cdo -O -f nc -zonmean  /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdovux4s9d5/bcbbc9c29be1385fe0dd6ba8d65c68c2da27dc96b57206eb112fd0.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/6c/8a414685299b1041278bc086f7034d764bb95a2a374543f797dca2_42530.nc
+debug    : Time at launch 1785509049.3941636
+debug    : cdo    zonmean (Warning): Input stream already contains zonal data!
+[bt] Execution path:
+[bt] /lib/x86_64-linux-gnu/libcdi.so.0(+0x6cb97) [0x7f0d6656ab97]
+[bt] /lib/x86_64-linux-gnu/libcdi.so.0(+0x76085) [0x7f0d66574085]
+[bt] /lib/x86_64-linux-gnu/libcdi.so.0(reshGetValue+0xd) [0x7f0d665741ad]
+[bt] /lib/x86_64-linux-gnu/libcdi.so.0(gridInqType+0xd) [0x7f0d6656189d]
+[bt] cdo(+0x351676) [0x56051e174676]
+[bt] cdo(+0x3d0ef1) [0x56051e1f3ef1]
+[bt] cdo(+0x8fab7) [0x56051deb2ab7]
+[bt] /lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x7f0d649da1ca]
+[bt] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x7f0d649da28b]
+[bt] cdo(+0x105ee5) [0x56051df28ee5]
+cdi  error, reshGetElem, ../../../../libcdi/src/resource_handle.c, line 497, called from grid_to_pointer
+errorString: "Error while trying to resolve the ID "gridID" in `grid_to_pointer()`: the value is CDI_UNDEFID (= -1).
+	This is most likely the result of a failed earlier call. Please check the IDs returned by CDI."
+
+debug    : Time at end 1785509049.4675272
+Traceback (most recent call last):
+  File "/cnrm/est/COMMON/climaf/climaf_3.0/climaf/../scripts/mcdo.py", line 496, in <module>
+    main(**kwargs)
+  File "/cnrm/est/COMMON/climaf/climaf_3.0/climaf/../scripts/mcdo.py", line 323, in change_dir
+    func(**kwargs)
+  File "/cnrm/est/COMMON/climaf/climaf_3.0/climaf/../scripts/mcdo.py", line 488, in main
+    call_subprocess(cdo_command)
+  File "/cnrm/est/COMMON/climaf/climaf_3.0/climaf/../scripts/mcdo.py", line 263, in call_subprocess
+    raise subprocess.CalledProcessError(
+subprocess.CalledProcessError: Command 'cdo -O -f nc -zonmean  /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdovux4s9d5/bcbbc9c29be1385fe0dd6ba8d65c68c2da27dc96b57206eb112fd0.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/6c/8a414685299b1041278bc086f7034d764bb95a2a374543f797dca2_42530.nc' returned non-zero exit status 1.
+
+
+stdout and stderr of script call :
+	 /cnrm/est/COMMON/climaf/climaf_3.0/climaf/../scripts/mcdo.py --operator="zonmean" --output_file="/cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/6c/8a414685299b1041278bc086f7034d764bb95a2a374543f797dca2_42530.nc" --var="" --period="" --region="" --alias="" --units="" --vm="" /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/3b/bcbbc9c29be1385fe0dd6ba8d65c68c2da27dc96b57206eb112fd0.nc
+

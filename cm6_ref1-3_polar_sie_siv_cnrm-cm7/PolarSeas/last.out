@@ -1,0 +1,854 @@
+debug    : TMPDIR found: /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2
+debug    : Create temporary dir /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc
+debug    : CDO command init: cdo -O -f nc
+debug    : Alias and variable considered: None -- ice_con
+debug    : Region considered: None
+debug    : Units considered: None
+debug    : Missing values considered: None
+debug    : Period considered: 2010-10-01T00:00:00,2025-03-31T23:59:00
+debug    : Operator considered: None
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201010.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201010.nc
+debug    : Time at launch 1797934803.617971
+debug    : 
+debug    : Time at end 1797934803.696404
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201011.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201011.nc
+debug    : Time at launch 1797934803.7020772
+debug    : 
+debug    : Time at end 1797934803.7955217
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201012.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201012.nc
+debug    : Time at launch 1797934803.8015134
+debug    : 
+debug    : Time at end 1797934803.8863275
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201101.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201101.nc
+debug    : Time at launch 1797934803.8921225
+debug    : 
+debug    : Time at end 1797934803.9690669
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201102.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201102.nc
+debug    : Time at launch 1797934803.9750712
+debug    : 
+debug    : Time at end 1797934804.0404396
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201103.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201103.nc
+debug    : Time at launch 1797934804.0461304
+debug    : 
+debug    : Time at end 1797934804.15853
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201104.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201104.nc
+debug    : Time at launch 1797934804.1645067
+debug    : 
+debug    : Time at end 1797934804.2372668
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201105.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201105.nc
+debug    : Time at launch 1797934804.243074
+debug    : 
+debug    : Time at end 1797934804.320987
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201106.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201106.nc
+debug    : Time at launch 1797934804.3261716
+debug    : 
+debug    : Time at end 1797934804.3929536
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201107.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201107.nc
+debug    : Time at launch 1797934804.398199
+debug    : 
+debug    : Time at end 1797934804.4629238
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201108.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201108.nc
+debug    : Time at launch 1797934804.468551
+debug    : 
+debug    : Time at end 1797934804.5446723
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201109.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201109.nc
+debug    : Time at launch 1797934804.5501282
+debug    : 
+debug    : Time at end 1797934804.6251223
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201110.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201110.nc
+debug    : Time at launch 1797934804.6305444
+debug    : 
+debug    : Time at end 1797934804.73525
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201111.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201111.nc
+debug    : Time at launch 1797934804.7406495
+debug    : 
+debug    : Time at end 1797934804.8129687
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201112.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201112.nc
+debug    : Time at launch 1797934804.8185916
+debug    : 
+debug    : Time at end 1797934804.8971152
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201201.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201201.nc
+debug    : Time at launch 1797934804.9031389
+debug    : 
+debug    : Time at end 1797934804.9785056
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201202.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201202.nc
+debug    : Time at launch 1797934804.984209
+debug    : 
+debug    : Time at end 1797934805.0650842
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201203.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201203.nc
+debug    : Time at launch 1797934805.070543
+debug    : 
+debug    : Time at end 1797934805.1488166
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201204.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201204.nc
+debug    : Time at launch 1797934805.1543357
+debug    : 
+debug    : Time at end 1797934805.2293212
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201205.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201205.nc
+debug    : Time at launch 1797934805.2346084
+debug    : 
+debug    : Time at end 1797934805.3052268
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201206.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201206.nc
+debug    : Time at launch 1797934805.3108156
+debug    : 
+debug    : Time at end 1797934805.39449
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201207.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201207.nc
+debug    : Time at launch 1797934805.4003203
+debug    : 
+debug    : Time at end 1797934805.4810057
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201208.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201208.nc
+debug    : Time at launch 1797934805.4864583
+debug    : 
+debug    : Time at end 1797934805.5569868
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201209.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201209.nc
+debug    : Time at launch 1797934805.5627844
+debug    : 
+debug    : Time at end 1797934805.6476293
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201210.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201210.nc
+debug    : Time at launch 1797934805.6537795
+debug    : 
+debug    : Time at end 1797934805.74007
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201211.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201211.nc
+debug    : Time at launch 1797934805.745783
+debug    : 
+debug    : Time at end 1797934805.8205774
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201212.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201212.nc
+debug    : Time at launch 1797934805.8258774
+debug    : 
+debug    : Time at end 1797934805.8971512
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201301.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201301.nc
+debug    : Time at launch 1797934805.9030635
+debug    : 
+debug    : Time at end 1797934805.9818563
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201302.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201302.nc
+debug    : Time at launch 1797934805.988142
+debug    : 
+debug    : Time at end 1797934806.0665252
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201303.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201303.nc
+debug    : Time at launch 1797934806.071982
+debug    : 
+debug    : Time at end 1797934806.14793
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201304.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201304.nc
+debug    : Time at launch 1797934806.153628
+debug    : 
+debug    : Time at end 1797934806.2259514
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201305.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201305.nc
+debug    : Time at launch 1797934806.2320094
+debug    : 
+debug    : Time at end 1797934806.3056157
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201306.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201306.nc
+debug    : Time at launch 1797934806.3119833
+debug    : 
+debug    : Time at end 1797934806.389911
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201307.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201307.nc
+debug    : Time at launch 1797934806.3959246
+debug    : 
+debug    : Time at end 1797934806.47714
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201308.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201308.nc
+debug    : Time at launch 1797934806.4834595
+debug    : 
+debug    : Time at end 1797934806.5614257
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201309.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201309.nc
+debug    : Time at launch 1797934806.5680041
+debug    : 
+debug    : Time at end 1797934806.6481674
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201310.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201310.nc
+debug    : Time at launch 1797934806.6543438
+debug    : 
+debug    : Time at end 1797934806.7325664
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201311.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201311.nc
+debug    : Time at launch 1797934806.73859
+debug    : 
+debug    : Time at end 1797934806.813596
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201312.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201312.nc
+debug    : Time at launch 1797934806.8195922
+debug    : 
+debug    : Time at end 1797934806.900637
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201401.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201401.nc
+debug    : Time at launch 1797934806.9071343
+debug    : 
+debug    : Time at end 1797934806.9849389
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201402.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201402.nc
+debug    : Time at launch 1797934806.9912925
+debug    : 
+debug    : Time at end 1797934807.0658057
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201403.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201403.nc
+debug    : Time at launch 1797934807.0714166
+debug    : 
+debug    : Time at end 1797934807.1523812
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201404.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201404.nc
+debug    : Time at launch 1797934807.1588898
+debug    : 
+debug    : Time at end 1797934807.2422686
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201405.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201405.nc
+debug    : Time at launch 1797934807.2497046
+debug    : 
+debug    : Time at end 1797934807.3336043
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201406.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201406.nc
+debug    : Time at launch 1797934807.3392386
+debug    : 
+debug    : Time at end 1797934807.4146378
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201407.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201407.nc
+debug    : Time at launch 1797934807.4214034
+debug    : 
+debug    : Time at end 1797934807.5050118
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201408.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201408.nc
+debug    : Time at launch 1797934807.5119133
+debug    : 
+debug    : Time at end 1797934807.590015
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201409.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201409.nc
+debug    : Time at launch 1797934807.5968316
+debug    : 
+debug    : Time at end 1797934807.6768064
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201410.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201410.nc
+debug    : Time at launch 1797934807.68284
+debug    : 
+debug    : Time at end 1797934807.7609375
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201411.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201411.nc
+debug    : Time at launch 1797934807.7674632
+debug    : 
+debug    : Time at end 1797934807.8425338
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201412.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201412.nc
+debug    : Time at launch 1797934807.850624
+debug    : 
+debug    : Time at end 1797934807.9309804
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201501.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201501.nc
+debug    : Time at launch 1797934807.9382708
+debug    : 
+debug    : Time at end 1797934808.0176642
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201502.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201502.nc
+debug    : Time at launch 1797934808.024286
+debug    : 
+debug    : Time at end 1797934808.1020975
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201503.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201503.nc
+debug    : Time at launch 1797934808.1092885
+debug    : 
+debug    : Time at end 1797934808.184928
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201504.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201504.nc
+debug    : Time at launch 1797934808.1919222
+debug    : 
+debug    : Time at end 1797934808.273371
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201505.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201505.nc
+debug    : Time at launch 1797934808.279237
+debug    : 
+debug    : Time at end 1797934808.3597133
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201506.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201506.nc
+debug    : Time at launch 1797934808.3658004
+debug    : 
+debug    : Time at end 1797934808.4444473
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201507.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201507.nc
+debug    : Time at launch 1797934808.4497657
+debug    : 
+debug    : Time at end 1797934808.5333555
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201508.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201508.nc
+debug    : Time at launch 1797934808.5401864
+debug    : 
+debug    : Time at end 1797934808.6179352
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201509.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201509.nc
+debug    : Time at launch 1797934808.623721
+debug    : 
+debug    : Time at end 1797934808.7051136
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201510.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201510.nc
+debug    : Time at launch 1797934808.710786
+debug    : 
+debug    : Time at end 1797934808.7870507
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201511.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201511.nc
+debug    : Time at launch 1797934808.7939086
+debug    : 
+debug    : Time at end 1797934808.8756151
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201512.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201512.nc
+debug    : Time at launch 1797934808.8814318
+debug    : 
+debug    : Time at end 1797934808.9670558
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201601.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201601.nc
+debug    : Time at launch 1797934808.9733355
+debug    : 
+debug    : Time at end 1797934809.0515635
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201602.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201602.nc
+debug    : Time at launch 1797934809.05762
+debug    : 
+debug    : Time at end 1797934809.137828
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201603.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201603.nc
+debug    : Time at launch 1797934809.143287
+debug    : 
+debug    : Time at end 1797934809.2293313
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201604.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201604.nc
+debug    : Time at launch 1797934809.236326
+debug    : 
+debug    : Time at end 1797934809.318798
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201605.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201605.nc
+debug    : Time at launch 1797934809.3245075
+debug    : 
+debug    : Time at end 1797934809.4043798
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201606.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201606.nc
+debug    : Time at launch 1797934809.4111176
+debug    : 
+debug    : Time at end 1797934809.4866693
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201607.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201607.nc
+debug    : Time at launch 1797934809.4928045
+debug    : 
+debug    : Time at end 1797934809.5720289
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201608.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201608.nc
+debug    : Time at launch 1797934809.5791543
+debug    : 
+debug    : Time at end 1797934809.6553664
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201609.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201609.nc
+debug    : Time at launch 1797934809.6619196
+debug    : 
+debug    : Time at end 1797934809.7437007
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201610.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201610.nc
+debug    : Time at launch 1797934809.74961
+debug    : 
+debug    : Time at end 1797934809.8284361
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201611.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201611.nc
+debug    : Time at launch 1797934809.8351245
+debug    : 
+debug    : Time at end 1797934809.9155064
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201612.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201612.nc
+debug    : Time at launch 1797934809.92108
+debug    : 
+debug    : Time at end 1797934809.9896057
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201701.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201701.nc
+debug    : Time at launch 1797934809.9948127
+debug    : 
+debug    : Time at end 1797934810.0701973
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201702.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201702.nc
+debug    : Time at launch 1797934810.076349
+debug    : 
+debug    : Time at end 1797934810.1563146
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201703.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201703.nc
+debug    : Time at launch 1797934810.162049
+debug    : 
+debug    : Time at end 1797934810.247536
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201704.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201704.nc
+debug    : Time at launch 1797934810.2536685
+debug    : 
+debug    : Time at end 1797934810.3323152
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201705.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201705.nc
+debug    : Time at launch 1797934810.3381922
+debug    : 
+debug    : Time at end 1797934810.4169092
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201706.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201706.nc
+debug    : Time at launch 1797934810.4221737
+debug    : 
+debug    : Time at end 1797934810.5027363
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201707.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201707.nc
+debug    : Time at launch 1797934810.5084994
+debug    : 
+debug    : Time at end 1797934810.5798244
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201708.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201708.nc
+debug    : Time at launch 1797934810.585198
+debug    : 
+debug    : Time at end 1797934810.6633577
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201709.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201709.nc
+debug    : Time at launch 1797934810.6692233
+debug    : 
+debug    : Time at end 1797934810.74589
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201710.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201710.nc
+debug    : Time at launch 1797934810.7510188
+debug    : 
+debug    : Time at end 1797934810.8261545
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201711.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201711.nc
+debug    : Time at launch 1797934810.8317468
+debug    : 
+debug    : Time at end 1797934810.9071324
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201712.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201712.nc
+debug    : Time at launch 1797934810.9129143
+debug    : 
+debug    : Time at end 1797934810.9925792
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201801.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201801.nc
+debug    : Time at launch 1797934810.9985352
+debug    : 
+debug    : Time at end 1797934811.074566
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201802.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201802.nc
+debug    : Time at launch 1797934811.080568
+debug    : 
+debug    : Time at end 1797934811.1646554
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201803.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201803.nc
+debug    : Time at launch 1797934811.1703598
+debug    : 
+debug    : Time at end 1797934811.2456036
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201804.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201804.nc
+debug    : Time at launch 1797934811.2512972
+debug    : 
+debug    : Time at end 1797934811.3268402
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201805.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201805.nc
+debug    : Time at launch 1797934811.3326433
+debug    : 
+debug    : Time at end 1797934811.4022174
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201806.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201806.nc
+debug    : Time at launch 1797934811.4082055
+debug    : 
+debug    : Time at end 1797934811.4815207
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201807.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201807.nc
+debug    : Time at launch 1797934811.4874628
+debug    : 
+debug    : Time at end 1797934811.5685272
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201808.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201808.nc
+debug    : Time at launch 1797934811.574388
+debug    : 
+debug    : Time at end 1797934811.6523507
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201809.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201809.nc
+debug    : Time at launch 1797934811.658541
+debug    : 
+debug    : Time at end 1797934811.73354
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201810.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201810.nc
+debug    : Time at launch 1797934811.739106
+debug    : 
+debug    : Time at end 1797934811.8097947
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201811.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201811.nc
+debug    : Time at launch 1797934811.8151848
+debug    : 
+debug    : Time at end 1797934811.8853633
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201812.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201812.nc
+debug    : Time at launch 1797934811.8915422
+debug    : 
+debug    : Time at end 1797934811.9718306
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201901.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201901.nc
+debug    : Time at launch 1797934811.9778676
+debug    : 
+debug    : Time at end 1797934812.0514498
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201902.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201902.nc
+debug    : Time at launch 1797934812.0577128
+debug    : 
+debug    : Time at end 1797934812.1385202
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201903.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201903.nc
+debug    : Time at launch 1797934812.1447327
+debug    : 
+debug    : Time at end 1797934812.224945
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201904.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201904.nc
+debug    : Time at launch 1797934812.231048
+debug    : 
+debug    : Time at end 1797934812.3088737
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201905.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201905.nc
+debug    : Time at launch 1797934812.3143775
+debug    : 
+debug    : Time at end 1797934812.3850415
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201906.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201906.nc
+debug    : Time at launch 1797934812.3907924
+debug    : 
+debug    : Time at end 1797934812.468501
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201907.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201907.nc
+debug    : Time at launch 1797934812.47417
+debug    : 
+debug    : Time at end 1797934812.545731
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201908.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201908.nc
+debug    : Time at launch 1797934812.5511718
+debug    : 
+debug    : Time at end 1797934812.6184912
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201909.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201909.nc
+debug    : Time at launch 1797934812.6245916
+debug    : 
+debug    : Time at end 1797934812.7070627
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201910.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201910.nc
+debug    : Time at launch 1797934812.7127912
+debug    : 
+debug    : Time at end 1797934812.7826247
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201911.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201911.nc
+debug    : Time at launch 1797934812.788864
+debug    : 
+debug    : Time at end 1797934812.8588216
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201912.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_201912.nc
+debug    : Time at launch 1797934812.865893
+debug    : 
+debug    : Time at end 1797934812.9428737
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202001.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202001.nc
+debug    : Time at launch 1797934812.9492457
+debug    : 
+debug    : Time at end 1797934813.017697
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202002.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202002.nc
+debug    : Time at launch 1797934813.0237038
+debug    : 
+debug    : Time at end 1797934813.1013093
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202003.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202003.nc
+debug    : Time at launch 1797934813.107626
+debug    : 
+debug    : Time at end 1797934813.1860867
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202004.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202004.nc
+debug    : Time at launch 1797934813.1917307
+debug    : 
+debug    : Time at end 1797934813.2659004
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202005.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202005.nc
+debug    : Time at launch 1797934813.2717519
+debug    : 
+debug    : Time at end 1797934813.3428
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202006.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202006.nc
+debug    : Time at launch 1797934813.3485916
+debug    : 
+debug    : Time at end 1797934813.4238827
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202007.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202007.nc
+debug    : Time at launch 1797934813.429856
+debug    : 
+debug    : Time at end 1797934813.5055962
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202008.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202008.nc
+debug    : Time at launch 1797934813.5110981
+debug    : 
+debug    : Time at end 1797934813.593862
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202009.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202009.nc
+debug    : Time at launch 1797934813.5991724
+debug    : 
+debug    : Time at end 1797934813.6782804
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202010.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202010.nc
+debug    : Time at launch 1797934813.684775
+debug    : 
+debug    : Time at end 1797934813.7611315
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202011.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202011.nc
+debug    : Time at launch 1797934813.7672656
+debug    : 
+debug    : Time at end 1797934813.8481784
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202012.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202012.nc
+debug    : Time at launch 1797934813.854295
+debug    : 
+debug    : Time at end 1797934813.9310791
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202101.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202101.nc
+debug    : Time at launch 1797934813.9373684
+debug    : 
+debug    : Time at end 1797934814.0084264
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202102.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202102.nc
+debug    : Time at launch 1797934814.014716
+debug    : 
+debug    : Time at end 1797934814.0937715
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202103.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202103.nc
+debug    : Time at launch 1797934814.1012046
+debug    : 
+debug    : Time at end 1797934814.1845057
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202104.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202104.nc
+debug    : Time at launch 1797934814.1913404
+debug    : 
+debug    : Time at end 1797934814.2717648
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202105.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202105.nc
+debug    : Time at launch 1797934814.2796588
+debug    : 
+debug    : Time at end 1797934814.355881
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202106.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202106.nc
+debug    : Time at launch 1797934814.3616295
+debug    : 
+debug    : Time at end 1797934814.4349885
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202107.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202107.nc
+debug    : Time at launch 1797934814.4414384
+debug    : 
+debug    : Time at end 1797934814.5174778
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202108.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202108.nc
+debug    : Time at launch 1797934814.5248427
+debug    : 
+debug    : Time at end 1797934814.6037424
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202109.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202109.nc
+debug    : Time at launch 1797934814.6107514
+debug    : 
+debug    : Time at end 1797934814.688144
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202110.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202110.nc
+debug    : Time at launch 1797934814.6956267
+debug    : 
+debug    : Time at end 1797934814.775842
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202111.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202111.nc
+debug    : Time at launch 1797934814.782817
+debug    : 
+debug    : Time at end 1797934814.8567064
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202112.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202112.nc
+debug    : Time at launch 1797934814.8625908
+debug    : 
+debug    : Time at end 1797934814.940329
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202201.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202201.nc
+debug    : Time at launch 1797934814.9471076
+debug    : 
+debug    : Time at end 1797934815.0276792
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202202.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202202.nc
+debug    : Time at launch 1797934815.033374
+debug    : 
+debug    : Time at end 1797934815.1119976
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202203.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202203.nc
+debug    : Time at launch 1797934815.1181993
+debug    : 
+debug    : Time at end 1797934815.1886995
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202204.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202204.nc
+debug    : Time at launch 1797934815.1945632
+debug    : 
+debug    : Time at end 1797934815.2625237
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202205.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202205.nc
+debug    : Time at launch 1797934815.2684636
+debug    : 
+debug    : Time at end 1797934815.3428447
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202206.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202206.nc
+debug    : Time at launch 1797934815.3488274
+debug    : 
+debug    : Time at end 1797934815.4241838
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202207.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202207.nc
+debug    : Time at launch 1797934815.4307985
+debug    : 
+debug    : Time at end 1797934815.512864
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202208.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202208.nc
+debug    : Time at launch 1797934815.5196228
+debug    : 
+debug    : Time at end 1797934815.598757
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202209.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202209.nc
+debug    : Time at launch 1797934815.6047547
+debug    : 
+debug    : Time at end 1797934815.6763065
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202210.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202210.nc
+debug    : Time at launch 1797934815.6821136
+debug    : 
+debug    : Time at end 1797934815.7618725
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202211.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202211.nc
+debug    : Time at launch 1797934815.7672162
+debug    : 
+debug    : Time at end 1797934815.8427417
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202212.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202212.nc
+debug    : Time at launch 1797934815.8493793
+debug    : 
+debug    : Time at end 1797934815.9339862
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202301.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202301.nc
+debug    : Time at launch 1797934815.93999
+debug    : 
+debug    : Time at end 1797934816.0234296
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202302.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202302.nc
+debug    : Time at launch 1797934816.0300913
+debug    : 
+debug    : Time at end 1797934816.109483
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202303.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202303.nc
+debug    : Time at launch 1797934816.1150727
+debug    : 
+debug    : Time at end 1797934816.196094
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202304.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202304.nc
+debug    : Time at launch 1797934816.202299
+debug    : 
+debug    : Time at end 1797934816.2737813
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202305.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202305.nc
+debug    : Time at launch 1797934816.2792192
+debug    : 
+debug    : Time at end 1797934816.3528004
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202306.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202306.nc
+debug    : Time at launch 1797934816.3582864
+debug    : 
+debug    : Time at end 1797934816.43789
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202307.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202307.nc
+debug    : Time at launch 1797934816.4445481
+debug    : 
+debug    : Time at end 1797934816.5231633
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202308.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202308.nc
+debug    : Time at launch 1797934816.5286813
+debug    : 
+debug    : Time at end 1797934816.6035118
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202309.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202309.nc
+debug    : Time at launch 1797934816.608698
+debug    : 
+debug    : Time at end 1797934816.6830301
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202310.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202310.nc
+debug    : Time at launch 1797934816.688689
+debug    : 
+debug    : Time at end 1797934816.7693024
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202311.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202311.nc
+debug    : Time at launch 1797934816.7750912
+debug    : 
+debug    : Time at end 1797934816.8515902
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202312.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202312.nc
+debug    : Time at launch 1797934816.8578203
+debug    : 
+debug    : Time at end 1797934816.940037
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202401.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202401.nc
+debug    : Time at launch 1797934816.9465752
+debug    : 
+debug    : Time at end 1797934817.0232663
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202402.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202402.nc
+debug    : Time at launch 1797934817.0292084
+debug    : 
+debug    : Time at end 1797934817.1018524
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202403.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202403.nc
+debug    : Time at launch 1797934817.1070843
+debug    : 
+debug    : Time at end 1797934817.1852653
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202404.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202404.nc
+debug    : Time at launch 1797934817.191439
+debug    : 
+debug    : Time at end 1797934817.2686799
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202405.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202405.nc
+debug    : Time at launch 1797934817.274337
+debug    : 
+debug    : Time at end 1797934817.355179
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202406.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202406.nc
+debug    : Time at launch 1797934817.3610172
+debug    : 
+debug    : Time at end 1797934817.4361618
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202407.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202407.nc
+debug    : Time at launch 1797934817.4421666
+debug    : 
+debug    : Time at end 1797934817.5202432
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202408.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202408.nc
+debug    : Time at launch 1797934817.5261176
+debug    : 
+debug    : Time at end 1797934817.6075077
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202409.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202409.nc
+debug    : Time at launch 1797934817.614032
+debug    : 
+debug    : Time at end 1797934817.6906269
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202410.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202410.nc
+debug    : Time at launch 1797934817.695913
+debug    : 
+debug    : Time at end 1797934817.7617877
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202411.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202411.nc
+debug    : Time at launch 1797934817.7671561
+debug    : 
+debug    : Time at end 1797934817.8428497
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202412.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202412.nc
+debug    : Time at launch 1797934817.848347
+debug    : 
+debug    : Time at end 1797934817.9277947
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202501.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202501.nc
+debug    : Time at launch 1797934817.9333978
+debug    : 
+debug    : Time at end 1797934818.0112734
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202502.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202502.nc
+debug    : Time at launch 1797934818.0167344
+debug    : 
+debug    : Time at end 1797934818.09225
+debug    : Command launched cdo -O -f nc -selname,ice_con -seldate,2010-10-01T00:00:00,2025-03-31T23:59:00 /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202503.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/tmp_RDEFT4_monthly_202503.nc
+debug    : Time at launch 1797934818.099149
+debug    : 
+debug    : Time at end 1797934818.1709232
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201010.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201011.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201012.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201101.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201102.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201103.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201104.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201105.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201106.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201107.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_575831.nc
+debug    : Time at launch 1797934818.17509
+debug    : 
+debug    : Time at end 1797934818.2945569
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201108.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201109.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201110.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201111.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201112.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201201.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201202.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201203.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201204.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201205.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_5758321.nc
+debug    : Time at launch 1797934818.3161416
+debug    : 
+debug    : Time at end 1797934818.4519463
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201206.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201207.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201208.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201209.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201210.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201211.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201212.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201301.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201302.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201303.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_57583221.nc
+debug    : Time at launch 1797934818.4742553
+debug    : 
+debug    : Time at end 1797934818.5985737
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201304.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201305.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201306.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201307.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201308.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201309.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201310.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201311.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201312.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201401.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_575832221.nc
+debug    : Time at launch 1797934818.620644
+debug    : 
+debug    : Time at end 1797934818.7415452
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201402.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201403.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201404.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201405.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201406.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201407.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201408.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201409.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201410.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201411.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_5758322221.nc
+debug    : Time at launch 1797934818.763193
+debug    : 
+debug    : Time at end 1797934818.892185
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201412.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201501.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201502.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201503.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201504.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201505.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201506.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201507.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201508.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201509.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_57583222221.nc
+debug    : Time at launch 1797934818.9141986
+debug    : 
+debug    : Time at end 1797934819.0436509
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201510.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201511.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201512.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201601.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201602.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201603.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201604.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201605.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201606.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201607.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_575832222221.nc
+debug    : Time at launch 1797934819.0662808
+debug    : 
+debug    : Time at end 1797934819.1953843
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201608.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201609.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201610.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201611.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201612.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201701.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201702.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201703.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201704.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201705.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_5758322222221.nc
+debug    : Time at launch 1797934819.2156382
+debug    : 
+debug    : Time at end 1797934819.3582904
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201706.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201707.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201708.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201709.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201710.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201711.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201712.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201801.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201802.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201803.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_57583222222221.nc
+debug    : Time at launch 1797934819.381604
+debug    : 
+debug    : Time at end 1797934819.5162334
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201804.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201805.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201806.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201807.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201808.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201809.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201810.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201811.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201812.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201901.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_575832222222221.nc
+debug    : Time at launch 1797934819.5387528
+debug    : 
+debug    : Time at end 1797934819.670271
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201902.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201903.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201904.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201905.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201906.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201907.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201908.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201909.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201910.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201911.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_5758322222222221.nc
+debug    : Time at launch 1797934819.692273
+debug    : 
+debug    : Time at end 1797934819.8292296
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_201912.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202001.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202002.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202003.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202004.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202005.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202006.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202007.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202008.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202009.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_57583222222222221.nc
+debug    : Time at launch 1797934819.8522325
+debug    : 
+debug    : Time at end 1797934819.9935913
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202010.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202011.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202012.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202101.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202102.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202103.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202104.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202105.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202106.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202107.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_575832222222222221.nc
+debug    : Time at launch 1797934820.0163546
+debug    : 
+debug    : Time at end 1797934820.1361806
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202108.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202109.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202110.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202111.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202112.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202201.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202202.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202203.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202204.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202205.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_5758322222222222221.nc
+debug    : Time at launch 1797934820.1572912
+debug    : 
+debug    : Time at end 1797934820.3047373
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202206.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202207.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202208.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202209.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202210.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202211.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202212.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202301.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202302.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202303.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_57583222222222222221.nc
+debug    : Time at launch 1797934820.3266337
+debug    : 
+debug    : Time at end 1797934820.4486177
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202304.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202305.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202306.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202307.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202308.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202309.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202310.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202311.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202312.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202401.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_575832222222222222221.nc
+debug    : Time at launch 1797934820.4707193
+debug    : 
+debug    : Time at end 1797934820.5983918
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202402.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202403.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202404.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202405.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202406.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202407.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202408.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202409.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202410.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202411.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_5758322222222222222221.nc
+debug    : Time at launch 1797934820.6202533
+debug    : 
+debug    : Time at end 1797934820.7471282
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202412.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202501.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202502.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/RDEFT4_monthly_202503.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_5758322222222222222222.nc
+debug    : Time at launch 1797934820.7684157
+debug    : 
+debug    : Time at end 1797934820.8575444
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_5758322222222222222221.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_5758322222222222222222.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_575832222222222222222.nc
+debug    : Time at launch 1797934820.8670747
+debug    : 
+debug    : Time at end 1797934820.9763818
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_575832222222222222221.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_575832222222222222222.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_57583222222222222222.nc
+debug    : Time at launch 1797934820.9890254
+debug    : 
+debug    : Time at end 1797934821.1112113
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_57583222222222222221.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_57583222222222222222.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_5758322222222222222.nc
+debug    : Time at launch 1797934821.123393
+debug    : 
+debug    : Time at end 1797934821.2562604
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_5758322222222222221.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_5758322222222222222.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_575832222222222222.nc
+debug    : Time at launch 1797934821.269325
+debug    : 
+debug    : Time at end 1797934821.4477973
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_575832222222222221.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_575832222222222222.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_57583222222222222.nc
+debug    : Time at launch 1797934821.4628518
+debug    : 
+debug    : Time at end 1797934821.6568387
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_57583222222222221.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_57583222222222222.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_5758322222222222.nc
+debug    : Time at launch 1797934821.674275
+debug    : 
+debug    : Time at end 1797934821.8812966
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_5758322222222221.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_5758322222222222.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_575832222222222.nc
+debug    : Time at launch 1797934821.8980563
+debug    : 
+debug    : Time at end 1797934822.1343517
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_575832222222221.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_575832222222222.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_57583222222222.nc
+debug    : Time at launch 1797934822.1527653
+debug    : 
+debug    : Time at end 1797934822.4009607
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_57583222222221.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_57583222222222.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_5758322222222.nc
+debug    : Time at launch 1797934822.4215949
+debug    : 
+debug    : Time at end 1797934822.6897945
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_5758322222221.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_5758322222222.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_575832222222.nc
+debug    : Time at launch 1797934822.7113845
+debug    : 
+debug    : Time at end 1797934822.9961925
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_575832222221.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_575832222222.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_57583222222.nc
+debug    : Time at launch 1797934823.014844
+debug    : 
+debug    : Time at end 1797934823.329625
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_57583222221.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_57583222222.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_5758322222.nc
+debug    : Time at launch 1797934823.3544297
+debug    : 
+debug    : Time at end 1797934823.674191
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_5758322221.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_5758322222.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_575832222.nc
+debug    : Time at launch 1797934823.6989024
+debug    : 
+debug    : Time at end 1797934824.0477846
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_575832221.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_575832222.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_57583222.nc
+debug    : Time at launch 1797934824.073072
+debug    : 
+debug    : Time at end 1797934824.4403136
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_57583221.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_57583222.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_5758322.nc
+debug    : Time at launch 1797934824.467218
+debug    : 
+debug    : Time at end 1797934824.8563457
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_5758321.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_5758322.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_575832.nc
+debug    : Time at launch 1797934824.8823547
+debug    : 
+debug    : Time at end 1797934825.281537
+debug    : Command launched cdo -O -f nc -mergetime /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_575831.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_575832.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_57583.nc
+debug    : Time at launch 1797934825.307413
+debug    : 
+debug    : Time at end 1797934825.7243006
+debug    : Command launched cdo -O -f nc -copy /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/climaf_mcdoa4_3tcwc/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_57583.nc /cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/a4/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_57583.nc
+debug    : Time at launch 1797934825.7503226
+debug    : 
+debug    : Time at end 1797934826.1641693
+
+
+stdout and stderr of script call :
+	 /cnrm/est/COMMON/climaf/climaf_3.0/climaf/../scripts/mcdo.py --operator="" --output_file="/cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/a4/6f3d369564885e2e238fa03253028e44f0091e8a99def0433864f5_57583.nc" --var="ice_con" --period="2010-10-01T00:00:00,2025-03-31T23:59:00" --region="" --alias="" --units="" --vm="" /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201010.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201011.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201012.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201101.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201102.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201103.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201104.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201105.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201106.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201107.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201108.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201109.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201110.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201111.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201112.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201201.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201202.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201203.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201204.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201205.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201206.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201207.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201208.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201209.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201210.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201211.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201212.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201301.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201302.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201303.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201304.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201305.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201306.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201307.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201308.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201309.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201310.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201311.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201312.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201401.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201402.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201403.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201404.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201405.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201406.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201407.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201408.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201409.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201410.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201411.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201412.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201501.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201502.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201503.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201504.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201505.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201506.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201507.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201508.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201509.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201510.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201511.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201512.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201601.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201602.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201603.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201604.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201605.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201606.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201607.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201608.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201609.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201610.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201611.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201612.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201701.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201702.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201703.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201704.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201705.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201706.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201707.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201708.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201709.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201710.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201711.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201712.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201801.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201802.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201803.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201804.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201805.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201806.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201807.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201808.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201809.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201810.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201811.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201812.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201901.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201902.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201903.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201904.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201905.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201906.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201907.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201908.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201909.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201910.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201911.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_201912.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202001.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202002.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202003.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202004.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202005.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202006.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202007.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202008.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202009.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202010.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202011.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202012.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202101.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202102.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202103.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202104.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202105.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202106.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202107.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202108.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202109.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202110.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202111.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202112.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202201.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202202.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202203.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202204.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202205.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202206.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202207.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202208.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202209.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202210.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202211.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202212.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202301.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202302.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202303.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202304.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202305.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202306.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202307.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202308.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202309.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202310.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202311.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202312.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202401.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202402.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202403.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202404.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202405.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202406.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202407.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202408.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202409.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202410.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202411.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202412.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202501.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202502.nc /cnrm/ioga/Users/guemas/Obs/CryoSat-2/RDEFT4_monthly/RDEFT4_monthly_202503.nc 
+

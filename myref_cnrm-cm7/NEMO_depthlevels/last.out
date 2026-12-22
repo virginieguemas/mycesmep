@@ -1,0 +1,9 @@
+(0)	---------------
+(0)	  MAIN FIELD  
+(0)	---------------
+(0)	using gsn_csm_contour_map
+
+
+stdout and stderr of script call :
+	 (ncl -Q /cnrm/est/COMMON/climaf/climaf_3.0/climaf/../scripts/gplot.ncl main_file='"/cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/ec/5b5857dac53e32e05dd24992453e097c52a84ae17e1ca9deca063f.nc"'     plotname='"/cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/fc/cf5ef7512832260929a0b70938bf169f436767176452619664322d_25809.png"' colormap='"BlueDarkRed18"'    main_var='"so1000"'    title='"REF3 (vs WOA13-v2)"'   mpCenterLonF=200      units='"psu"'  ccolors='"-1.5 -1.25 -1.0 -0.75 -0.5 -0.25 -0.1 0.1 0.25 0.5 0.75 1.0 1.25 1.5"'     contours='"1"' focus='"ocean"'                  gsnLeftString='"2020-2049"' gsnRightString='"ANM"' gsnCenterString='"so1000"'  gsnStringFontHeightF=0.019   options='"gsnAddCyclic=True"'             )
+

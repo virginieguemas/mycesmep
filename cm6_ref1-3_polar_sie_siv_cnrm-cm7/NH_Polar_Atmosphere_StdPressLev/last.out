@@ -1,0 +1,10 @@
+(0)	---------------
+(0)	  MAIN FIELD  
+(0)	---------------
+fatal:_NhlNewColor:no available colors
+(0)	using gsn_csm_contour_map
+
+
+stdout and stderr of script call :
+	 (ncl -Q /cnrm/est/COMMON/climaf/climaf_3.0/climaf/../scripts/gplot.ncl main_file='"/cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/e5/25a76a6ad77415dfa52d39e5d2ba2c63a39028da8d7693e03bf75e.nc"'     plotname='"/cnrm/ioga/Users/guemas/NO_SAVE/CESMEP_climaf_cache2/76/1ce3b1ac3c576240e0b3642988c8f500ad1a52500fe1d40dc84718_39539.png"' colormap='"BlueWhiteOrangeRed"'    main_var='"zg500"'    title='"CNRM-CM6.2 (runoffs corr) (vs ERAINT)"'           ccolors='"-260 -230 -200 -180 -160 -140 -120 -100 -80 -60 -40 -20 -10 10 20 40 60 80 100 120 140 160 180 200 230 260"'    proj='"NH20"' contours='"1"'                   gsnLeftString='"1870-1899"' gsnRightString='"JJA"' gsnCenterString='"zg500"'  gsnStringFontHeightF=0.019   options='"gsnAddCyclic=True"'             )
+
