@@ -687,7 +687,7 @@ for component in job_components:
             # vars are sent using arg '-e'
             cmd = '\n\t cd ' + submitdir + ' ; \n\n' + \
                 '\t sqsub \\\n\t\t-e \"' + variables + '\"' + \
-                ' \\\n\t\t-b "--partition=P8HOST --job-name=' + jobname + \
+                ' \\\n\t\t-b "--job-name=' + jobname + \
                 ' --time=03:00:00 --nodes=1' + mail + ' " \\\n\t\t' + job_script
         elif onObelix:
             mail = ''
@@ -714,7 +714,7 @@ for component in job_components:
                 variables += ',atlas_pathfilename='+atlas_pathfilename
                 error_job = f' cd {submitdir}; ' 
                 if atCNRM :
-                    error_job += f'sqsub -b \"--partition=P8HOST -d afternotok:{jobid}\" ' + \
+                    error_job += f'sqsub -b \"-d afternotok:{jobid}\" ' + \
                         f'-e \"{variables}\"' 
                 elif onObelix:
                     error_job += f'qsub -v "{variables}" -q {queue} -W depend=afternotok:{jobid}'
