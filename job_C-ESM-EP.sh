@@ -41,14 +41,15 @@ else
   echo '$comparison=' $comparison
   echo '$component=' $component
   echo '$cesmep_frontpage=' $cesmep_frontpage
-  if [ -z "$MUST_CD_ON_OBELIX" ]; then 
-      comparison_dir=$(cd ..;pwd)
-  else
-      comparison_dir=$MUST_CD_ON_OBELIX
-  fi
   echo 'WD=' $WD
   if [[ -n ${WD} ]]; then
      cd $WD
+  fi
+  # -- After cd $WD: at CNRM, the job does not start in the component directory
+  if [ -z "$MUST_CD_ON_OBELIX" ]; then
+      comparison_dir=$(cd ..;pwd)
+  else
+      comparison_dir=$MUST_CD_ON_OBELIX
   fi
 fi
 
@@ -81,7 +82,7 @@ echo "Running ${atlas_file} with parameter file ${param_file} in $(pwd)"
 #profiling="-m profile -o profile.out "
 profiling=""
 
-run_main="python ${atlas_script} $profiling --comparison ${comparison} --component ${component} --cesmep_frontpage $cesmep_frontpage"
+run_main="python3 ${atlas_script} $profiling --comparison ${comparison} --component ${component} --cesmep_frontpage $cesmep_frontpage"
 
 if [ ${atTGCC:-0} -eq 1 ] ; then
     
