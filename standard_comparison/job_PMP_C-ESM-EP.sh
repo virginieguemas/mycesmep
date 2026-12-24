@@ -4,7 +4,6 @@
 ######################
 if [[ -d "/cnrm" ]] ; then
 echo "at CNRM"
-#SBATCH --partition P8HOST
 # Nom du job
 #SBATCH --job-name CESMEP
 # Temps limite du job

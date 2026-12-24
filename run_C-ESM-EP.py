@@ -583,7 +583,7 @@ for component in job_components:
         # at CNRM, we use sqsub on PCs for launching on aneto; env vars are sent using arg '-e'
         cmd = '( \n\t cd ' + submitdir + ' ; \n\n' + \
               '\t sqsub \\\n\t\t-e \"' + variables + '\"' + \
-              ' \\\n\t\t-b "--partition=P8HOST --job-name=' + jobname + \
+              ' \\\n\t\t-b "--job-name=' + jobname + \
               ' --time=03:00:00 --nodes=1' + mail + ' " \\\n\t\t../' + job_script + \
               ' > jobname.tmp  2>&1; \n\n' + \
  \
@@ -591,7 +591,7 @@ for component in job_components:
  \
               '\t echo -n Job submitted : $jobId\n\n' + \
  \
-              ' \t sqsub -b \"--partition=P8HOST -d afternotok:$jobID\" ' + \
+              ' \t sqsub -b \"-d afternotok:$jobID\" ' + \
               '-e \"atlas_pathfilename=' + atlas_pathfilename + ',' + variables + '\"' + \
               ' ../../share/fp_template/copy_html_error_page.sh >/dev/null 2>&1 \n)\n'
 
