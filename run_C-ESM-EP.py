@@ -573,7 +573,8 @@ for component in job_components:
         variables = 'component=' + component
         variables += ',comparison=' + comparison
         variables += ',WD=$(pwd)'
-        variables += ',cesmep_frontpage=' + frontpage_address
+        # -- relative link, so that the whole atlas can be moved or copied elsewhere
+        variables += ',cesmep_frontpage=../' + frontpage_html
         variables += ',CESMEP_CLIMAF_CACHE=' + cesmep_climaf_cache
         #
         mail = ''
@@ -638,7 +639,8 @@ if argument.lower() not in ['url', 'clean']:
         prefix="/atlas_"
         if component in metrics_components:
             prefix="/"
-        url = comparison_url + component + prefix + component + '_' + comparison + '.html'
+        # -- relative link, so that the whole atlas can be moved or copied elsewhere
+        url = './' + component + prefix + component + '_' + comparison + '.html'
         pysed(frontpage_html, '%%target_' + component + '%%', url)
 
     # -- Edit the comparison name
