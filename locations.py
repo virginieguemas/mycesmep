@@ -8,6 +8,7 @@
 from __future__ import unicode_literals, print_function, absolute_import, division
 
 import getpass
+import re
 import os
 
 # Identify on which system we are running, generally using a CliMAF module
@@ -36,17 +37,34 @@ username = getpass.getuser()
 
 
 if atCNRM:
+    # -- Personal directory of the user, deduced from the location of this file: what is between the
+    # -- disk (d50) and the username is copied, as it depends on the team (Users, USERS, user, nothing)
+    # -- e.g. /mnt/lfs/d50/ioga/Users/<username>/cesmep/C-ESM-EP -> /cnrm/ioga/Users/<username>
+    # -- Default: team ioga, if C-ESM-EP is not in the personal directory of the user
+    cnrm_user_dir = '/cnrm/ioga/Users/' + username
+    team = re.search('/(cnrm|d[0-9]+)/(.+?)/' + username + '/', os.path.realpath(__file__))
+    # __file__ is the locations.py file itself and os.path.realpath gives its path, expanding the links
+    # re.search looks for its first argument in the path of the second argument
+    # (cnrm|d[0-9]+) means either cnrm or d followed by any digits such as d50
+    # (.+?) means: . for any character including /,
+    #              + any number of characters,
+    #              ? means as short as possible.
+    # team.group(2) is the text found by the second pair of parentheses, e.g. ioga/Users
+    if team and os.path.isdir('/cnrm/' + team.group(2) + '/' + username):
+        # if team exists and the path found is an existing directory
+        cnrm_user_dir = '/cnrm/' + team.group(2) + '/' + username
+
     # Climaf Cache location - used for launching batch jobs in run_C-ESM-EP.py
     # This could be a location shared among users.
     # This can also be a location visible only from compute cluster (aneto)
-    climaf_cache = '/cnrm/est/USERS/' + username + '/NO_SAVE/CESMEP_climaf_cache'
+    climaf_cache = cnrm_user_dir + '/NO_SAVE/CESMEP_climaf_cache'
 
     # Root on file system for atlas.
     # If using http for rendering, this should be somehow visible by the http server
     # This value is used as 'pathwebspace' in run_C-ESM-EP.py
     # It will be complemented with 'C-ESM-EP/'
     # This location can be shared among users, as username will be added at end of data path
-    path_to_cesmep_output_rootdir = '/cnrm/est/USERS/' + username + '/NO_SAVE/'
+    path_to_cesmep_output_rootdir = cnrm_user_dir + '/NO_SAVE/'
     
     # Describe the rendering method; if it is http, must match the workspace and the adress for http server
     # For now, at CNRM, we do not use http:// but file:// for atlas rendering 
