@@ -844,7 +844,8 @@ def plot_diff(var, model, ref, season='ANM', proj='GLOB', domain={}, add_product
                 print('==> Error when trying to compute spatial anomalies for ',
                       climato_ref, climato_sim)
                 print('==> Check data availability')
-                return ''
+                # None gives an empty cell in the atlas ('' makes CliMAF 3.1 crash)
+                return None
         # -- If we work on ocean variables, we regrid both the model and the ref on a 1deg grid
         # -- If not, we regrid the model on the ref
         if regridding != 'no_regridding':
