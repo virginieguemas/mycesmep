@@ -581,6 +581,8 @@ for component in job_components:
             mail = ' --mail-type=END --mail-user=%s' % email
 
         # at CNRM, we use sqsub on PCs for launching on aneto; env vars are sent using arg '-e'
+        # -- The err_on_ job runs only if the atlas job fails (afternotok); otherwise
+        # -- --kill-on-invalid-dep removes it, instead of leaving it pending forever
         cmd = '( \n\t cd ' + submitdir + ' ; \n\n' + \
               '\t sqsub \\\n\t\t-e \"' + variables + '\"' + \
               ' \\\n\t\t-b "--job-name=' + jobname + \
@@ -591,7 +593,8 @@ for component in job_components:
  \
               '\t echo -n Job submitted : $jobId\n\n' + \
  \
-              ' \t sqsub -b \"-d afternotok:$jobID\" ' + \
+              ' \t sqsub -b \"-d afternotok:$jobId --kill-on-invalid-dep=yes --job-name=err_on_' + \
+              jobname + '\" ' + \
               '-e \"atlas_pathfilename=' + atlas_pathfilename + ',' + variables + '\"' + \
               ' ../../share/fp_template/copy_html_error_page.sh >/dev/null 2>&1 \n)\n'
 
