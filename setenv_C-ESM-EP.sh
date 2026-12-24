@@ -127,6 +127,8 @@ fi
 if [[ -d "/cnrm" ]] ; then
    
     unset PYTHONPATH
+    export PYTHONNOUSERSITE=1 # ignore ~/.local packages (to avoid incompatibilities)
+    export PYTHONUNBUFFERED=1 # python messages written to the job log as they come
 
     # CDAT
     # Remove CDAT dependency for now
@@ -141,8 +143,8 @@ if [[ -d "/cnrm" ]] ; then
     # export UVCDAT_ANONYMOUS_LOG=False
 
     # CliMAF
-    export CLIMAF=/cnrm/est/COMMON/climaf/current
-    my_append -bp PYTHONPATH /cnrm/est/COMMON/climaf/add_packages/lib/python3.10/site-packages/
+    export CLIMAF=/cnrm/est/COMMON/climaf/climaf_3.0
+    my_append -bp PYTHONPATH /cnrm/est/COMMON/climaf/add_packages/lib/python3.12/site-packages/
     my_append -bp PYTHONPATH ${CLIMAF}
     my_append -bp PYTHONPATH ${cesmep_modules}
     my_append -bp PATH ${CLIMAF}/bin
